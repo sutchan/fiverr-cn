@@ -1,0 +1,21 @@
+# Fiverr 中文翻译 — 已完成任务
+
+> 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
+
+## v0.1.0
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-01 | 目标站点分析 | 覆盖首页、Logo Design 分类、`wordpress` 搜索、Gig 详情、卖家主页、登录页；记录 DOM 规模、文案特征、PerimeterX 403/挑战页与翻译策略 | [分析报告](分析报告.md) |
+| T-02 | 项目规范与文档体系 | 规范 V1.0、术语表、分析报告、README、任务清单、变更日志、CI 工作流；版本槽位与任务流转规则落地 | [项目规范](项目规范.md)、[术语表](术语表.md)、[README](../README.md) |
+| T-03 | 脚本骨架与工具链 | 19 个源码模块经 `scripts/modules.mjs` 合并为单文件 userscript；构建、校验、DOM 回归、版本同步脚本可用 | `npm run build` / `check` / `test:dom` 全绿；`dist/fiverr-cn.user.js` 入库 |
+| T-04 | 词典与质量门禁 | 436 条词条 + 49 条动态规则，覆盖页头页脚、分类、首页、列表、Gig、卖家、登录与通用文案；简繁双语、术语禁用词、抽样、规模基线全部纳入门禁 | `npm run check`：436 词条 / 49 规则通过；`npm run test:dom` 通过 |
+| T-10 | 文档体系补齐 | 增加架构设计、开发指南、测试与质量门禁、发布流程、故障排查、FAQ、路线图、文档索引与 GitHub Issue / PR 模板；统一交叉链接与版本口径 | [文档索引](README.md)、根目录 README / CONTRIBUTING / SECURITY / CHANGELOG |
+
+### 实页验证记录
+
+- 在真实 Fiverr 首页注入 `dist/fiverr-cn.user.js`：页头（在 Fiverr 接单 / 登录 / 注册 / 企业服务 / 全部分类 / 自由职业者故事 / AI 专家 / 常见问题）、主视觉、分类标签、分类卡片、页脚全部转为中文。
+- 控制面板正常出现（`fiverr-cn-panel`），简中 / 繁中 / EN 切换与收起可用，品牌色 `#1dbf73`。
+- 点击「数字营销」标签触发 React 重渲染，新出现的分类卡片由 MutationObserver 自动重译，无需刷新。
+- 人机验证页 `It needs a human touch` 注入后不创建面板、不翻译，挑战页保护生效。
+- 刷新首页触发 PerimeterX 按住式验证，分类 / 搜索 / Gig / 卖家 / 登录页的最终版本实页回归留待 T-05。
