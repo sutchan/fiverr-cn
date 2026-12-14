@@ -1,0 +1,51 @@
+name: 功能建议
+description: 建议新增词条、页面覆盖或功能
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先查看 [路线图](https://github.com/sutchan/fiverr-cn/blob/main/docs/路线图.md) 与 [任务清单](https://github.com/sutchan/fiverr-cn/blob/main/docs/tasks.md)，避免重复。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 当前哪里不方便？影响哪些页面或用户？
+      placeholder: 例如：卖家主页的作品集标题仍是英文。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 希望如何解决？如有英文原文与建议译文，请一并提供。
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 词典 / 术语
+        - 动态规则
+        - 页面覆盖
+        - 面板 / 交互
+        - 文档 / 工具链
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案（可选）
+      description: 是否考虑过其他做法？
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认
+      options:
+        - label: 该建议不涉及翻译用户生成内容或修改金额/评分。
+          required: true
+        - label: 该建议不涉及绕过人机验证或引入远程数据。
+          required: true

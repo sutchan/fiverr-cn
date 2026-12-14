@@ -1,0 +1,82 @@
+name: Bug 报告
+description: 报告漏译、误译、面板异常或脚本错误
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先阅读 [故障排查](https://github.com/sutchan/fiverr-cn/blob/main/docs/故障排查.md)，确认不是 UGC、挑战页或已知限制。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 发生了什么？期望是什么？
+      placeholder: 例如：Gig 详情页的「2-day delivery」没有翻译。
+    validations:
+      required: true
+  - type: input
+    id: page_url
+    attributes:
+      label: 页面 URL
+      description: 可去掉查询参数中的个人信息。
+      placeholder: https://www.fiverr.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: page_type
+    attributes:
+      label: 页面类型
+      options:
+        - 首页
+        - 分类页
+        - 搜索结果
+        - Gig 详情
+        - 卖家主页
+        - 登录 / 注册
+        - 登录后工作台
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: script_version
+    attributes:
+      label: 脚本版本
+      description: 在 Tampermonkey 管理面板查看。
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: 浏览器与油猴版本
+      placeholder: Chrome 131 / Tampermonkey 5.x
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开...
+        2. 点击...
+        3. 看到...
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console 报错（可选）
+      description: 打开 DevTools → Console，粘贴相关报错。
+      render: shell
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认这不是用户生成内容（Gig 描述、评价正文、卖家简介）。
+          required: true
+        - label: 我确认页面不是「It needs a human touch」人机验证页。
+          required: true
+        - label: 我使用的是最新版本，且未安装多个重复脚本。
+          required: true
