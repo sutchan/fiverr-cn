@@ -1,0 +1,30 @@
+# 依赖与构建缓存
+node_modules/
+.tmp/
+coverage/
+
+# 本地页面快照（可能含账号信息，不入库）
+snapshots/
+
+# IDE / 工具配置
+.idea/
+.vscode/
+.codebuddy/
+.workbuddy/
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 日志与环境变量
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# 测试与临时产物
+.tmp-test/
+dist/*.map
