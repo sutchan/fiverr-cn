@@ -6,6 +6,8 @@
  */
 export const SAMPLES = [
   ['Home', 'zh-CN', '首页'],
+  ['Results for logo', 'zh-CN', '“logo”的搜索结果'],
+  ['Under $30', 'zh-TW', '$30 以下'],
   ['Message Ullana K.', 'zh-CN', '给 Ullana K. 发消息'],
   ['Avg. response time: 1 Hour', 'zh-TW', '平均回應時間：1 小時'],
   ['Ask Ullana K. a question or share your project details (requirements, timeline, budget, etc.)', 'zh-CN', '向 Ullana K. 提问，或分享你的项目详情（需求、时间线、预算等）'],

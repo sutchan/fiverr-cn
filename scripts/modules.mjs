@@ -52,6 +52,8 @@ export const MODULES = [
   'dict/about-us',
   'dict/how-it-works',
   'dict/guides',
+  'dict/search-results',
+  'dict/success-spotlights',
   'dict/checkout',
   'dict/patterns',
   'core/translator',

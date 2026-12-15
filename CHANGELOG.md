@@ -2,6 +2,22 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.6] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/search-results.js`（2 条规则）：`Results for {关键词}` 结果标题、`Under $30 / Under CN¥200` 价格区间筛选。
+- 新增 `src/dict/success-spotlights.js`（15 条）：`/cp/success-spotlights` 页头、行业入口、四个案例卡标题与描述。
+- `mira.js` 补 7 条 FAQ 正文段落（AI 猎头介绍、时长与名单机制、细节偏好、记忆档案、名单后续流程、Search Fiverr instead 引导、无额外费用）。
+
+### 说明
+
+- Mira 页有 4 段答案内嵌 `<link>`（Learn more in / review and edit your profile / Help Center / Submit a request），运行时被拆成多个文本节点，整段词条无法命中，本版未强行收编；如需覆盖，要在扫描层做「内联链接段落按块匹配」。
+
+### 变更
+
+- 词典 1796 条 / 102 规则 / 55 模块；产物 282,894 字节（276.3 KB）。
+
 ## [0.2.5] - 2026-12-15
 
 ### 新增

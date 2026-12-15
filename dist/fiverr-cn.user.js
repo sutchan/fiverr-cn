@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.5
+// @version      0.2.6
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -1317,6 +1317,38 @@
     'Search Fiverr instead': { 'zh-CN': '改为搜索 Fiverr', 'zh-TW': '改為搜尋 Fiverr' },
     'Fiverr Help Center': { 'zh-CN': 'Fiverr 帮助中心', 'zh-TW': 'Fiverr 幫助中心' },
     'Submit a request': { 'zh-CN': '提交请求', 'zh-TW': '提交請求' },
+    "Mira is Fiverr's AI headhunter, built to make finding the right talent simple: all it takes is a few words about your project. Mira turns your answers into a job description, finds talent with a track record of work like yours, contacts each one to confirm interest, availability, and pricing, and brings you a shortlist with a clear explanation of why each person fits.": {
+      'zh-CN': 'Mira 是 Fiverr 的 AI 猎头，目标是把「找到合适人才」变简单：你只需用几句话描述项目。Mira 会把你的回答整理成职位描述，找出有同类项目实绩的人才，逐一联系确认意向、档期与报价，最后给出一份候选名单，并说明每个人为什么合适。',
+      'zh-TW': 'Mira 是 Fiverr 的 AI 獵頭，目標是把「找到合適人才」變簡單：你只需用幾句話描述專案。Mira 會把你的回答整理成職位描述，找出有同類專案實績的人才，逐一聯繫確認意願、檔期與報價，最後給出一份候選名單，並說明每個人為什麼合適。',
+    },
+    'You choose: within 2, 4, or 12 hours. A longer window gives Mira more time to search and may lead to stronger talent. You can follow the sourcing progress live, and you’ll get an email when your shortlist is ready.': {
+      'zh-CN': '由你决定：2 小时、4 小时或 12 小时内。时间拉得越长，Mira 的搜索越充分，也可能找到更合适的人选。你可以实时查看寻访进度，名单就绪时会收到邮件。',
+      'zh-TW': '由你決定：2 小時、4 小時或 12 小時內。時間拉得越長，Mira 的搜尋越充分，也可能找到更合適的人選。你可以即時查看尋訪進度，名單就緒時會收到電子郵件。',
+    },
+    'Want to start right away? Get an instant list of relevant talent, each with Mira’s recommendation and reasoning.': {
+      'zh-CN': '想马上开始？直接获取一份即时相关人才列表，每个人都附上 Mira 的推荐理由。',
+      'zh-TW': '想馬上開始？直接取得一份即時相關人才清單，每個人都附上 Mira 的推薦理由。',
+    },
+    'As many as you like. Mira asks about your project goals, budget, and timeline, plus your preferences for time zone, location, availability, experience, and language. But you can also get as specific as you want: a particular skill, a working style, an on-site requirement, or any small detail that matters to you. Mira factors everything you share into the sourcing process, so the more precisely you describe what you need, the more precise your shortlist will be.': {
+      'zh-CN': '想讲多少都可以。Mira 会询问项目目标、预算与时间安排，以及你对时区、所在地、档期、经验与语言的偏好。你也可以尽量具体：某项技能、某种工作方式、需要到场，或任何你在意的小细节。你提供的信息都会进入寻访流程——描述得越准确，名单就越精准。',
+      'zh-TW': '想講多少都可以。Mira 會詢問專案目標、預算與時間安排，以及你對時區、所在地、檔期、經驗與語言的偏好。你也可以盡量具體：某項技能、某種工作方式、需要到場，或任何你在意的小細節。你提供的資訊都會進入尋訪流程——描述得越準確，名單就越精準。',
+    },
+    'Yes. As you chat, Mira builds a profile of you and your business, covering your personal details (display name, company, industry, and website), professional background, brand and voice, and any additional context. Mira also keeps a short summary of each project once your shortlist is ready, so Mira learns more about your needs over time.': {
+      'zh-CN': '会。在对话过程中，Mira 会为你和你的业务建立档案，包括基本信息（显示名称、公司、行业、网站）、职业背景、品牌调性，以及你补充的其他背景。名单生成后，Mira 还会为每个项目保留一份简要总结，随着使用积累越来越了解你的需求。',
+      'zh-TW': '會。在對話過程中，Mira 會為你和你的業務建立檔案，包括基本資訊（顯示名稱、公司、產業、網站）、職業背景、品牌調性，以及你補充的其他背景。名單產生後，Mira 還會為每個專案保留一份簡要總結，隨著使用累積越來越了解你的需求。',
+    },
+    'You’ll see talent cards explaining why each one fits. Compare them side by side, then message your favorite through your Fiverr inbox. From there, the order works like any other on Fiverr: you agree on the details, place the order, and approve the delivery.': {
+      'zh-CN': '你会看到人才卡片，说明每个人为什么合适。可以并排对比，再通过 Fiverr 收件箱联系中意的那位。之后流程与 Fiverr 上的其他订单一样：确认细节、下单、验收交付。',
+      'zh-TW': '你會看到人才卡片，說明每個人為什麼合適。可以並排對比，再透過 Fiverr 收件匣聯繫中意的那位。之後流程與 Fiverr 上的其他訂單一樣：確認細節、下單、驗收交付。',
+    },
+    'Not happy with the options? Click "Search Fiverr instead" for filtered search results.': {
+      'zh-CN': '对结果不满意？点击「改为搜索 Fiverr」，查看带筛选条件的搜索结果。',
+      'zh-TW': '對結果不滿意？點擊「改為搜尋 Fiverr」，查看帶篩選條件的搜尋結果。',
+    },
+    'Mira doesn’t add a separate fee. You only pay when you hire a freelancer.': {
+      'zh-CN': 'Mira 不额外收费，只有在你正式聘用自由职业者时才需要付费。',
+      'zh-TW': 'Mira 不額外收費，只有在你正式聘用自由工作者時才需要付費。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -3121,6 +3153,66 @@
     'Video animation guides': { 'zh-CN': '视频与动画指南', 'zh-TW': '影片與動畫指南' },
     'Programming and tech guides': { 'zh-CN': '编程与技术指南', 'zh-TW': '程式與技術指南' },
     'Graphics and design guides': { 'zh-CN': '图形与设计指南', 'zh-TW': '圖形與設計指南' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add(
+    {},
+    [
+      {
+        test: /^Results for (.+)$/,
+        'zh-CN': '“$1”的搜索结果',
+        'zh-TW': '「$1」的搜尋結果',
+      },
+      {
+        test: /^Under (US\$|CN¥|\$)(\d[\d,]*)$/,
+        'zh-CN': '$1$2 以下',
+        'zh-TW': '$1$2 以下',
+      },
+    ],
+  );
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Fiverr Success Spotlights': { 'zh-CN': 'Fiverr 成功聚光', 'zh-TW': 'Fiverr 成功聚光' },
+    'Get inspired by businesses who have grown with Fiverr freelancers.': {
+      'zh-CN': '看看这些借助 Fiverr 自由职业者成长起来的企业，从中获得启发。',
+      'zh-TW': '看看這些藉助 Fiverr 自由工作者成長起來的企業，從中獲得啟發。',
+    },
+    'Discover Success Spotlights in your industry:': {
+      'zh-CN': '按行业查看成功聚光：',
+      'zh-TW': '依產業查看成功聚光：',
+    },
+    'e-Commerce': { 'zh-CN': '电商', 'zh-TW': '電商' },
+    'Arts & Design': { 'zh-CN': '艺术与设计', 'zh-TW': '藝術與設計' },
+    'Got a Fiverr success story to share?': {
+      'zh-CN': '你有 Fiverr 上的成功故事想分享吗？',
+      'zh-TW': '你有 Fiverr 上的成功故事想分享嗎？',
+    },
+    'Tell us all about it.': { 'zh-CN': '讲给我们听。', 'zh-TW': '講給我們聽。' },
+    'Share your success': { 'zh-CN': '分享你的成功', 'zh-TW': '分享你的成功' },
+    'PolyAI UK': { 'zh-CN': 'PolyAI（英国）', 'zh-TW': 'PolyAI（英國）' },
+    'A growing AI startup that utilizes Fiverr voiceover artists, translators, and proofreaders to fast-track their projects for clients.': {
+      'zh-CN': '一家成长中的 AI 初创公司，借助 Fiverr 的配音演员、译者和校对人员，加快为客户交付项目的速度。',
+      'zh-TW': '一家成長中的 AI 新創公司，藉助 Fiverr 的配音員、譯者和校對人員，加快為客戶交付專案的速度。',
+    },
+    'Vontélle Eyewear USA': { 'zh-CN': 'Vontélle Eyewear（美国）', 'zh-TW': 'Vontélle Eyewear（美國）' },
+    'An eyewear company that makes frames for diverse faces, Vontelle uses Fiverr freelancers for everything from 3D Product Design, Logo, Klaviyo e-Commerce Development, Email Marketing, and more.': {
+      'zh-CN': '一家为不同脸型设计镜框的眼镜公司，从 3D 产品设计、Logo、Klaviyo 电商开发到邮件营销，都用 Fiverr 上的自由职业者来完成。',
+      'zh-TW': '一家為不同臉型設計鏡框的眼鏡公司，從 3D 產品設計、Logo、Klaviyo 電商開發到電子郵件行銷，都用 Fiverr 上的自由工作者來完成。',
+    },
+    'Senia Modular Jewelry USA': { 'zh-CN': 'Senia Modular Jewelry（美国）', 'zh-TW': 'Senia Modular Jewelry（美國）' },
+    'An e-Commerce jewelry brand founded by two sisters, powers their business with help from Fiverr 3D Product Designers, Web Developers, and Graphic Designers.': {
+      'zh-CN': '一对姐妹创立的电商珠宝品牌，依靠 Fiverr 上的 3D 产品设计师、Web 开发者和平面设计师支撑业务运转。',
+      'zh-TW': '一對姊妹創立的電商珠寶品牌，依靠 Fiverr 上的 3D 產品設計師、Web 開發者和平面設計師支撐業務運轉。',
+    },
+    'Project Alianza USA': { 'zh-CN': 'Project Alianza（美国）', 'zh-TW': 'Project Alianza（美國）' },
+    'An NGO that teaches children in rural Central America how to read through in-person programs and learning apps, Project Alianza powers their organization with Fiverr voiceover artists, UX Designers and social content strategists who optimize their social presence to attract more donors.': {
+      'zh-CN': '一家在中美洲农村通过线下项目与学习应用教孩子识字的公益组织，借助 Fiverr 的配音演员、UX 设计师和社媒内容策略师优化社交平台形象，吸引更多捐赠者。',
+      'zh-TW': '一家在中美洲農村透過線下專案與學習應用教孩子識字的公益組織，藉助 Fiverr 的配音員、UX 設計師和社群內容策略師優化社群平台形象，吸引更多捐贈者。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
