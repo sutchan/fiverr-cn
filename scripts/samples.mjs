@@ -74,4 +74,9 @@ export const SAMPLES = [
   ['All projects', 'zh-TW', '全部專案'],
   ['Chat with Mira', 'zh-CN', '与 Mira 对话'],
   ['Need top-quality talent? Our AI headhunter will find it', 'zh-CN', '需要顶尖人才？我们的 AI 猎头会为你找到'],
+  ['No messages...yet', 'zh-CN', '还没有消息……'],
+  ['It all starts with hello.', 'zh-CN', '一切从一句“你好”开始。'],
+  ['See All Inbox', 'zh-TW', '查看全部收件匣'],
+  ['Real-time notifications', 'zh-CN', '实时通知'],
+  ['CN¥35/project', 'zh-CN', 'CN¥35/项目'],
 ];

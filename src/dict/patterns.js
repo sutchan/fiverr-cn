@@ -63,6 +63,7 @@
     { test: /^(\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1 小时', 'zh-TW': '每週 $1 小時' },
     { test: /^From\s+(US\$[\d,.]+)$/, 'zh-CN': '低至 $1', 'zh-TW': '低至 $1' },
     { test: /^From\s+((?:[A-Z]{1,3})?[¥$€£₹][\d,.]+)\/project$/, 'zh-CN': '低至 $1/项目', 'zh-TW': '低至 $1/專案' },
+    { test: /^((?:[A-Z]{1,3})?[¥$€£₹][\d,.]+)\/project$/, 'zh-CN': '$1/项目', 'zh-TW': '$1/專案' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?) clients?$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?)$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Over ([\d,.]+[kKmM]?) orders$/, 'zh-CN': '超过 $1 个订单', 'zh-TW': '超過 $1 個訂單' },

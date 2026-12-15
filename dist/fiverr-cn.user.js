@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.7
+// @version      0.1.8
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1220,6 +1220,22 @@
   ns.dictionary.add({
     'No Notifications...yet': { 'zh-CN': '暂无通知……', 'zh-TW': '暫無通知……' },
     "The more you do out there, the more you'll see in here.": { 'zh-CN': '你在 Fiverr 上做得越多，这里显示的内容就越多。', 'zh-TW': '你在 Fiverr 上做得越多，這裡顯示的內容就越多。' },
+    'No messages...yet': { 'zh-CN': '还没有消息……', 'zh-TW': '還沒有訊息……' },
+    'It all starts with hello.': { 'zh-CN': '一切从一句“你好”开始。', 'zh-TW': '一切從一句「你好」開始。' },
+    'It all starts with': { 'zh-CN': '一切从', 'zh-TW': '一切從' },
+    'hello.': { 'zh-CN': '“你好”开始。', 'zh-TW': '「你好」開始。' },
+    'hello': { 'zh-CN': '“你好”', 'zh-TW': '「你好」' },
+    'See All Inbox': { 'zh-CN': '查看全部收件箱', 'zh-TW': '查看全部收件匣' },
+    "Select the notifications you want and how you'd like to receive them. When necessary, we'll send essential account and order notifications.": { 'zh-CN': '选择你想要的通知以及接收方式。必要时，我们会发送重要的账户和订单通知。', 'zh-TW': '選擇你想要的通知以及接收方式。必要時，我們會傳送重要的帳戶和訂單通知。' },
+    'Inbox messages': { 'zh-CN': '收件箱消息', 'zh-TW': '收件匣訊息' },
+    'Order messages': { 'zh-CN': '订单消息', 'zh-TW': '訂單訊息' },
+    'Order updates': { 'zh-CN': '订单更新', 'zh-TW': '訂單更新' },
+    'Rating reminders': { 'zh-CN': '评分提醒', 'zh-TW': '評分提醒' },
+    'Buyer briefs': { 'zh-CN': '买家需求简报', 'zh-TW': '買家需求簡報' },
+    'Real-time notifications': { 'zh-CN': '实时通知', 'zh-TW': '即時通知' },
+    'Receive on-screen updates, announcements, and more while online.': { 'zh-CN': '在线时接收屏幕更新、公告等内容。', 'zh-TW': '線上時接收螢幕更新、公告等內容。' },
+    'Try me': { 'zh-CN': '试试看', 'zh-TW': '試試看' },
+    'Sound effects': { 'zh-CN': '音效', 'zh-TW': '音效' },
     'Customer Support': { 'zh-CN': '客户支持', 'zh-TW': '客戶支援' },
     'Browse articles and guides to find answers to common questions on Fiverr.': { 'zh-CN': '浏览文章和指南，查找 Fiverr 常见问题的答案。', 'zh-TW': '瀏覽文章和指南，尋找 Fiverr 常見問題的答案。' },
     "Learn about Fiverr's policies, safety, and community standards.": { 'zh-CN': '了解 Fiverr 的政策、安全和社区准则。', 'zh-TW': '了解 Fiverr 的政策、安全和社群準則。' },
@@ -1461,6 +1477,7 @@
     { test: /^(\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1 小时', 'zh-TW': '每週 $1 小時' },
     { test: /^From\s+(US\$[\d,.]+)$/, 'zh-CN': '低至 $1', 'zh-TW': '低至 $1' },
     { test: /^From\s+((?:[A-Z]{1,3})?[¥$€£₹][\d,.]+)\/project$/, 'zh-CN': '低至 $1/项目', 'zh-TW': '低至 $1/專案' },
+    { test: /^((?:[A-Z]{1,3})?[¥$€£₹][\d,.]+)\/project$/, 'zh-CN': '$1/项目', 'zh-TW': '$1/專案' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?) clients?$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?)$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Over ([\d,.]+[kKmM]?) orders$/, 'zh-CN': '超过 $1 个订单', 'zh-TW': '超過 $1 個訂單' },

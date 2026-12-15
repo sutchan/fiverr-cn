@@ -2,6 +2,15 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.8] - 2026-12-15
+
+### 新增
+
+- 补齐收件箱空态：`No messages...yet`、`It all starts with hello.` 与 `See All Inbox`。
+- 补齐通知设置页：收件箱消息、订单消息、订单更新、评分提醒、买家需求简报、实时通知、试用提示与音效。
+- 新增拆分文本下的 `CN¥35/project` 价格规则，兼容 `From` 与金额被拆到不同文本节点的情况。
+- 词典增至 1133 条，动态规则增至 73 条。
+
 ## [0.1.7] - 2026-12-15
 
 ### 新增
