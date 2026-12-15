@@ -1,14 +1,14 @@
 // ==UserScript==
-// @name         Fiverr Chinese Translator
-// @name:zh-CN  Fiverr 汉化脚本（离线词典·简繁英切换）
+// @name         Fiverr 汉化脚本（离线词典·简繁英切换）
+// @name:en      Fiverr Chinese Translator
 // @namespace    https://github.com/sutchan/fiverr-cn
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @version      0.1.18
-// @description  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
-// @description:zh-CN  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
+// @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
+// @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
 // @license      MIT
 // @compatible   chrome
