@@ -2,6 +2,12 @@
 
 > 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
 
+## v0.1.2
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-16 | AI 工具菜单补译 | 补齐页头「Connect to your AI」入口、AI 工具下拉说明与「Learn more about Fiverr MCP」链接文案；ChatGPT / Claude 作为品牌名保留，不翻译 | `npm run check`：963 词条 / 64 规则通过；`npm test` 与 `version:check` 通过；实页检查入口、说明与链接均为中文 |
+
 ## v0.1.1
 
 | 编号 | 任务 | 完成内容 | 验收证据 |
@@ -36,3 +42,4 @@
 - 登录态页面（订单、收件箱、卖家后台、结算）仍无法在无登录会话的内置浏览器中实页验证，词条为代码级补充，保留在 T-07 / T-08。
 - 首页「How Fiverr works」10 段 FAQ 与 4 个内联链接片段补译后，实页复验段落全部为中文，`Check out`、`for a quick walkthrough`、`shows how consistent`、`is there to help` 等片段不再残留；可见未命中 19 条均为品牌名、人名、价格、Gig 标题、客户证言与版权行。
 - v0.1.1 最终实页冒烟：在内置浏览器注入最新构建，面板与语义化 ID 正常，简中 / 繁中切换生效，关闭后首页立即还原英文、再次开启恢复中文；FAQ 长文保持完整中文，控制台无脚本自身报错。
+- v0.1.2 AI 菜单复验：页头「Connect to your AI」显示为「连接你的 AI」，下拉说明为「直接从你的 AI 工具中搜索 Fiverr 上的顶尖人才。」，链接为「了解 Fiverr MCP」；ChatGPT / Claude 保持原文。

@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.1
+// @version      0.1.2
 // @description  将 fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -125,6 +125,12 @@
     'Open menu': { 'zh-CN': '打开菜单', 'zh-TW': '開啟選單' },
     'Close menu': { 'zh-CN': '关闭菜单', 'zh-TW': '關閉選單' },
     'Freelance on Fiverr': { 'zh-CN': '在 Fiverr 接单', 'zh-TW': '在 Fiverr 接案' },
+    'Connect to your AI': { 'zh-CN': '连接你的 AI', 'zh-TW': '連接你的 AI' },
+    'Search for top talent on Fiverr directly from your AI tools.': {
+      'zh-CN': '直接从你的 AI 工具中搜索 Fiverr 上的顶尖人才。',
+      'zh-TW': '直接從你的 AI 工具中搜尋 Fiverr 上的頂尖人才。',
+    },
+    'Learn more about Fiverr MCP': { 'zh-CN': '了解 Fiverr MCP', 'zh-TW': '了解 Fiverr MCP' },
     'Sign in': { 'zh-CN': '登录', 'zh-TW': '登入' },
     'Join': { 'zh-CN': '注册', 'zh-TW': '註冊' },
     'Join Fiverr': { 'zh-CN': '注册 Fiverr', 'zh-TW': '註冊 Fiverr' },

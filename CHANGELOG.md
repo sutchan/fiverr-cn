@@ -2,6 +2,13 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.2] - 2026-12-15
+
+### 新增
+
+- 补齐页头「Connect to your AI」入口及 AI 工具下拉菜单：连接提示、搜索说明与「了解 Fiverr MCP」链接，共 3 条词条；ChatGPT / Claude 品牌名保留原文。
+- 词典规模增至 963 条，动态规则保持 64 条。
+
 ## [0.1.1] - 2026-12-15
 
 ### 新增
