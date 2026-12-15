@@ -74,5 +74,10 @@
     'You will find your invoices under the Billing history tab.': { 'zh-CN': '你可以在账单历史标签页中找到发票。', 'zh-TW': '你可以在帳單歷史標籤頁中找到發票。' },
     'tab.': { 'zh-CN': '标签页中找到发票。', 'zh-TW': '標籤頁中找到發票。' },
     'I want to get invoices via email as well.': { 'zh-CN': '我还希望通过电子邮件接收发票。', 'zh-TW': '我還希望透過電子郵件接收發票。' },
+    'Add a payment method': { 'zh-CN': '添加付款方式', 'zh-TW': '新增付款方式' },
+    "Recurring payments are charged to your default payment method if you don't have enough available funds. You can change your default payment method at any time.": { 'zh-CN': '如果你的可用资金不足，定期付款会从默认付款方式扣款。你可以随时更改默认付款方式。', 'zh-TW': '如果你的可用資金不足，定期付款會從預設付款方式扣款。你可以隨時變更預設付款方式。' },
+    'Available balance': { 'zh-CN': '可用余额', 'zh-TW': '可用餘額' },
+    'Fiverr balance': { 'zh-CN': 'Fiverr 余额', 'zh-TW': 'Fiverr 餘額' },
+    'Funds from canceled orders.': { 'zh-CN': '来自已取消订单的资金。', 'zh-TW': '來自已取消訂單的資金。' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

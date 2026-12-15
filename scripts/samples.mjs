@@ -88,4 +88,7 @@ export const SAMPLES = [
   ['Invoices', 'zh-TW', '發票'],
   ['I want to get invoices via email as well.', 'zh-CN', '我还希望通过电子邮件接收发票。'],
   ['You will find your invoices under the Billing history tab.', 'zh-CN', '你可以在账单历史标签页中找到发票。'],
+  ['Available balance', 'zh-TW', '可用餘額'],
+  ['Funds from canceled orders.', 'zh-CN', '来自已取消订单的资金。'],
+  ['Add a payment method', 'zh-CN', '添加付款方式'],
 ];

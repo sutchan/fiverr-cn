@@ -2,6 +2,14 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.11] - 2026-12-15
+
+### 新增
+
+- 补齐付款方式页：定期扣款说明、可用余额、Fiverr 余额与取消订单资金说明。
+- 补齐 `Add a payment method` 按钮变体。
+- 词典增至 1158 条，动态规则保持 74 条。
+
 ## [0.1.10] - 2026-12-15
 
 ### 新增
