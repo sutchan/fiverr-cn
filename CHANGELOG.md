@@ -2,6 +2,21 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.3] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/contact-seller.js`（4 条 + 4 规则）：`Away`、相关服务标题 `People Who Viewed This Service Also Viewed`、两条快捷提问，以及 `Message {名 姓}`、`Ask {name} a question or…`、`👋 Hey {name}, can you help me with…`、`Avg. response time: N Hour`（大写 H 与冒号写法）四条动态规则。
+- 新增 `src/dict/pro-packages.js`（19 条）：项目管理服务的套餐卡片标题与说明句、`Package`、`Unlimited`、九个能力行（含 `Define deliveries & KPIs`、`Generate project diagrams`），以及三类按月留任套餐名与描述。
+
+### 说明
+
+- `Message {name}` 规则限定为「名 + 姓」或「名 + 首字母」，避免把 `Message Center` 一类功能名误当成收件人；仅单个名字时不翻译，保留原文更安全。
+
+### 变更
+
+- 词典 1676 条 / 100 规则 / 50 模块；产物 251,576 字节（245.7 KB）。
+
 ## [0.2.2] - 2026-12-15
 
 ### 新增

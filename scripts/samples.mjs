@@ -6,6 +6,9 @@
  */
 export const SAMPLES = [
   ['Home', 'zh-CN', '首页'],
+  ['Message Ullana K.', 'zh-CN', '给 Ullana K. 发消息'],
+  ['Avg. response time: 1 Hour', 'zh-TW', '平均回應時間：1 小時'],
+  ['Ask Ullana K. a question or share your project details (requirements, timeline, budget, etc.)', 'zh-CN', '向 Ullana K. 提问，或分享你的项目详情（需求、时间线、预算等）'],
   ['Didn’t receive it? Wait a few minutes, or resend link', 'zh-CN', '没收到？请等几分钟，或重新发送链接'],
   ['Looks like there’s a problem to connect via your Google account. Please try again.', 'zh-CN', '通过你的 Google 账号连接时出现问题，请重试。'],
   ['Email or username', 'zh-TW', '電子郵件或使用者名稱'],

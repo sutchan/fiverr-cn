@@ -47,6 +47,8 @@ export const MODULES = [
   'dict/social-impact',
   'dict/help-center',
   'dict/auth-flow',
+  'dict/contact-seller',
+  'dict/pro-packages',
   'dict/checkout',
   'dict/patterns',
   'core/translator',
