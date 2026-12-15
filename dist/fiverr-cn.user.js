@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.6
+// @version      0.2.7
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -2900,6 +2900,7 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'ABOUT US': { 'zh-CN': '关于我们', 'zh-TW': '關於我們' },
     'Making way for': { 'zh-CN': '为', 'zh-TW': '為' },
     breakthroughs: { 'zh-CN': '突破铺路', 'zh-TW': '突破鋪路' },
     "At Fiverr, we're connecting every business to the world's most skilled digital freelancers, in the simplest way possible.": {

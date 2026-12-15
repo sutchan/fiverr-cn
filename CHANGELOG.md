@@ -2,6 +2,20 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.7] - 2026-12-15
+
+### 新增
+
+- `about-us.js` 补页头 `ABOUT US` 眉标（关于我们 / 關於我們）。
+
+### 说明
+
+- `/about-us` 全页 48 条可见文案已逐条核对：除品牌名（Senia Jewelry / PolyAI / Vontelle Eyewear）与三篇指南文章的标题外，其余均在词典命中；`How Fiverr works` 由 `nav.js` 的 `How Fiverr Works` 经大小写不敏感查表覆盖，未重复收录。
+
+### 变更
+
+- 词典 1797 条 / 102 规则 / 55 模块；产物 282,964 字节（276.3 KB）。
+
 ## [0.2.6] - 2026-12-15
 
 ### 新增

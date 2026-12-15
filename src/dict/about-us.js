@@ -7,6 +7,7 @@
   'use strict';
 
   ns.dictionary.add({
+    'ABOUT US': { 'zh-CN': '关于我们', 'zh-TW': '關於我們' },
     // 主标题在 DOM 中被 <em> 拆成两段文本节点
     'Making way for': { 'zh-CN': '为', 'zh-TW': '為' },
     breakthroughs: { 'zh-CN': '突破铺路', 'zh-TW': '突破鋪路' },
