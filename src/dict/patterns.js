@@ -1,7 +1,7 @@
 /**
  * 词典：动态规则（时间、数量、价格标签、评价与页面标题）
  * path: src/dict/patterns.js
- * version: 0.1.1
+ * version: 0.1.3
  *
  * 规则约束：禁止 g / y 标记；模板使用 $1..$n 捕获；顺序即优先级。
  */
@@ -62,6 +62,7 @@
     { test: /^(\d+)[–-](\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1–$2 小时', 'zh-TW': '每週 $1–$2 小時' },
     { test: /^(\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1 小时', 'zh-TW': '每週 $1 小時' },
     { test: /^From\s+(US\$[\d,.]+)$/, 'zh-CN': '低至 $1', 'zh-TW': '低至 $1' },
+    { test: /^From\s+((?:[A-Z]{1,3})?[¥$€£₹][\d,.]+)\/project$/, 'zh-CN': '低至 $1/项目', 'zh-TW': '低至 $1/專案' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?) clients?$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?)$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Over ([\d,.]+[kKmM]?) orders$/, 'zh-CN': '超过 $1 个订单', 'zh-TW': '超過 $1 個訂單' },

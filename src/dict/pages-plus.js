@@ -1,13 +1,28 @@
 /**
  * 词典：公开页面 UI、Gig / 卖家主页 / 注册与入驻补充
  * path: src/dict/pages-plus.js
- * version: 0.1.1
+ * version: 0.1.3
  */
 ((ns) => {
   'use strict';
 
   ns.dictionary.add({
     'Find services': { 'zh-CN': '查找服务', 'zh-TW': '尋找服務' },
+    'Find freelance talent — your way': { 'zh-CN': '以你的方式寻找自由职业人才', 'zh-TW': '以你的方式尋找自由工作人才' },
+    "Fiverr's AI headhunter": { 'zh-CN': 'Fiverr 的 AI 猎头', 'zh-TW': 'Fiverr 的 AI 獵頭' },
+    'Hi! What are you hiring for today?': { 'zh-CN': '你好！你今天想招聘什么？', 'zh-TW': '你好！你今天想招聘什麼？' },
+    'e.g. A logo for my bakery': { 'zh-CN': '例如：为我的面包店设计 Logo', 'zh-TW': '例如：為我的麵包店設計 Logo' },
+    "Save the endless search — we'll source, interview, and vet freelancers for you.": {
+      'zh-CN': '无需再无尽搜索——我们会为你寻找、面试并审核自由职业者。',
+      'zh-TW': '無需再無盡搜尋——我們會為你尋找、面試並審核自由工作者。',
+    },
+    'Get a team built for you': { 'zh-CN': '为你组建专属团队', 'zh-TW': '為你組建專屬團隊' },
+    "Big project? No problem. We'll build a freelance team and fully execute your project.": {
+      'zh-CN': '项目很大？没问题。我们会组建自由职业者团队，全面执行你的项目。',
+      'zh-TW': '專案很大？沒問題。我們會組建自由工作者團隊，全面執行你的專案。',
+    },
+    'Custom pricing': { 'zh-CN': '定制价格', 'zh-TW': '客製價格' },
+    'Book free consultation': { 'zh-CN': '预约免费咨询', 'zh-TW': '預約免費諮詢' },
     'Trending': { 'zh-CN': '热门', 'zh-TW': '熱門' },
     'Turn your expertise into a global business': { 'zh-CN': '把你的专业能力转化为全球业务', 'zh-TW': '把你的專業能力轉化為全球業務' },
     'Turn your expertise': { 'zh-CN': '把你的专业能力', 'zh-TW': '把你的專業能力' },

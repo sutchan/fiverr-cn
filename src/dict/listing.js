@@ -1,7 +1,7 @@
 /**
  * 词典：分类页、搜索结果页、筛选与 Gig 卡片
  * path: src/dict/listing.js
- * version: 0.1.1
+ * version: 0.1.3
  */
 ((ns) => {
   'use strict';
@@ -57,6 +57,16 @@
     'Show more': { 'zh-CN': '显示更多', 'zh-TW': '顯示更多' },
     'Showing results for': { 'zh-CN': '搜索结果：', 'zh-TW': '搜尋結果：' },
     'Search results': { 'zh-CN': '搜索结果', 'zh-TW': '搜尋結果' },
+    'Freelance network': { 'zh-CN': '自由职业者网络', 'zh-TW': '自由工作者網路' },
+    'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供回饋' },
+    'Based on your activity': { 'zh-CN': '基于你的活动', 'zh-TW': '依據你的活動' },
+    'Recently viewed': { 'zh-CN': '最近浏览', 'zh-TW': '最近瀏覽' },
+    'All hires': { 'zh-CN': '全部雇佣', 'zh-TW': '全部雇用' },
+    'Your lists': { 'zh-CN': '你的列表', 'zh-TW': '你的清單' },
+    'While browsing, click the heart icon to save freelancers or services that stood out.': {
+      'zh-CN': '浏览时，点击爱心图标即可收藏让你眼前一亮的自由职业者或服务。',
+      'zh-TW': '瀏覽時，點擊愛心圖示即可收藏讓你眼前一亮的自由工作者或服務。',
+    },
     'Results for': { 'zh-CN': '搜索结果：', 'zh-TW': '搜尋結果：' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

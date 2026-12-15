@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/core/translator.js
- * version: 0.1.1
+ * version: 0.1.3
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典；异步 API 兜底作为扩展预留。
@@ -66,6 +66,13 @@
 
     // Member since Aug 2018
     m = src.match(/^Member since ([A-Za-z]{3,9})\s+(\d{4})$/);
+    if (m) {
+      const mo = monthNumber(m[1]);
+      return mo ? `${m[2]}年${mo}月加入` : null;
+    }
+
+    // Joined in March 2020
+    m = src.match(/^Joined in ([A-Za-z]{3,9})\s+(\d{4})$/);
     if (m) {
       const mo = monthNumber(m[1]);
       return mo ? `${m[2]}年${mo}月加入` : null;

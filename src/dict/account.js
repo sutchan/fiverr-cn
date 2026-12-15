@@ -1,12 +1,47 @@
 /**
  * 词典：买家工作台、订单、收件箱与账户设置
  * path: src/dict/account.js
- * version: 0.1.1
+ * version: 0.1.3
  */
 ((ns) => {
   'use strict';
 
   ns.dictionary.add({
+    'Client profile': { 'zh-CN': '客户资料', 'zh-TW': '客戶資料' },
+    'Create your client profile on Fiverr.': { 'zh-CN': '在 Fiverr 创建你的客户资料。', 'zh-TW': '在 Fiverr 建立你的客戶資料。' },
+    'Are you a freelancer? Visit your': { 'zh-CN': '你是自由职业者吗？访问你的', 'zh-TW': '你是自由工作者嗎？前往你的' },
+    'freelancer profile': { 'zh-CN': '自由职业者资料', 'zh-TW': '自由工作者檔案' },
+    'to view and update it.': { 'zh-CN': '查看并更新。', 'zh-TW': '查看並更新。' },
+    'Public view': { 'zh-CN': '公开视图', 'zh-TW': '公開檢視' },
+    "You're nearly there, add a few more details to complete your profile.": {
+      'zh-CN': '快完成了，再补充一些详细信息即可完善你的资料。',
+      'zh-TW': '快完成了，再補充一些詳細資訊即可完善你的檔案。',
+    },
+    'Your Fiverr Name': { 'zh-CN': '你的 Fiverr 名称', 'zh-TW': '你的 Fiverr 名稱' },
+    'China': { 'zh-CN': '中国', 'zh-TW': '中國' },
+    'Quick links': { 'zh-CN': '快速链接', 'zh-TW': '快速連結' },
+    'Overview': { 'zh-CN': '概览', 'zh-TW': '概覽' },
+    'Share details about yourself, your business, and what services you’re looking to order.': {
+      'zh-CN': '分享你的个人情况、业务信息，以及你希望订购的服务。',
+      'zh-TW': '分享你的個人情況、業務資訊，以及你希望訂購的服務。',
+    },
+    'Add': { 'zh-CN': '添加', 'zh-TW': '新增' },
+    'Communication preferences': { 'zh-CN': '沟通偏好', 'zh-TW': '溝通偏好' },
+    'Speaks': { 'zh-CN': '使用语言', 'zh-TW': '使用語言' },
+    'Preferred hours': { 'zh-CN': '首选时段', 'zh-TW': '偏好時段' },
+    'Chinese (Basic)': { 'zh-CN': '中文（基础）', 'zh-TW': '中文（基礎）' },
+    'Chinese': { 'zh-CN': '中文', 'zh-TW': '中文' },
+    '(Basic)': { 'zh-CN': '（基础）', 'zh-TW': '（基礎）' },
+    'Add preferred hours': { 'zh-CN': '添加首选时段', 'zh-TW': '新增偏好時段' },
+    'Reviews from freelancers': { 'zh-CN': '来自自由职业者的评价', 'zh-TW': '來自自由工作者的評價' },
+    "Here you'll see when freelancers you've worked with write a review about you.": {
+      'zh-CN': '与你合作过的自由职业者为你撰写评价后，会显示在这里。',
+      'zh-TW': '與你合作過的自由工作者為你撰寫評價後，會顯示在這裡。',
+    },
+    'Use the search box to find the digital services you need.': {
+      'zh-CN': '使用搜索框查找你需要的数字服务。',
+      'zh-TW': '使用搜尋框尋找你需要的數位服務。',
+    },
     'My Orders': { 'zh-CN': '我的订单', 'zh-TW': '我的訂單' },
     'All orders': { 'zh-CN': '全部订单', 'zh-TW': '全部訂單' },
     'Active orders': { 'zh-CN': '进行中的订单', 'zh-TW': '進行中的訂單' },

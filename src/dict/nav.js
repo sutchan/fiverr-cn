@@ -1,7 +1,7 @@
 /**
  * 词典：全局导航、页头、页脚、语言与无障碍入口
  * path: src/dict/nav.js
- * version: 0.1.2
+ * version: 0.1.3
  */
 ((ns) => {
   'use strict';
@@ -14,6 +14,13 @@
     'Close menu': { 'zh-CN': '关闭菜单', 'zh-TW': '關閉選單' },
     'Freelance on Fiverr': { 'zh-CN': '在 Fiverr 接单', 'zh-TW': '在 Fiverr 接案' },
     'Connect to your AI': { 'zh-CN': '连接你的 AI', 'zh-TW': '連接你的 AI' },
+    'Your job descriptions': { 'zh-CN': '你的职位描述', 'zh-TW': '你的職位描述' },
+    'Post a job description': { 'zh-CN': '发布职位描述', 'zh-TW': '發布職位描述' },
+    'Billing and payments': { 'zh-CN': '账单与付款', 'zh-TW': '帳單與付款' },
+    'Become a Seller': { 'zh-CN': '成为卖家', 'zh-TW': '成為賣家' },
+    'Exclusive features': { 'zh-CN': '专属功能', 'zh-TW': '專屬功能' },
+    'Invite your teammates': { 'zh-CN': '邀请你的团队成员', 'zh-TW': '邀請你的團隊成員' },
+    'Let us find your freelancer': { 'zh-CN': '让我们为你寻找自由职业者', 'zh-TW': '讓我們為你尋找自由工作者' },
     'Search for top talent on Fiverr directly from your AI tools.': {
       'zh-CN': '直接从你的 AI 工具中搜索 Fiverr 上的顶尖人才。',
       'zh-TW': '直接從你的 AI 工具中搜尋 Fiverr 上的頂尖人才。',

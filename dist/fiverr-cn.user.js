@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.2
+// @version      0.1.3
 // @description  将 fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -126,6 +126,13 @@
     'Close menu': { 'zh-CN': '关闭菜单', 'zh-TW': '關閉選單' },
     'Freelance on Fiverr': { 'zh-CN': '在 Fiverr 接单', 'zh-TW': '在 Fiverr 接案' },
     'Connect to your AI': { 'zh-CN': '连接你的 AI', 'zh-TW': '連接你的 AI' },
+    'Your job descriptions': { 'zh-CN': '你的职位描述', 'zh-TW': '你的職位描述' },
+    'Post a job description': { 'zh-CN': '发布职位描述', 'zh-TW': '發布職位描述' },
+    'Billing and payments': { 'zh-CN': '账单与付款', 'zh-TW': '帳單與付款' },
+    'Become a Seller': { 'zh-CN': '成为卖家', 'zh-TW': '成為賣家' },
+    'Exclusive features': { 'zh-CN': '专属功能', 'zh-TW': '專屬功能' },
+    'Invite your teammates': { 'zh-CN': '邀请你的团队成员', 'zh-TW': '邀請你的團隊成員' },
+    'Let us find your freelancer': { 'zh-CN': '让我们为你寻找自由职业者', 'zh-TW': '讓我們為你尋找自由工作者' },
     'Search for top talent on Fiverr directly from your AI tools.': {
       'zh-CN': '直接从你的 AI 工具中搜索 Fiverr 上的顶尖人才。',
       'zh-TW': '直接從你的 AI 工具中搜尋 Fiverr 上的頂尖人才。',
@@ -609,6 +616,16 @@
     'Show more': { 'zh-CN': '显示更多', 'zh-TW': '顯示更多' },
     'Showing results for': { 'zh-CN': '搜索结果：', 'zh-TW': '搜尋結果：' },
     'Search results': { 'zh-CN': '搜索结果', 'zh-TW': '搜尋結果' },
+    'Freelance network': { 'zh-CN': '自由职业者网络', 'zh-TW': '自由工作者網路' },
+    'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供回饋' },
+    'Based on your activity': { 'zh-CN': '基于你的活动', 'zh-TW': '依據你的活動' },
+    'Recently viewed': { 'zh-CN': '最近浏览', 'zh-TW': '最近瀏覽' },
+    'All hires': { 'zh-CN': '全部雇佣', 'zh-TW': '全部雇用' },
+    'Your lists': { 'zh-CN': '你的列表', 'zh-TW': '你的清單' },
+    'While browsing, click the heart icon to save freelancers or services that stood out.': {
+      'zh-CN': '浏览时，点击爱心图标即可收藏让你眼前一亮的自由职业者或服务。',
+      'zh-TW': '瀏覽時，點擊愛心圖示即可收藏讓你眼前一亮的自由工作者或服務。',
+    },
     'Results for': { 'zh-CN': '搜索结果：', 'zh-TW': '搜尋結果：' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -726,6 +743,21 @@
   'use strict';
   ns.dictionary.add({
     'Find services': { 'zh-CN': '查找服务', 'zh-TW': '尋找服務' },
+    'Find freelance talent — your way': { 'zh-CN': '以你的方式寻找自由职业人才', 'zh-TW': '以你的方式尋找自由工作人才' },
+    "Fiverr's AI headhunter": { 'zh-CN': 'Fiverr 的 AI 猎头', 'zh-TW': 'Fiverr 的 AI 獵頭' },
+    'Hi! What are you hiring for today?': { 'zh-CN': '你好！你今天想招聘什么？', 'zh-TW': '你好！你今天想招聘什麼？' },
+    'e.g. A logo for my bakery': { 'zh-CN': '例如：为我的面包店设计 Logo', 'zh-TW': '例如：為我的麵包店設計 Logo' },
+    "Save the endless search — we'll source, interview, and vet freelancers for you.": {
+      'zh-CN': '无需再无尽搜索——我们会为你寻找、面试并审核自由职业者。',
+      'zh-TW': '無需再無盡搜尋——我們會為你尋找、面試並審核自由工作者。',
+    },
+    'Get a team built for you': { 'zh-CN': '为你组建专属团队', 'zh-TW': '為你組建專屬團隊' },
+    "Big project? No problem. We'll build a freelance team and fully execute your project.": {
+      'zh-CN': '项目很大？没问题。我们会组建自由职业者团队，全面执行你的项目。',
+      'zh-TW': '專案很大？沒問題。我們會組建自由工作者團隊，全面執行你的專案。',
+    },
+    'Custom pricing': { 'zh-CN': '定制价格', 'zh-TW': '客製價格' },
+    'Book free consultation': { 'zh-CN': '预约免费咨询', 'zh-TW': '預約免費諮詢' },
     'Trending': { 'zh-CN': '热门', 'zh-TW': '熱門' },
     'Turn your expertise into a global business': { 'zh-CN': '把你的专业能力转化为全球业务', 'zh-TW': '把你的專業能力轉化為全球業務' },
     'Turn your expertise': { 'zh-CN': '把你的专业能力', 'zh-TW': '把你的專業能力' },
@@ -936,6 +968,41 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'Client profile': { 'zh-CN': '客户资料', 'zh-TW': '客戶資料' },
+    'Create your client profile on Fiverr.': { 'zh-CN': '在 Fiverr 创建你的客户资料。', 'zh-TW': '在 Fiverr 建立你的客戶資料。' },
+    'Are you a freelancer? Visit your': { 'zh-CN': '你是自由职业者吗？访问你的', 'zh-TW': '你是自由工作者嗎？前往你的' },
+    'freelancer profile': { 'zh-CN': '自由职业者资料', 'zh-TW': '自由工作者檔案' },
+    'to view and update it.': { 'zh-CN': '查看并更新。', 'zh-TW': '查看並更新。' },
+    'Public view': { 'zh-CN': '公开视图', 'zh-TW': '公開檢視' },
+    "You're nearly there, add a few more details to complete your profile.": {
+      'zh-CN': '快完成了，再补充一些详细信息即可完善你的资料。',
+      'zh-TW': '快完成了，再補充一些詳細資訊即可完善你的檔案。',
+    },
+    'Your Fiverr Name': { 'zh-CN': '你的 Fiverr 名称', 'zh-TW': '你的 Fiverr 名稱' },
+    'China': { 'zh-CN': '中国', 'zh-TW': '中國' },
+    'Quick links': { 'zh-CN': '快速链接', 'zh-TW': '快速連結' },
+    'Overview': { 'zh-CN': '概览', 'zh-TW': '概覽' },
+    'Share details about yourself, your business, and what services you’re looking to order.': {
+      'zh-CN': '分享你的个人情况、业务信息，以及你希望订购的服务。',
+      'zh-TW': '分享你的個人情況、業務資訊，以及你希望訂購的服務。',
+    },
+    'Add': { 'zh-CN': '添加', 'zh-TW': '新增' },
+    'Communication preferences': { 'zh-CN': '沟通偏好', 'zh-TW': '溝通偏好' },
+    'Speaks': { 'zh-CN': '使用语言', 'zh-TW': '使用語言' },
+    'Preferred hours': { 'zh-CN': '首选时段', 'zh-TW': '偏好時段' },
+    'Chinese (Basic)': { 'zh-CN': '中文（基础）', 'zh-TW': '中文（基礎）' },
+    'Chinese': { 'zh-CN': '中文', 'zh-TW': '中文' },
+    '(Basic)': { 'zh-CN': '（基础）', 'zh-TW': '（基礎）' },
+    'Add preferred hours': { 'zh-CN': '添加首选时段', 'zh-TW': '新增偏好時段' },
+    'Reviews from freelancers': { 'zh-CN': '来自自由职业者的评价', 'zh-TW': '來自自由工作者的評價' },
+    "Here you'll see when freelancers you've worked with write a review about you.": {
+      'zh-CN': '与你合作过的自由职业者为你撰写评价后，会显示在这里。',
+      'zh-TW': '與你合作過的自由工作者為你撰寫評價後，會顯示在這裡。',
+    },
+    'Use the search box to find the digital services you need.': {
+      'zh-CN': '使用搜索框查找你需要的数字服务。',
+      'zh-TW': '使用搜尋框尋找你需要的數位服務。',
+    },
     'My Orders': { 'zh-CN': '我的订单', 'zh-TW': '我的訂單' },
     'All orders': { 'zh-CN': '全部订单', 'zh-TW': '全部訂單' },
     'Active orders': { 'zh-CN': '进行中的订单', 'zh-TW': '進行中的訂單' },
@@ -1268,6 +1335,7 @@
     { test: /^(\d+)[–-](\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1–$2 小时', 'zh-TW': '每週 $1–$2 小時' },
     { test: /^(\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1 小时', 'zh-TW': '每週 $1 小時' },
     { test: /^From\s+(US\$[\d,.]+)$/, 'zh-CN': '低至 $1', 'zh-TW': '低至 $1' },
+    { test: /^From\s+((?:[A-Z]{1,3})?[¥$€£₹][\d,.]+)\/project$/, 'zh-CN': '低至 $1/项目', 'zh-TW': '低至 $1/專案' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?) clients?$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?)$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
     { test: /^Over ([\d,.]+[kKmM]?) orders$/, 'zh-CN': '超过 $1 个订单', 'zh-TW': '超過 $1 個訂單' },
@@ -1342,6 +1410,11 @@
       return null;
     }
     m = src.match(/^Member since ([A-Za-z]{3,9})\s+(\d{4})$/);
+    if (m) {
+      const mo = monthNumber(m[1]);
+      return mo ? `${m[2]}年${mo}月加入` : null;
+    }
+    m = src.match(/^Joined in ([A-Za-z]{3,9})\s+(\d{4})$/);
     if (m) {
       const mo = monthNumber(m[1]);
       return mo ? `${m[2]}年${mo}月加入` : null;
