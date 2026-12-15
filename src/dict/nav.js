@@ -89,5 +89,16 @@
     'Fiverr on Facebook': { 'zh-CN': 'Fiverr 的 Facebook', 'zh-TW': 'Fiverr 的 Facebook' },
     'Fiverr on Pinterest': { 'zh-CN': 'Fiverr 的 Pinterest', 'zh-TW': 'Fiverr 的 Pinterest' },
     'Fiverr on Twitter': { 'zh-CN': 'Fiverr 的 Twitter', 'zh-TW': 'Fiverr 的 Twitter' },
+
+    // 买家侧卖家招募 CTA（空状态卡片）
+    'Selling on Fiverr is super easy.': {
+      'zh-CN': '在 Fiverr 上卖服务非常简单。',
+      'zh-TW': '在 Fiverr 上賣服務非常簡單。',
+    },
+    'Start selling now and be a part of our seller community!': {
+      'zh-CN': '立即开始卖服务，加入我们的卖家社区！',
+      'zh-TW': '立即開始賣服務，加入我們的賣家社群！',
+    },
+    'Start Selling': { 'zh-CN': '开始卖服务', 'zh-TW': '開始賣服務' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

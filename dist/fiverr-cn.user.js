@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.1.17
+// @version      0.1.18
 // @description  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @description:zh-CN  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @author       sutchan
@@ -209,6 +209,15 @@
     'Fiverr on Facebook': { 'zh-CN': 'Fiverr 的 Facebook', 'zh-TW': 'Fiverr 的 Facebook' },
     'Fiverr on Pinterest': { 'zh-CN': 'Fiverr 的 Pinterest', 'zh-TW': 'Fiverr 的 Pinterest' },
     'Fiverr on Twitter': { 'zh-CN': 'Fiverr 的 Twitter', 'zh-TW': 'Fiverr 的 Twitter' },
+    'Selling on Fiverr is super easy.': {
+      'zh-CN': '在 Fiverr 上卖服务非常简单。',
+      'zh-TW': '在 Fiverr 上賣服務非常簡單。',
+    },
+    'Start selling now and be a part of our seller community!': {
+      'zh-CN': '立即开始卖服务，加入我们的卖家社区！',
+      'zh-TW': '立即開始賣服務，加入我們的賣家社群！',
+    },
+    'Start Selling': { 'zh-CN': '开始卖服务', 'zh-TW': '開始賣服務' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -1850,6 +1859,356 @@
       'zh-CN': '发现哪些关键词有效',
       'zh-TW': '發現哪些關鍵字有效',
     },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Repeat business': { 'zh-CN': '复购业务', 'zh-TW': '重複購買業務' },
+    'Keyword research': { 'zh-CN': '关键词研究', 'zh-TW': '關鍵字研究' },
+    'See which keywords buyers are searching for, how likely those searches result in orders, and the average price paid for those orders.': {
+      'zh-CN': '查看买家在搜索哪些关键词、这些搜索转化为订单的可能性，以及这些订单的平均成交价。',
+      'zh-TW': '查看買家在搜尋哪些關鍵字、這些搜尋轉化為訂單的可能性，以及這些訂單的平均成交價。',
+    },
+    'Then, use these insights to optimize your Gigs.': {
+      'zh-CN': '然后，用这些洞察优化你的服务。',
+      'zh-TW': '然後，用這些洞察優化你的服務。',
+    },
+    'See which keywords buyers are searching for, how likely those searches result in orders, and the average price paid for those orders. Then, use these insights to optimize your Gigs.': {
+      'zh-CN': '查看买家在搜索哪些关键词、这些搜索转化为订单的可能性，以及这些订单的平均成交价。然后，用这些洞察优化你的服务。',
+      'zh-TW': '查看買家在搜尋哪些關鍵字、這些搜尋轉化為訂單的可能性，以及這些訂單的平均成交價。然後，用這些洞察優化你的服務。',
+    },
+    'Tell me more': { 'zh-CN': '详细了解', 'zh-TW': '詳細瞭解' },
+    'Discover new keywords': { 'zh-CN': '发现新关键词', 'zh-TW': '發現新關鍵字' },
+    'Learn how this data can help you identify new keywords for your existing or new Gigs.': {
+      'zh-CN': '了解这些数据如何帮你为现有服务或新服务找到关键词。',
+      'zh-TW': '瞭解這些數據如何幫你為現有服務或新服務找到關鍵字。',
+    },
+    "Fiverr's Tips": { 'zh-CN': 'Fiverr 技巧', 'zh-TW': 'Fiverr 技巧' },
+    'Metrics': { 'zh-CN': '指标', 'zh-TW': '指標' },
+    'Title and description': { 'zh-CN': '标题与描述', 'zh-TW': '標題與描述' },
+    'Top keywords': { 'zh-CN': '热门关键词', 'zh-TW': '熱門關鍵字' },
+    'Keyword performance': { 'zh-CN': '关键词表现', 'zh-TW': '關鍵字表現' },
+    'Determine which metrics are most important to you (avg. rank, search volume, avg. order price, conversion rate, etc.), filter the table accordingly, and place the strongest-performing keyword(s) in that metric category front and center in your Gig title.': {
+      'zh-CN': '判断哪些指标对你最重要（平均排名、搜索量、平均订单价、转化率等），据此筛选表格，再把该指标下表现最强的关键词放到服务标题最显眼的位置。',
+      'zh-TW': '判斷哪些指標對你最重要（平均排名、搜尋量、平均訂單價、轉換率等），據此篩選表格，再把該指標下表現最強的關鍵字放到服務標題最顯眼的位置。',
+    },
+    'Keep in mind that low competition is better than high competition.': {
+      'zh-CN': '记住：竞争度低比竞争度高更好。',
+      'zh-TW': '記住：競爭度低比競爭度高更好。',
+    },
+    'Keep your Gig title and description clear, readable, and relevant to your Gig. Confusing titles and descriptions that are overloaded with keywords might negatively impact conversion rates.': {
+      'zh-CN': '让服务标题和描述保持清晰、易读，并与服务本身相关。堆砌关键词、让人费解的标题和描述可能会拉低转化率。',
+      'zh-TW': '讓服務標題與描述保持清晰、易讀，並與服務本身相關。堆砌關鍵字、讓人費解的標題與描述可能會拉低轉換率。',
+    },
+    'See which keyword search terms are currently earning the most exposure for your Gig, leading buyers to your Gig page, and landing you orders.': {
+      'zh-CN': '查看目前哪些关键词为你的服务带来最多曝光、把买家引到服务页并最终成交。',
+      'zh-TW': '查看目前哪些關鍵字為你的服務帶來最多曝光、把買家引到服務頁並最終成交。',
+    },
+    'View Top Keywords': { 'zh-CN': '查看热门关键词', 'zh-TW': '查看熱門關鍵字' },
+    "Give new keywords at least 30 days to impact your Gig's visibility and performance. Then check back in to see if you should change things up again.": {
+      'zh-CN': '给新关键词至少 30 天时间，观察它对服务曝光和表现的影响，然后再回来看看是否需要再次调整。',
+      'zh-TW': '給新關鍵字至少 30 天時間，觀察它對服務曝光與表現的影響，然後再回來看看是否需要再次調整。',
+    },
+    'currently': { 'zh-CN': '目前', 'zh-TW': '目前' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'How the Fiverr level system works': {
+      'zh-CN': 'Fiverr 等级系统如何运作',
+      'zh-TW': 'Fiverr 等級系統如何運作',
+    },
+    'Ongoing evaluations': { 'zh-CN': '持续评估', 'zh-TW': '持續評估' },
+    'When you have active Gigs, there are daily evaluations of all 6 metrics: Success score, rating, response rate, orders, Unique clients, and earnings.': {
+      'zh-CN': '当你有上架服务时，系统会每天评估全部 6 项指标：成功评分、评分、响应率、订单、独立客户和收益。',
+      'zh-TW': '當你有上架服務時，系統會每天評估全部 6 項指標：成功評分、評分、回應率、訂單、獨立客戶和收益。',
+    },
+    "Once all 6 metrics qualify for the next level, you'll be eligible to move up.": {
+      'zh-CN': '当 6 项指标全部达到下一等级的要求，你就有资格升级。',
+      'zh-TW': '當 6 項指標全部達到下一等級的要求，你就有資格升級。',
+    },
+    'Note: Eligibility for Top Rated requires an additional evaluation.': {
+      'zh-CN': '注意：顶级卖家资格需要额外评估。',
+      'zh-TW': '注意：頂級賣家資格需要額外評估。',
+    },
+    "If any of your top row metrics (success score, rating, or response rate) fall below the required criteria for your current level, you'll have a grace period to improve and maintain your current level.": {
+      'zh-CN': '如果你的核心指标（成功评分、评分或响应率）中有任何一项低于当前等级的要求，你会有一段宽限期来改进并维持当前等级。',
+      'zh-TW': '如果你的核心指標（成功評分、評分或回應率）中有任何一項低於當前等級的要求，你會有一段寬限期來改進並維持當前等級。',
+    },
+    "If you're unable to improve during this time, you will move to the level corresponding to your stats.": {
+      'zh-CN': '如果你在此期间未能改善，将按你的数据调整到对应等级。',
+      'zh-TW': '如果你在此期間未能改善，將按你的數據調整到對應等級。',
+    },
+    'Learn more about the level system': {
+      'zh-CN': '进一步了解等级系统',
+      'zh-TW': '進一步瞭解等級系統',
+    },
+    'All freelancers on Fiverr can add their portfolio, top clients, and an intro video to their profile, as well as offer milestone payments, send custom offers, and meet over Zoom in active order chats.': {
+      'zh-CN': 'Fiverr 上的所有自由职业者都可以在资料中添加作品集、重要客户和介绍视频，还可以提供里程碑付款、发送定制报价，并在进行中的订单聊天里通过 Zoom 会面。',
+      'zh-TW': 'Fiverr 上的所有自由工作者都可以在資料中新增作品集、重要客戶和介紹影片，還可以提供里程碑付款、傳送自訂報價，並在進行中的訂單聊天裡透過 Zoom 會面。',
+    },
+    'Get even more benefits as a Pro': {
+      'zh-CN': '成为 Pro，解锁更多权益',
+      'zh-TW': '成為 Pro，解鎖更多權益',
+    },
+    'Work with Pro clients on business projects, increase visibility, add previous experience, and more by becoming a Pro freelancer.': {
+      'zh-CN': '成为 Pro 自由职业者，即可与 Pro 客户合作商业项目、提升曝光、添加过往经历等。',
+      'zh-TW': '成為 Pro 自由工作者，即可與 Pro 客戶合作商業專案、提升曝光、新增過往經歷等。',
+    },
+    'See eligibility details': {
+      'zh-CN': '查看资格详情',
+      'zh-TW': '查看資格詳情',
+    },
+    'The level system provides a clear and transparent reflection of your performance on Fiverr throughout your freelancing journey and is a contributing factor to visibility in the marketplace. As you gain more experience on the platform and advance to higher levels, you will access new benefits and tools to help you succeed.': {
+      'zh-CN': '等级系统清晰、透明地反映你在 Fiverr 自由职业历程中的表现，也是影响你在市场中曝光度的因素之一。随着你在平台上积累经验并晋升到更高等级，你将获得新的权益与工具来帮助你取得成功。',
+      'zh-TW': '等級系統清晰、透明地反映你在 Fiverr 自由工作歷程中的表現，也是影響你在市場中曝光度的因素之一。隨著你在平台上累積經驗並晉升到更高等級，你將獲得新的權益與工具來幫助你取得成功。',
+    },
+    'Each level has specific criteria for each of the 6 metrics (success score, rating, response rate, orders, unique clients, and earnings). Once you meet the criteria for Level 1 and Level 2, you will move up automatically. To progress to Top Rated, you will need to meet the criteria for all 6 metrics, plus pass an evaluation to confirm your eligibility.': {
+      'zh-CN': '每个等级对 6 项指标（成功评分、评分、响应率、订单、独立客户和收益）都有各自的达标要求。当你满足等级 1 和等级 2 的要求后，会自动升级。要晋升到顶级卖家，需要满足全部 6 项指标的要求，并通过一次评估来确认资格。',
+      'zh-TW': '每個等級對 6 項指標（成功評分、評分、回應率、訂單、獨立客戶和收益）都有各自的達標要求。當你滿足等級 1 和等級 2 的要求後，會自動升級。要晉升到頂級賣家，需要滿足全部 6 項指標的要求，並通過一次評估來確認資格。',
+    },
+    'Yes. If any of your top row metrics (success score, rating, response rate) fall below the required criteria for your current level, you will enter a grace period of 30 days. If you are unable to improve your stats during that time, you will move down to the level corresponding with your metrics.': {
+      'zh-CN': '会。如果你的核心指标（成功评分、评分、响应率）中有任何一项低于当前等级的要求，你将进入为期 30 天的宽限期。如果在此期间未能改善数据，就会降到与你的指标相对应的等级。',
+      'zh-TW': '會。如果你的核心指標（成功評分、評分、回應率）中有任何一項低於當前等級的要求，你將進入為期 30 天的寬限期。如果在此期間未能改善數據，就會降到與你的指標相對應的等級。',
+    },
+    'If you are Top Rated and are unable to improve your stats during a grace period, your account will be reviewed to determine whether you can remain Top Rated or need to move to a lower level.': {
+      'zh-CN': '如果你是顶级卖家，且在宽限期内未能改善数据，你的账户会被重新审核，以确定你是可以保留顶级卖家身份，还是需要降到更低等级。',
+      'zh-TW': '如果你是頂級賣家，且在寬限期內未能改善數據，你的帳戶會被重新審核，以確定你是可以保留頂級賣家身分，還是需要降到更低等級。',
+    },
+    'For metrics below the criteria for Level 1, you will move to Level 0.': {
+      'zh-CN': '若指标低于等级 1 的要求，你将降为等级 0。',
+      'zh-TW': '若指標低於等級 1 的要求，你將降為等級 0。',
+    },
+    'Badges for Level 1, Level 2, and Top Rated are shown in the marketplace on Gig cards, Gig pages, and freelancer profiles.': {
+      'zh-CN': '等级 1、等级 2 和顶级卖家的徽章会显示在市场上的服务卡片、服务页和自由职业者资料中。',
+      'zh-TW': '等級 1、等級 2 和頂級賣家的徽章會顯示在市場上的服務卡片、服務頁和自由工作者資料中。',
+    },
+    'There are no badges for new freelancers or Level 0.': {
+      'zh-CN': '新加入的自由职业者和等级 0 没有徽章。',
+      'zh-TW': '新加入的自由工作者和等級 0 沒有徽章。',
+    },
+    "Each freelancer's metrics are evaluated daily. As soon as you qualify to move up to Level 1 or Level 2 in all 6 metrics, you will automatically progress to that level. Advancing to Top Rated takes longer since there is an additional evaluation to review eligibility.": {
+      'zh-CN': '每位自由职业者的指标每天都会评估。一旦你在全部 6 项指标上都达到等级 1 或等级 2 的要求，就会自动晋升到该等级。晋升到顶级卖家需要更长时间，因为还要额外做一次资格评估。',
+      'zh-TW': '每位自由工作者的指標每天都會評估。一旦你在全部 6 項指標上都達到等級 1 或等級 2 的要求，就會自動晉升至該等級。晉升至頂級賣家需要更長時間，因為還要額外做一次資格評估。',
+    },
+    'If you are a Level 1 or Level 2 freelancer, and one or more of your top row metrics falls below the criteria for your current level, you will enter a 30-day grace period to recover. If you cannot improve your stats during that period, you will be moved to a lower level after the grace period.': {
+      'zh-CN': '如果你是等级 1 或等级 2 的自由职业者，且有一项或多项核心指标低于当前等级的要求，你将进入 30 天宽限期来恢复。如果在此期间无法改善数据，宽限期结束后你会被降级。',
+      'zh-TW': '如果你是等級 1 或等級 2 的自由工作者，且有一項或多項核心指標低於當前等級的要求，你將進入 30 天寬限期來恢復。如果在此期間無法改善數據，寬限期結束後你會遭到降級。',
+    },
+    "If you're a Top Rated freelancer who is unable to improve during the grace period, your level will not change immediately after the grace period. Instead, there will be an additional review to evaluate your eligibility to maintain Top Rated status.": {
+      'zh-CN': '如果你是顶级卖家且在宽限期内未能改善，等级不会在宽限期结束后立即变化，而是会通过一次额外审核来评估你是否能保留顶级卖家身份。',
+      'zh-TW': '如果你是頂級賣家且在寬限期內未能改善，等級不會在寬限期結束後立即變化，而是會透過一次額外審核來評估你是否能保留頂級賣家身分。',
+    },
+    'Pro freelancers are vetted and approved based on their professional experience, not their performance in the marketplace. Like all freelancers, their level status will depend on their metrics.': {
+      'zh-CN': 'Pro 自由职业者是根据其专业经验审核并批准的，而不是依据其在市场中的表现。和其他自由职业者一样，他们的等级状态取决于其指标。',
+      'zh-TW': 'Pro 自由工作者是依據其專業經驗審核並批准的，而不是依據其在市場中的表現。和其他自由工作者一樣，他們的等級狀態取決於其指標。',
+    },
+    'How is my success score calculated and how can I Improve?': {
+      'zh-CN': '我的成功评分如何计算，怎样才能提升？',
+      'zh-TW': '我的成功評分如何計算，怎樣才能提升？',
+    },
+    'Eligible freelancers can': {
+      'zh-CN': '符合条件的自由职业者可以',
+      'zh-TW': '符合條件的自由工作者可以',
+    },
+    'to be Pro freelancers.': {
+      'zh-CN': '成为 Pro 自由职业者。',
+      'zh-TW': '成為 Pro 自由工作者。',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Want to know what potential clients are looking for?': {
+      'zh-CN': '想知道潜在客户在找什么吗？',
+      'zh-TW': '想知道潛在客戶在找什麼嗎？',
+    },
+    'Join Seller Plus Kickstart for exclusive access to market research tools, insights, and analytics to create Gigs that get noticed.': {
+      'zh-CN': '加入 Seller Plus Kickstart，独家使用市场调研工具、洞察与数据分析，打造更容易被看见的服务。',
+      'zh-TW': '加入 Seller Plus Kickstart，獨家使用市場調研工具、洞察與資料分析，打造更容易被看見的服務。',
+    },
+    'Tell me more →': { 'zh-CN': '详细了解 →', 'zh-TW': '詳細瞭解 →' },
+    'Choose the category and sub-category most suitable for your Gig.': {
+      'zh-CN': '选择最适合你的服务的分类和子分类。',
+      'zh-TW': '選擇最適合你的服務的分類和子分類。',
+    },
+    'SELECT A CATEGORY': { 'zh-CN': '选择分类', 'zh-TW': '選擇分類' },
+    'SELECT A SUBCATEGORY': { 'zh-CN': '选择子分类', 'zh-TW': '選擇子分類' },
+    'Tag your Gig with buzz words that are relevant to the services you offer. Use all 5 tags to get found.': {
+      'zh-CN': '用与你所提供服务相关的热门关键词为服务打标签。用满 5 个标签，更容易被找到。',
+      'zh-TW': '用與你所提供服務相關的熱門關鍵字為服務加上標籤。用滿 5 個標籤，更容易被找到。',
+    },
+    'Positive keywords': { 'zh-CN': '正向关键词', 'zh-TW': '正向關鍵字' },
+    'Enter search terms you feel your buyers will use when looking for your service.': {
+      'zh-CN': '输入你认为买家在寻找你的服务时会使用的搜索词。',
+      'zh-TW': '輸入你認為買家在尋找你的服務時會使用的搜尋詞。',
+    },
+    '5 tags maximum. Use letters and numbers only.': {
+      'zh-CN': '最多 5 个标签。只能使用字母和数字。',
+      'zh-TW': '最多 5 個標籤。只能使用字母和數字。',
+    },
+    "I will do something I'm really good at": {
+      'zh-CN': '我将做我真正擅长的事情',
+      'zh-TW': '我將做我真正擅長的事情',
+    },
+    'As your Gig storefront, your title is the most important place to include keywords that buyers would likely use to search for a service like yours.': {
+      'zh-CN': '作为你的服务门面，标题是放置关键词最重要的位置，买家很可能会用这些关键词搜索像你这样的服务。',
+      'zh-TW': '作為你的服務門面，標題是放置關鍵字最重要的位置，買家很可能會用這些關鍵字搜尋像你這樣的服務。',
+    },
+    'As your Gig storefront, your': {
+      'zh-CN': '你的服务门面里，',
+      'zh-TW': '你的服務門面裡，',
+    },
+    'title is the most important place': {
+      'zh-CN': '标题是最重要的位置',
+      'zh-TW': '標題是最重要的位置',
+    },
+    'to include keywords that buyers would likely use to search for a service like yours.': {
+      'zh-CN': '用来放置买家搜索同类服务时很可能输入的关键词。',
+      'zh-TW': '用來放置買家搜尋同類服務時很可能輸入的關鍵字。',
+    },
+    'Start Defining Your Gig': {
+      'zh-CN': '开始完善你的服务',
+      'zh-TW': '開始完善你的服務',
+    },
+    'Create a catchy title.': {
+      'zh-CN': '拟一个吸引人的标题。',
+      'zh-TW': '擬一個吸引人的標題。',
+    },
+    'Choose a category that fits your Gig.': {
+      'zh-CN': '选择适合你服务的分类。',
+      'zh-TW': '選擇適合你服務的分類。',
+    },
+    'Add meta data to help buyers find more information regarding your Gig.': {
+      'zh-CN': '添加元数据，帮助买家找到更多关于你服务的信息。',
+      'zh-TW': '新增中繼資料，幫助買家找到更多關於你服務的資訊。',
+    },
+    'Add tags to help buyers find your Gig while searching.': {
+      'zh-CN': '添加标签，让买家在搜索时更容易找到你的服务。',
+      'zh-TW': '新增標籤，讓買家在搜尋時更容易找到你的服務。',
+    },
+    'General Gig Policy': { 'zh-CN': '服务通用政策', 'zh-TW': '服務通用政策' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Get to that first order faster with Kickstart': {
+      'zh-CN': '用 Kickstart 更快拿下第一笔订单',
+      'zh-TW': '用 Kickstart 更快拿下第一筆訂單',
+    },
+    'Join Kickstart and access exclusive tools, features, and Fiverr insights designed to fast-track your success': {
+      'zh-CN': '加入 Kickstart，获取专为加速你的成功而设计的专属工具、功能与 Fiverr 洞察',
+      'zh-TW': '加入 Kickstart，取得專為加速你的成功而設計的專屬工具、功能與 Fiverr 洞察',
+    },
+    'Join now': { 'zh-CN': '立即加入', 'zh-TW': '立即加入' },
+    'Unlock these benefits for just $15 per month': {
+      'zh-CN': '每月仅需 15 美元即可解锁这些权益',
+      'zh-TW': '每月僅需 15 美元即可解鎖這些權益',
+    },
+    'Get up and running': { 'zh-CN': '快速完成起步', 'zh-TW': '快速完成起步' },
+    'Enjoy step-by-step guidance including live sessions to successfully set up your business.': {
+      'zh-CN': '通过包含直播课程的分步指导，顺利完成业务搭建。',
+      'zh-TW': '透過包含直播課程的分步指導，順利完成業務搭建。',
+    },
+    "Show them what you've got": {
+      'zh-CN': '让他们看到你的实力',
+      'zh-TW': '讓他們看到你的實力',
+    },
+    'Build trust and credibility by showcasing your work experience to potential clients.': {
+      'zh-CN': '向潜在客户展示你的工作经历，建立信任与可信度。',
+      'zh-TW': '向潛在客戶展示你的工作經歷，建立信任與可信度。',
+    },
+    'Move ahead of the competition': {
+      'zh-CN': '领先竞争对手',
+      'zh-TW': '領先競爭對手',
+    },
+    'Create services that match your target market, and optimize them with AI-powered feedback.': {
+      'zh-CN': '创建契合目标市场的服务，并借助 AI 反馈进行优化。',
+      'zh-TW': '建立契合目標市場的服務，並藉助 AI 回饋進行優化。',
+    },
+    '*After your ID has been verified': {
+      'zh-CN': '*身份验证通过后',
+      'zh-TW': '*身分驗證通過後',
+    },
+    'Onboard in a breeze': { 'zh-CN': '轻松上手', 'zh-TW': '輕鬆上手' },
+    'You will be invited to a live onboarding session led by dedicated specialists from the Fiverr team. These sessions will be hosted exclusively for Kickstart freelancers—covering best practices and how to stand out in Fiverr.': {
+      'zh-CN': '你将受邀参加由 Fiverr 团队专属专家主讲的直播入门课程。这些课程仅面向 Kickstart 自由职业者，内容涵盖最佳实践以及如何在 Fiverr 上脱颖而出。',
+      'zh-TW': '你將受邀參加由 Fiverr 團隊專屬專家主講的直播入門課程。這些課程僅面向 Kickstart 自由工作者，內容涵蓋最佳實踐以及如何在 Fiverr 上脫穎而出。',
+    },
+    "You'll enjoy access to onboarding guidance and insightful tips & articles to help you get started.": {
+      'zh-CN': '你还将获得入门指导以及实用的技巧与文章，帮助你顺利开始。',
+      'zh-TW': '你還將獲得入門指導以及實用的技巧與文章，幫助你順利開始。',
+    },
+    'Get advice from AI': { 'zh-CN': '获取 AI 建议', 'zh-TW': '取得 AI 建議' },
+    'Optimize your Gig with AI-powered insights and recommendations by Fiverr.': {
+      'zh-CN': '借助 Fiverr 提供的 AI 洞察与建议优化你的服务。',
+      'zh-TW': '藉助 Fiverr 提供的 AI 洞察與建議優化你的服務。',
+    },
+    'GIG FEEDBACK': { 'zh-CN': '服务反馈', 'zh-TW': '服務回饋' },
+    'Optimize your Gig title:': {
+      'zh-CN': '优化你的服务标题：',
+      'zh-TW': '優化你的服務標題：',
+    },
+    'Your Gig title is clear, but it could be more impactful. Consider using action words and benefits to grab attention.': {
+      'zh-CN': '你的服务标题清晰，但还可以更有冲击力。不妨用动词和利益点来吸引注意。',
+      'zh-TW': '你的服務標題清晰，但還可以更有衝擊力。不妨用動詞和利益點來吸引注意。',
+    },
+    'Access exclusive tools designed to help freelancers new to Fiverr make the right moves to get their first order faster.': {
+      'zh-CN': '使用专为 Fiverr 新自由职业者打造的专属工具，做出正确选择，更快拿到第一笔订单。',
+      'zh-TW': '使用專為 Fiverr 新自由工作者打造的專屬工具，做出正確選擇，更快拿到第一筆訂單。',
+    },
+    'Ready to get ahead?': {
+      'zh-CN': '准备好领先一步了吗？',
+      'zh-TW': '準備好領先一步了嗎？',
+    },
+    'Master your market': { 'zh-CN': '掌握你的市场', 'zh-TW': '掌握你的市場' },
+    'Gain advanced insights from analytics so you can position yourself and your Gigs for success in the marketplace.': {
+      'zh-CN': '从数据分析中获取深度洞察，让你和服务在市场中占据有利位置。',
+      'zh-TW': '從資料分析中取得深度洞察，讓你和服務在市場中佔據有利位置。',
+    },
+    'Ready to kickstart your Fiverr career?': {
+      'zh-CN': '准备好在 Fiverr 开启你的职业生涯了吗？',
+      'zh-TW': '準備好在 Fiverr 開啟你的職業生涯了嗎？',
+    },
+    'Enjoy Kickstart for just $15 a month': {
+      'zh-CN': '每月仅需 15 美元即可享用 Kickstart',
+      'zh-TW': '每月僅需 15 美元即可享用 Kickstart',
+    },
+    'How much does Kickstart cost?': {
+      'zh-CN': 'Kickstart 多少钱？',
+      'zh-TW': 'Kickstart 多少錢？',
+    },
+    '$15 per month': { 'zh-CN': '每月 15 美元', 'zh-TW': '每月 15 美元' },
+    'How do I pay for Kickstart?': {
+      'zh-CN': '如何支付 Kickstart 费用？',
+      'zh-TW': '如何支付 Kickstart 費用？',
+    },
+    "By clicking the Join button, you'll be transferred to a payment page.": {
+      'zh-CN': '点击“加入”按钮后，你会被跳转到付款页面。',
+      'zh-TW': '點擊「加入」按鈕後，你會跳轉到付款頁面。',
+    },
+    'Can I leave the program?': {
+      'zh-CN': '我可以退出该计划吗？',
+      'zh-TW': '我可以退出該計畫嗎？',
+    },
+    "Kickstart program refund cannot be issued once you unlock the features. But, keep in mind that achieving the best results doesn't happen overnight, so we recommend sticking with your plan for the full 3 months to get the maximum benefit.": {
+      'zh-CN': '解锁功能后，Kickstart 计划将无法退款。但请注意，最佳效果不会一蹴而就，建议你坚持完整的 3 个月以获取最大收益。',
+      'zh-TW': '解鎖功能後，Kickstart 計畫將無法退款。但請注意，最佳效果不會一蹴而就，建議你堅持完整的 3 個月以取得最大收益。',
+    },
+    'Find all terms & conditions for Kickstart program here.': {
+      'zh-CN': '在此查看 Kickstart 计划的全部条款与条件。',
+      'zh-TW': '在此查看 Kickstart 計畫的全部條款與條件。',
+    },
+    'The program provides tools and insights and does not guarantee any specific outcomes or results.': {
+      'zh-CN': '该计划提供工具与洞察，不保证任何特定成果或结果。',
+      'zh-TW': '該計畫提供工具與洞察，不保證任何特定成果或結果。',
+    },
+    'faster': { 'zh-CN': '更快', 'zh-TW': '更快' },
+    'here': { 'zh-CN': '此处', 'zh-TW': '此處' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {

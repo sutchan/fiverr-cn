@@ -2,6 +2,21 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.18] - 2026-12-15
+
+### 新增
+
+- 数据分析页补全：`Repeat business`、`Keyword research` 二级导航，Plus 卡片、`Discover new keywords` 提示条、`Fiverr's Tips` 四个折叠面板（指标、标题与描述、热门关键词、关键词表现）与 `View Top Keywords` 按钮。
+- 新增 `src/dict/kickstart.js`：Kickstart 计划落地页整页文案，含 Hero、三项权益、Onboard / AI 建议、收尾 CTA 与 5 条 FAQ。
+- 等级体系补全：等级说明弹窗（持续评估、升级条件、降级宽限期）、权益对比弹窗说明，以及等级 FAQ 的 12 段答案与新问题 `How is my success score calculated and how can I Improve?`。
+- Gig 创建页补全：Kickstart 横幅、分类与子分类占位、标签说明、`Positive keywords`、标题说明（含加粗拆分的三段）与右侧引导面板。
+- 买家侧卖家招募 CTA：`Selling on Fiverr is super easy.`、`Start selling now…`、`Start Selling`。
+- 词典增至 1461 条，动态规则保持 92 条。
+
+### 变更
+
+- 全量译文审查：19 条“未翻译”均为品牌名与文件格式（Fiverr、Logo、PDF、PSD 等），65 条残留拉丁字母均为品牌/技术词，未发现繁体字段混入简体字；12 处 `...` 省略号按 UI 惯例保留半角形态。
+
 ## [0.1.17] - 2026-12-15
 
 ### 新增
