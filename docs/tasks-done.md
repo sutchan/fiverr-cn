@@ -13,6 +13,8 @@
 | T-10 | 文档体系补齐 | 增加架构设计、开发指南、测试与质量门禁、发布流程、故障排查、FAQ、路线图、文档索引与 GitHub Issue / PR 模板；统一交叉链接与版本口径 | [文档索引](README.md)、README / `.github/CONTRIBUTING.md` / SECURITY / CHANGELOG |
 | T-11 | 仓库源码同步与页面优化 | 同步 19 个源码模块、构建脚本、`dist/` 产物、`package.json` / 锁文件与 CI 工作流；README 增加项目横幅、实测截图、徽章、安装与架构说明；补充 `.gitattributes` 与 Issue 导航配置；仓库 Description / Topics 更新 | 本地 `npm run check` / `npm run test:dom` 通过；GitHub Actions 首次运行受账号计费限制未启动，工作流文件已入库待配额恢复 |
 | T-12 | 社区健康文件整理 | `CONTRIBUTING.md` 迁入 `.github/` 并更新全仓链接；新增 `SUPPORT.md` 与 `dependabot.yml`；README 导航增加支持入口，文档索引同步 | Markdown 链接检查通过；Dependabot YAML 解析通过 |
+| T-06 | 注册与卖家入驻页 | `/join`、`/start_selling` 实页注入验证；注册/登录分段标题按中文语序重排；入驻主标题两段文本分别翻译；补充第三方登录、条款提示、入驻页 CTA 与客户证言区标签 | 两页各剩 3 / 11 条可见未命中，均为品牌名、人名与客户证言；面板正常注入 |
+| T-13 | 全站页面词条扩展 | 新增 `categories-plus`、`pages-plus`、`account`、`seller`、`checkout` 五个词典模块，补充分类/搜索/Gig/卖家/登录注册/入驻/买家工作台/卖家后台/结算词条；新增时长、评分、订单量、国家数、经验年限、团队规模、小时费率、项目数等动态规则；修复初始扫描与监听启动之间的竞态 | `npm run check`：946 词条 / 64 规则通过；`npm run test:dom` 通过；7 个公开页面采集 4,971 行，可见未命中降至 54 条且均为品牌/人名/价格/UGC |
 
 ### 实页验证记录
 
@@ -20,4 +22,8 @@
 - 控制面板正常出现（`fiverr-cn-panel`），简中 / 繁中 / EN 切换与收起可用，品牌色 `#1dbf73`。
 - 点击「数字营销」标签触发 React 重渲染，新出现的分类卡片由 MutationObserver 自动重译，无需刷新。
 - 人机验证页 `It needs a human touch` 注入后不创建面板、不翻译，挑战页保护生效。
-- 刷新首页触发 PerimeterX 按住式验证，分类 / 搜索 / Gig / 卖家 / 登录页的最终版本实页回归留待 T-05。
+- 当轮刷新首页触发 PerimeterX 按住式验证，仅完成首页；分类 / 搜索 / Gig / 卖家 / 登录页随后在 T-05 补测。
+- 本轮对首页、分类、Gig、卖家主页、登录、注册、卖家入驻 7 个公开页面重新注入 `dist/fiverr-cn.user.js`：面板均正常出现，页面主标题、按钮、筛选项与页脚转为中文。
+- 采集 4,971 行文本做词典比对：剩余 599 条未命中，其中 54 条首屏可见；54 条均为品牌名、人名、价格、Gig 标题、评价正文、客户证言等 UGC，界面文案基本清零。
+- 修复初始扫描竞态：`panel.init()` 与 `scanner.start()` 之间插入的推荐位/懒加载卡片此前会漏译；现在监听启动后补扫一次 `translateAll()`。
+- 登录态页面（订单、收件箱、卖家后台、结算）仍无法在无登录会话的内置浏览器中实页验证，词条为代码级补充，保留在 T-07 / T-08。

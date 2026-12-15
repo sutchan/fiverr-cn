@@ -26,6 +26,8 @@
     if (isChallengePage()) return;
     ns.panel.init();
     ns.scanner.start();
+    // 初始翻译与监听启动之间可能有异步节点插入（推荐位、懒加载卡片），补扫一次消除竞态
+    ns.scanner.translateAll();
   }
 
   ns.main = { boot, isChallengePage };

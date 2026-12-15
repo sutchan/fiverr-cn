@@ -29,6 +29,10 @@
     { test: /^(\d+)\s+days?\s+delivery$/, 'zh-CN': '$1 天交付', 'zh-TW': '$1 天交付' },
     { test: /^(\d+) Revisions?$/, 'zh-CN': '$1 次修改', 'zh-TW': '$1 次修改' },
     { test: /^(\d+) concepts? included$/, 'zh-CN': '包含 $1 个方案', 'zh-TW': '包含 $1 個方案' },
+    { test: /^(\d+)\s+days?$/, 'zh-CN': '$1 天', 'zh-TW': '$1 天' },
+    { test: /^(\d+)\s+weeks?$/, 'zh-CN': '$1 周', 'zh-TW': '$1 週' },
+    { test: /^(\d+)\s+months?$/, 'zh-CN': '$1 个月', 'zh-TW': '$1 個月' },
+    { test: /^(\d+)\s+hours?$/, 'zh-CN': '$1 小时', 'zh-TW': '$1 小時' },
 
     // 列表与队列
     { test: /^(\d+) orders? in queue$/, 'zh-CN': '$1 个订单排队中', 'zh-TW': '$1 個訂單排隊中' },
@@ -55,6 +59,17 @@
     { test: /^Last delivery about (\d+) hours?(?: ago)?$/, 'zh-CN': '最近交付约 $1 小时前', 'zh-TW': '最近交付約 $1 小時前' },
     { test: /^Last delivery about (\d+) minutes?(?: ago)?$/, 'zh-CN': '最近交付约 $1 分钟前', 'zh-TW': '最近交付約 $1 分鐘前' },
     { test: /^Last delivery about (\d+) days?(?: ago)?$/, 'zh-CN': '最近交付约 $1 天前', 'zh-TW': '最近交付約 $1 天前' },
+    { test: /^(\d+)[–-](\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1–$2 小时', 'zh-TW': '每週 $1–$2 小時' },
+    { test: /^(\d+)\s+hours?\/week$/, 'zh-CN': '每周 $1 小时', 'zh-TW': '每週 $1 小時' },
+    { test: /^From\s+(US\$[\d,.]+)$/, 'zh-CN': '低至 $1', 'zh-TW': '低至 $1' },
+    { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?) clients?$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
+    { test: /^Rated ([\d.]+)★ by ([\d,.]+[kKmM]?)$/, 'zh-CN': '获得 $2 位客户 $1 星好评', 'zh-TW': '獲得 $2 位客戶 $1 星好評' },
+    { test: /^Over ([\d,.]+[kKmM]?) orders$/, 'zh-CN': '超过 $1 个订单', 'zh-TW': '超過 $1 個訂單' },
+    { test: /^Clients from ([\d+]+) countries$/, 'zh-CN': '客户来自 $1 个国家', 'zh-TW': '客戶來自 $1 個國家' },
+    { test: /^(\d+)\+ years? of experience$/, 'zh-CN': '$1+ 年经验', 'zh-TW': '$1+ 年經驗' },
+    { test: /^(\d+)-employee agency$/, 'zh-CN': '$1 人代理机构', 'zh-TW': '$1 人代理機構' },
+    { test: /^\$(\d+)[–-]\$(\d+)\/hour$/, 'zh-CN': '每小时 $$$1–$$$2', 'zh-TW': '每小時 $$$1–$$$2' },
+    { test: /^\+(\d+) Projects?$/, 'zh-CN': '+$1 个项目', 'zh-TW': '+$1 個專案' },
 
     // 列表与个人资料
     { test: /^Show all \((\d+)\)$/, 'zh-CN': '显示全部（$1）', 'zh-TW': '顯示全部（$1）' },
