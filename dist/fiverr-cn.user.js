@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.4
+// @version      0.2.5
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -2887,6 +2887,22 @@
       'zh-TW': '深受全球企業信賴，其中包括',
     },
     'Our solutions': { 'zh-CN': '我们的解决方案', 'zh-TW': '我們的解決方案' },
+    'Today, Fiverr is a leading digital freelance solution on a global scale, providing you with access to high-quality, specialized, and diverse human talent on an AI-enhanced platform. You can find over 700 skills, ranging from AI to Programming, from Digital Marketing to Content Creation, from Video Editing to Architecture. We pride ourselves on being the best place to get the most value for your budget—whether you’re part of a startup or Fortune 500, whether you need help on a simple task or complex project.': {
+      'zh-CN': '今天，Fiverr 已是全球领先的数字自由职业解决方案：在 AI 增强的平台上，为你提供高质量、专业且多样的人才。这里有 700 多项技能，从 AI 到编程，从数字营销到内容创作，从视频剪辑到建筑设计。无论你身处初创公司还是世界 500 强，无论要解决一个小任务还是一个复杂项目，我们都以「让预算产出最大价值」为傲。',
+      'zh-TW': '今天，Fiverr 已是全球領先的數位自由工作解決方案：在 AI 增強的平台上，為你提供高品質、專業且多樣的人才。這裡有 700 多項技能，從 AI 到程式設計，從數位行銷到內容創作，從影片剪輯到建築設計。無論你身處新創公司還是世界 500 強，無論要解決一個小任務還是一個複雜專案，我們都以「讓預算產出最大價值」為傲。',
+    },
+    'An e-commerce jewelry brand founded by two sisters that powers their business with help from Fiverr 3D Product Designers, Web Developers and Graphic Designers.': {
+      'zh-CN': '一对姐妹创立的电商珠宝品牌，依靠 Fiverr 上的 3D 产品设计师、Web 开发者和平面设计师支撑业务运转。',
+      'zh-TW': '一對姊妹創立的電商珠寶品牌，依靠 Fiverr 上的 3D 產品設計師、Web 開發者和平面設計師支撐業務運轉。',
+    },
+    'A growing AI startup that utilizes Fiverr voiceover artists, translators and proofreaders to augment their projects for clients.': {
+      'zh-CN': '一家成长中的 AI 初创公司，借助 Fiverr 的配音演员、译者和校对人员，为客户项目补足能力。',
+      'zh-TW': '一家成長中的 AI 新創公司，藉助 Fiverr 的配音員、譯者和校對人員，為客戶專案補足能力。',
+    },
+    'An eyewear company that makes frames for diverse faces, Vontelle uses Fiverr freelancers for everything from 3D Product Design, Logo, Klaviyo Ecommerce Development, Email Marketing and more.': {
+      'zh-CN': '一家为不同脸型设计镜框的眼镜公司，从 3D 产品设计、Logo、Klaviyo 电商开发到邮件营销，都用 Fiverr 上的自由职业者来完成。',
+      'zh-TW': '一家為不同臉型設計鏡框的眼鏡公司，從 3D 產品設計、Logo、Klaviyo 電商開發到電子郵件行銷，都用 Fiverr 上的自由工作者來完成。',
+    },
     'Fiverr Marketplace': { 'zh-CN': 'Fiverr 服务市场', 'zh-TW': 'Fiverr 服務市場' },
     'Businesses and people all over the world use Fiverr Marketplace to connect with skilled freelancers across 700+ categories, in the simplest way possible.': {
       'zh-CN': '世界各地的企业与个人都在使用 Fiverr 服务市场，以尽可能简单的方式，在 700 多个分类中找到熟练的自由职业者。',

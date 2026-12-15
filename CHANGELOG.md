@@ -2,6 +2,20 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.5] - 2026-12-15
+
+### 新增
+
+- `about-us.js` 补 4 条：正文长段「Today, Fiverr is a leading digital freelance solution…」与三个客户案例描述（Senia Jewelry、PolyAI、Vontelle Eyewear），`/about-us` 页正文至此全覆盖。
+
+### 说明
+
+- 页内三张指南卡片的文章标题（AI 解决现实问题、数字化转型、技能变现）仍按编辑内容处理，不入词典。
+
+### 变更
+
+- 词典 1772 条 / 100 规则 / 53 模块；产物 272,872 字节（266.5 KB）。
+
 ## [0.2.4] - 2026-12-15
 
 ### 新增
