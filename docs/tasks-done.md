@@ -2,6 +2,12 @@
 
 > 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
 
+## v0.1.15
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-31 | 卖家后台新手引导补译与 0.1.15 发布 | `src/dict/seller.js` 新增 `/seller_dashboard` 可见性提示、资料完整度、作品集入口与五步新手任务共 21 条；版本升至 `0.1.15`，CHANGELOG/README/任务清单同步；tag 触发 Release 并同步 GreasyFork | `npm test`、`version:check` 通过（1194 词条 / 75 规则）；`check` 与 `release` workflow 均成功；GitHub Release `v0.1.15` 资产 159,358 字节；GreasyFork 脚本 `610967` 已同步 `0.1.15`（155.6 KB） |
+
 ## v0.1.14
 
 | 编号 | 任务 | 完成内容 | 验收证据 |
