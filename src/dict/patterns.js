@@ -77,6 +77,26 @@
 
     // 列表与个人资料
     { test: /^Show all \((\d+)\)$/, 'zh-CN': '显示全部（$1）', 'zh-TW': '顯示全部（$1）' },
+
+    // 卖家后台状态标签与计数
+    { test: /^Priority \((\d+)\)$/, 'zh-CN': '优先（$1）', 'zh-TW': '優先（$1）' },
+    { test: /^(\d+) Active Gigs$/, 'zh-CN': '$1 个上架服务', 'zh-TW': '$1 個上架服務' },
+    { test: /^Showing (\d+) projects?$/, 'zh-CN': '显示 $1 个项目', 'zh-TW': '顯示 $1 個專案' },
+    { test: /^(\d+) \/ (\d+) max$/, 'zh-CN': '$1 / $2 上限', 'zh-TW': '$1 / $2 上限' },
+
+    // 数据分析：按月统计（整串精确匹配，避免误伤正文）
+    { test: /^Earned in January$/, 'zh-CN': '1 月收入', 'zh-TW': '1 月收入' },
+    { test: /^Earned in February$/, 'zh-CN': '2 月收入', 'zh-TW': '2 月收入' },
+    { test: /^Earned in March$/, 'zh-CN': '3 月收入', 'zh-TW': '3 月收入' },
+    { test: /^Earned in April$/, 'zh-CN': '4 月收入', 'zh-TW': '4 月收入' },
+    { test: /^Earned in May$/, 'zh-CN': '5 月收入', 'zh-TW': '5 月收入' },
+    { test: /^Earned in June$/, 'zh-CN': '6 月收入', 'zh-TW': '6 月收入' },
+    { test: /^Earned in July$/, 'zh-CN': '7 月收入', 'zh-TW': '7 月收入' },
+    { test: /^Earned in August$/, 'zh-CN': '8 月收入', 'zh-TW': '8 月收入' },
+    { test: /^Earned in September$/, 'zh-CN': '9 月收入', 'zh-TW': '9 月收入' },
+    { test: /^Earned in October$/, 'zh-CN': '10 月收入', 'zh-TW': '10 月收入' },
+    { test: /^Earned in November$/, 'zh-CN': '11 月收入', 'zh-TW': '11 月收入' },
+    { test: /^Earned in December$/, 'zh-CN': '12 月收入', 'zh-TW': '12 月收入' },
     { test: /^Trusted by (.+)$/, 'zh-CN': '深受 $1 信赖', 'zh-TW': '深受 $1 信賴' },
     { test: /^Fiverr on (.+)$/, 'zh-CN': 'Fiverr 在 $1', 'zh-TW': 'Fiverr 在 $1' },
     { test: /^Get to know (.+)$/, 'zh-CN': '了解 $1', 'zh-TW': '了解 $1' },

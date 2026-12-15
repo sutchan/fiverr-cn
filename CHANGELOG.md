@@ -2,6 +2,16 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.16] - 2026-12-15
+
+### 新增
+
+- 补齐卖家运营页词条：管理订单状态（Priority / Incomplete / Late / Starred）、联系人页、资料编辑页（介绍视频、工作经历、技能与专长、教育背景、认证）、收益页（余额、清算中付款、累计收支、明细与空状态）、卖家等级页与常见问题、推荐计划、数据分析页（概览指标、复购评分与关键词研究）。
+- 补齐弹窗与账户菜单：`Gig creation policies`、`Things you need to know`、`Got It`、可接单时间弹窗、`Switch to Buying`、`Refer a friend`。
+- 单独收录 `(Optional)` 与 `Complete the Trust & Safety training` 片段，修复整句被 DOM 拆成两个节点后不命中的混排问题。
+- 新增动态规则：`Priority (N)`、`N Active Gigs`、`Showing N projects`、`N / M max`、`Earned in <Month>` 共 16 条。
+- 词典增至 1331 条，动态规则增至 91 条。
+
 ## [0.1.15] - 2026-12-15
 
 ### 新增

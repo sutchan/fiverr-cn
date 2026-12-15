@@ -5,7 +5,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.1.15
+// @version      0.1.16
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1453,6 +1453,355 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'Manage Orders': { 'zh-CN': '管理订单', 'zh-TW': '管理訂單' },
+    'Priority': { 'zh-CN': '优先', 'zh-TW': '優先' },
+    'Incomplete': { 'zh-CN': '未完成', 'zh-TW': '未完成' },
+    'Late': { 'zh-CN': '已逾期', 'zh-TW': '已逾期' },
+    'Starred': { 'zh-CN': '已加星标', 'zh-TW': '已加星號' },
+    "You don't have any orders in this status right now": {
+      'zh-CN': '此状态下目前没有订单',
+      'zh-TW': '此狀態下目前沒有訂單',
+    },
+    'My Contacts': { 'zh-CN': '我的联系人', 'zh-TW': '我的聯絡人' },
+    'MY BUYERS': { 'zh-CN': '我的买家', 'zh-TW': '我的買家' },
+    'MY SELLERS': { 'zh-CN': '我的卖家', 'zh-TW': '我的賣家' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Self View': { 'zh-CN': '本人视角', 'zh-TW': '本人視角' },
+    'Gigs': { 'zh-CN': '服务', 'zh-TW': '服務' },
+    'Start portfolio': { 'zh-CN': '开始创建作品集', 'zh-TW': '開始建立作品集' },
+    'Create new project': { 'zh-CN': '创建新项目', 'zh-TW': '建立新專案' },
+    'Made on Fiverr': { 'zh-CN': '用 Fiverr 制作', 'zh-TW': '以 Fiverr 製作' },
+    'Intro video': { 'zh-CN': '介绍视频', 'zh-TW': '介紹影片' },
+    'Record a short video to introduce yourself and your services.': {
+      'zh-CN': '录制一段短视频，介绍你自己和你的服务。',
+      'zh-TW': '錄製一段短影片，介紹你自己與你的服務。',
+    },
+    'Add intro video': { 'zh-CN': '添加介绍视频', 'zh-TW': '新增介紹影片' },
+    'Experience headline': { 'zh-CN': '经验标题', 'zh-TW': '經驗標題' },
+    'Help clients instantly see what you do best.': {
+      'zh-CN': '让客户一眼看出你最擅长什么。',
+      'zh-TW': '讓客戶一眼看出你最擅長什麼。',
+    },
+    'Work experience': { 'zh-CN': '工作经历', 'zh-TW': '工作經歷' },
+    'Add your job history and achievements to give clients insight into your expertise.': {
+      'zh-CN': '添加你的工作履历和成就，让客户了解你的专业能力。',
+      'zh-TW': '新增你的工作經歷與成就，讓客戶了解你的專業能力。',
+    },
+    'Add work experience': { 'zh-CN': '添加工作经历', 'zh-TW': '新增工作經歷' },
+    'Skills and expertise': { 'zh-CN': '技能与专长', 'zh-TW': '技能與專長' },
+    'Add new': { 'zh-CN': '添加', 'zh-TW': '新增' },
+    'Education': { 'zh-CN': '教育背景', 'zh-TW': '教育背景' },
+    'Back up your skills by adding any educational degrees or programs.': {
+      'zh-CN': '添加学历或培训项目，为你的技能提供佐证。',
+      'zh-TW': '新增學歷或培訓課程，為你的技能提供佐證。',
+    },
+    'Add education': { 'zh-CN': '添加教育背景', 'zh-TW': '新增教育背景' },
+    'Certifications': { 'zh-CN': '认证', 'zh-TW': '認證' },
+    'Showcase your mastery with certifications earned in your field.': {
+      'zh-CN': '展示你在所在领域获得的认证，证明你的专业水平。',
+      'zh-TW': '展示你在所在領域獲得的認證，證明你的專業水平。',
+    },
+    'Add certifications': { 'zh-CN': '添加认证', 'zh-TW': '新增認證' },
+    'Create an Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
+    'List experience': { 'zh-CN': '列出工作经历', 'zh-TW': '列出工作經歷' },
+    'Include education': { 'zh-CN': '添加教育背景', 'zh-TW': '新增教育背景' },
+    'List certifications': { 'zh-CN': '列出认证', 'zh-TW': '列出認證' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Learn more about this page': { 'zh-CN': '了解此页面', 'zh-TW': '瞭解此頁面' },
+    'Financial documents': { 'zh-CN': '财务文件', 'zh-TW': '財務文件' },
+    'Balance available for use': {
+      'zh-CN': '可用于支付的余额',
+      'zh-TW': '可用於付款的餘額',
+    },
+    'Add payout method': { 'zh-CN': '添加收款方式', 'zh-TW': '新增收款方式' },
+    'Future payments': { 'zh-CN': '未来付款', 'zh-TW': '未來付款' },
+    'Payments being cleared': { 'zh-CN': '清算中的付款', 'zh-TW': '清算中的付款' },
+    'Payments for active orders': {
+      'zh-CN': '进行中订单的付款',
+      'zh-TW': '進行中訂單的付款',
+    },
+    'Earnings & expenses': { 'zh-CN': '收益与支出', 'zh-TW': '收益與支出' },
+    'Since joining': { 'zh-CN': '加入以来', 'zh-TW': '加入以來' },
+    'Earnings to date': { 'zh-CN': '累计收益', 'zh-TW': '累計收益' },
+    'Your earnings since joining.': {
+      'zh-CN': '你加入以来的收益。',
+      'zh-TW': '你加入以來的收益。',
+    },
+    'Expenses to date': { 'zh-CN': '累计支出', 'zh-TW': '累計支出' },
+    'Earnings spent on purchases since joining.': {
+      'zh-CN': '加入以来用于购物的收益。',
+      'zh-TW': '加入以來用於購物的收益。',
+    },
+    'Activity': { 'zh-CN': '动态', 'zh-TW': '動態' },
+    'Email activity report': {
+      'zh-CN': '通过邮件发送动态报告',
+      'zh-TW': '透過電子郵件寄送動態報告',
+    },
+    'Beginnings are so exciting!': {
+      'zh-CN': '起步总是令人兴奋！',
+      'zh-TW': '起步總是令人興奮！',
+    },
+    'You’ll find all your earnings info here once you complete your first order.': {
+      'zh-CN': '完成第一笔订单后，你就能在这里看到所有收益信息。',
+      'zh-TW': '完成第一筆訂單後，你就能在這裡看到所有收益資訊。',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Level overview': { 'zh-CN': '等级概览', 'zh-TW': '等級概覽' },
+    'How the level system works': {
+      'zh-CN': '等级系统如何运作',
+      'zh-TW': '等級系統如何運作',
+    },
+    'Progress tracker': { 'zh-CN': '进度追踪', 'zh-TW': '進度追蹤' },
+    'My performance metrics': {
+      'zh-CN': '我的表现指标',
+      'zh-TW': '我的表現指標',
+    },
+    'Keep an eye on these stats to monitor your progress in the level system.': {
+      'zh-CN': '关注这些数据，了解你在等级系统中的进展。',
+      'zh-TW': '關注這些數據，了解你在等級系統中的進展。',
+    },
+    'Success score': { 'zh-CN': '成功评分', 'zh-TW': '成功評分' },
+    'Unique clients': { 'zh-CN': '独立客户', 'zh-TW': '獨立客戶' },
+    'Moving up': { 'zh-CN': '升级', 'zh-TW': '升級' },
+    'Moving down': { 'zh-CN': '降级', 'zh-TW': '降級' },
+    'What you get as a Fiverr freelancer': {
+      'zh-CN': '作为 Fiverr 自由职业者可获得的权益',
+      'zh-TW': '作為 Fiverr 自由工作者可獲得的權益',
+    },
+    'Compare benefits': { 'zh-CN': '对比权益', 'zh-TW': '比較權益' },
+    'Get more as a Vetted Pro': {
+      'zh-CN': '成为认证 Pro，获得更多',
+      'zh-TW': '成為認證 Pro，獲得更多',
+    },
+    'Check application status': {
+      'zh-CN': '查看申请状态',
+      'zh-TW': '查看申請狀態',
+    },
+    'ACCOUNT FLAGGED': { 'zh-CN': '账户被标记', 'zh-TW': '帳戶被標記' },
+    'Milestones': { 'zh-CN': '里程碑', 'zh-TW': '里程碑' },
+    'Join Seller Plus Standard': {
+      'zh-CN': '加入 Seller Plus 标准版',
+      'zh-TW': '加入 Seller Plus 標準版',
+    },
+    'Subscriptions': { 'zh-CN': '订阅', 'zh-TW': '訂閱' },
+    'Fiverr Ads': { 'zh-CN': 'Fiverr 广告', 'zh-TW': 'Fiverr 廣告' },
+    'Join Seller Plus Premium': {
+      'zh-CN': '加入 Seller Plus 高级版',
+      'zh-TW': '加入 Seller Plus 進階版',
+    },
+    'Consultations': { 'zh-CN': '咨询', 'zh-TW': '諮詢' },
+    'Top clients': { 'zh-CN': '重要客户', 'zh-TW': '重要客戶' },
+    'Early payout': { 'zh-CN': '提前放款', 'zh-TW': '提前撥款' },
+    'Faster payments': { 'zh-CN': '更快收款', 'zh-TW': '更快收款' },
+    'Priority support': { 'zh-CN': '优先支持', 'zh-TW': '優先支援' },
+    'Level system FAQ': { 'zh-CN': '等级系统常见问题', 'zh-TW': '等級系統常見問題' },
+    'How does the level system affect me as a freelancer?': {
+      'zh-CN': '等级系统对自由职业者有什么影响？',
+      'zh-TW': '等級系統對自由工作者有什麼影響？',
+    },
+    'How can I move up to the next level?': {
+      'zh-CN': '如何晋升到下一等级？',
+      'zh-TW': '如何晉升到下一等級？',
+    },
+    'Can I move down to a lower level?': {
+      'zh-CN': '会降级吗？',
+      'zh-TW': '會降級嗎？',
+    },
+    'How is the level system reflected in the marketplace?': {
+      'zh-CN': '等级系统如何体现在市场中？',
+      'zh-TW': '等級系統如何體現在市場中？',
+    },
+    'How often can my level change?': {
+      'zh-CN': '等级多久会变化一次？',
+      'zh-TW': '等級多久會變化一次？',
+    },
+    'How are these levels related to Pro?': {
+      'zh-CN': '这些等级与 Pro 有什么关系？',
+      'zh-TW': '這些等級與 Pro 有什麼關係？',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Referrals': { 'zh-CN': '推荐', 'zh-TW': '推薦' },
+    'Track your referral activity, related orders, and earned benefits.': {
+      'zh-CN': '追踪你的推荐活动、相关订单和已获得的权益。',
+      'zh-TW': '追蹤你的推薦活動、相關訂單與已獲得的權益。',
+    },
+    'You’re not currently eligible for the freelancer referral program': {
+      'zh-CN': '你目前不符合自由职业者推荐计划的资格',
+      'zh-TW': '你目前不符合自由工作者推薦計畫的資格',
+    },
+    'This program is open to Level 1, Level 2, Top Rated, and Pro freelancers.': {
+      'zh-CN': '该计划面向等级 1、等级 2、顶级卖家和 Pro 自由职业者。',
+      'zh-TW': '該計畫面向等級 1、等級 2、頂級賣家與 Pro 自由工作者。',
+    },
+    'Meet the freelancer referral program': {
+      'zh-CN': '了解自由职业者推荐计划',
+      'zh-TW': '了解自由工作者推薦計畫',
+    },
+    'Referrals I’ve given': { 'zh-CN': '我发出的推荐', 'zh-TW': '我發出的推薦' },
+    'Total referrals given': {
+      'zh-CN': '已发出推荐总数',
+      'zh-TW': '已發出推薦總數',
+    },
+    'Orders created': { 'zh-CN': '已创建订单', 'zh-TW': '已建立訂單' },
+    'Orders completed': { 'zh-CN': '已完成订单', 'zh-TW': '已完成訂單' },
+    'Fiverr Credits received': {
+      'zh-CN': '已获得 Fiverr 积分',
+      'zh-TW': '已獲得 Fiverr 積分',
+    },
+    'Referrals I’ve received': {
+      'zh-CN': '我收到的推荐',
+      'zh-TW': '我收到的推薦',
+    },
+    'Freelancers who referred me': {
+      'zh-CN': '推荐我的自由职业者',
+      'zh-TW': '推薦我的自由工作者',
+    },
+    'Total referrals received': {
+      'zh-CN': '已收到推荐总数',
+      'zh-TW': '已收到推薦總數',
+    },
+    'Orders I’ve completed': {
+      'zh-CN': '我完成的订单',
+      'zh-TW': '我完成的訂單',
+    },
+    'Referrals badge': { 'zh-CN': '推荐徽章', 'zh-TW': '推薦徽章' },
+    'Badge requirements': { 'zh-CN': '徽章要求', 'zh-TW': '徽章要求' },
+    'Referral history': { 'zh-CN': '推荐历史', 'zh-TW': '推薦歷史' },
+    'Freelancers I’ve referred': {
+      'zh-CN': '我推荐过的自由职业者',
+      'zh-TW': '我推薦過的自由工作者',
+    },
+    'You haven’t made any referrals yet': {
+      'zh-CN': '你还没有发出过推荐',
+      'zh-TW': '你還沒有發出過推薦',
+    },
+    'Once you start referring freelancers, you’ll see their details here.': {
+      'zh-CN': '开始推荐自由职业者后，你会在这里看到他们的详情。',
+      'zh-TW': '開始推薦自由工作者後，你會在這裡看到他們的詳情。',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Avg. selling price': { 'zh-CN': '平均售价', 'zh-TW': '平均售價' },
+    'Sales': { 'zh-CN': '销售额', 'zh-TW': '銷售額' },
+    'New Orders': { 'zh-CN': '新订单', 'zh-TW': '新訂單' },
+    'World Domination': { 'zh-CN': '全球覆盖', 'zh-TW': '全球覆蓋' },
+    'Choose a subcategory': { 'zh-CN': '选择子分类', 'zh-TW': '選擇子分類' },
+    'Your repeat business score': {
+      'zh-CN': '你的复购评分',
+      'zh-TW': '你的重複購買評分',
+    },
+    'Find out how your repeat business compares to other sellers in your subcategory.': {
+      'zh-CN': '了解你的复购表现与同子分类其他卖家相比如何。',
+      'zh-TW': '瞭解你的重複購買表現與同子分類其他賣家相比如何。',
+    },
+    'There are not enough orders to calculate your score, yet.': {
+      'zh-CN': '订单数量不足，暂时无法计算评分。',
+      'zh-TW': '訂單數量不足，暫時無法計算評分。',
+    },
+    'Factors affecting your score': {
+      'zh-CN': '影响评分的因素',
+      'zh-TW': '影響評分的因素',
+    },
+    'Repeat buyers (%)': { 'zh-CN': '回头客（%）', 'zh-TW': '回頭客（%）' },
+    'Earnings from repeat buyers': {
+      'zh-CN': '回头客带来的收益',
+      'zh-TW': '回頭客帶來的收益',
+    },
+    'Earnings from repeat buyers (%)': {
+      'zh-CN': '回头客收益占比（%）',
+      'zh-TW': '回頭客收益佔比（%）',
+    },
+    'Find out more about repeat business score': {
+      'zh-CN': '进一步了解复购评分',
+      'zh-TW': '進一步瞭解重複購買評分',
+    },
+    'Get more repeat business with these tips:': {
+      'zh-CN': '用这些技巧获得更多复购：',
+      'zh-TW': '用這些技巧獲得更多重複購買：',
+    },
+    'Offer Gig subscriptions': {
+      'zh-CN': '提供服务的订阅方案',
+      'zh-TW': '提供服務的訂閱方案',
+    },
+    'See more tips': { 'zh-CN': '查看更多技巧', 'zh-TW': '查看更多技巧' },
+    'Follow buyer requirements to the detail': {
+      'zh-CN': '严格遵循买家要求',
+      'zh-TW': '嚴格遵循買家要求',
+    },
+    'Keep your buyers updated': {
+      'zh-CN': '让买家随时了解进展',
+      'zh-TW': '讓買家隨時瞭解進展',
+    },
+    'Get early feedback on your work': {
+      'zh-CN': '尽早获取工作反馈',
+      'zh-TW': '儘早取得工作回饋',
+    },
+    'Tell buyers what else you have to offer': {
+      'zh-CN': '告诉买家你还能提供什么',
+      'zh-TW': '告訴買家你還能提供什麼',
+    },
+    'Discover which keywords get results': {
+      'zh-CN': '发现哪些关键词有效',
+      'zh-TW': '發現哪些關鍵字有效',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Gig creation policies': { 'zh-CN': '服务创建政策', 'zh-TW': '服務建立政策' },
+    'Things you need to know': {
+      'zh-CN': '你需要了解的事项',
+      'zh-TW': '你需要瞭解的事項',
+    },
+    'Got It': { 'zh-CN': '知道了', 'zh-TW': '知道了' },
+    'Complete the Trust & Safety training': {
+      'zh-CN': '完成信任与安全培训',
+      'zh-TW': '完成信任與安全培訓',
+    },
+    '(Optional)': { 'zh-CN': '（可选）', 'zh-TW': '（選填）' },
+    'Edit your availability': {
+      'zh-CN': '编辑可接单时间',
+      'zh-TW': '編輯可接單時間',
+    },
+    'Choose dates': { 'zh-CN': '选择日期', 'zh-TW': '選擇日期' },
+    'First day': { 'zh-CN': '起始日', 'zh-TW': '起始日' },
+    'Last day': { 'zh-CN': '结束日', 'zh-TW': '結束日' },
+    'All buyers can contact me': {
+      'zh-CN': '所有买家都可以联系我',
+      'zh-TW': '所有買家都可以聯絡我',
+    },
+    'Add a message': { 'zh-CN': '添加留言', 'zh-TW': '新增留言' },
+    'Delete scheduled dates': {
+      'zh-CN': '删除已安排的日期',
+      'zh-TW': '刪除已安排的日期',
+    },
+    'Switch to Buying': { 'zh-CN': '切换到买家模式', 'zh-TW': '切換到買家模式' },
+    'Refer a friend': { 'zh-CN': '推荐好友', 'zh-TW': '推薦好友' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
     'Checkout': { 'zh-CN': '结算', 'zh-TW': '結帳' },
     'Secure checkout': { 'zh-CN': '安全结算', 'zh-TW': '安全結帳' },
     'Payment': { 'zh-CN': '付款', 'zh-TW': '付款' },
@@ -1587,6 +1936,22 @@
     { test: /^\$(\d+)[–-]\$(\d+)\/hour$/, 'zh-CN': '每小时 $$$1–$$$2', 'zh-TW': '每小時 $$$1–$$$2' },
     { test: /^\+(\d+) Projects?$/, 'zh-CN': '+$1 个项目', 'zh-TW': '+$1 個專案' },
     { test: /^Show all \((\d+)\)$/, 'zh-CN': '显示全部（$1）', 'zh-TW': '顯示全部（$1）' },
+    { test: /^Priority \((\d+)\)$/, 'zh-CN': '优先（$1）', 'zh-TW': '優先（$1）' },
+    { test: /^(\d+) Active Gigs$/, 'zh-CN': '$1 个上架服务', 'zh-TW': '$1 個上架服務' },
+    { test: /^Showing (\d+) projects?$/, 'zh-CN': '显示 $1 个项目', 'zh-TW': '顯示 $1 個專案' },
+    { test: /^(\d+) \/ (\d+) max$/, 'zh-CN': '$1 / $2 上限', 'zh-TW': '$1 / $2 上限' },
+    { test: /^Earned in January$/, 'zh-CN': '1 月收入', 'zh-TW': '1 月收入' },
+    { test: /^Earned in February$/, 'zh-CN': '2 月收入', 'zh-TW': '2 月收入' },
+    { test: /^Earned in March$/, 'zh-CN': '3 月收入', 'zh-TW': '3 月收入' },
+    { test: /^Earned in April$/, 'zh-CN': '4 月收入', 'zh-TW': '4 月收入' },
+    { test: /^Earned in May$/, 'zh-CN': '5 月收入', 'zh-TW': '5 月收入' },
+    { test: /^Earned in June$/, 'zh-CN': '6 月收入', 'zh-TW': '6 月收入' },
+    { test: /^Earned in July$/, 'zh-CN': '7 月收入', 'zh-TW': '7 月收入' },
+    { test: /^Earned in August$/, 'zh-CN': '8 月收入', 'zh-TW': '8 月收入' },
+    { test: /^Earned in September$/, 'zh-CN': '9 月收入', 'zh-TW': '9 月收入' },
+    { test: /^Earned in October$/, 'zh-CN': '10 月收入', 'zh-TW': '10 月收入' },
+    { test: /^Earned in November$/, 'zh-CN': '11 月收入', 'zh-TW': '11 月收入' },
+    { test: /^Earned in December$/, 'zh-CN': '12 月收入', 'zh-TW': '12 月收入' },
     { test: /^Trusted by (.+)$/, 'zh-CN': '深受 $1 信赖', 'zh-TW': '深受 $1 信賴' },
     { test: /^Fiverr on (.+)$/, 'zh-CN': 'Fiverr 在 $1', 'zh-TW': 'Fiverr 在 $1' },
     { test: /^Get to know (.+)$/, 'zh-CN': '了解 $1', 'zh-TW': '了解 $1' },
