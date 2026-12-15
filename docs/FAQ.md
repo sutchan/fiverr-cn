@@ -81,7 +81,7 @@ Chrome、Edge、Firefox 等支持 Tampermonkey / Violentmonkey 的桌面浏览�
 
 ## 可以自己加词条吗？
 
-可以。请阅读 [CONTRIBUTING](../CONTRIBUTING.md) 与 [开发指南](开发指南.md)，词条必须来自真实页面，并同时提供简中与繁中。
+可以。请阅读 [CONTRIBUTING](../.github/CONTRIBUTING.md) 与 [开发指南](开发指南.md)，词条必须来自真实页面，并同时提供简中与繁中。
 
 ## 许可证是什么？
 

@@ -21,7 +21,7 @@
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
 [![Node](https://img.shields.io/badge/Node.js-22.x-339933?style=flat-square&logo=nodedotjs&logoColor=white)](#开发)
 
-[安装](#安装) · [效果](#效果) · [覆盖范围](#覆盖范围) · [工作原理](#工作原理) · [文档](docs/README.md) · [FAQ](docs/FAQ.md) · [反馈](https://github.com/sutchan/fiverr-cn/issues)
+[安装](#安装) · [效果](#效果) · [覆盖范围](#覆盖范围) · [工作原理](#工作原理) · [文档](docs/README.md) · [FAQ](docs/FAQ.md) · [支持](.github/SUPPORT.md) · [反馈](https://github.com/sutchan/fiverr-cn/issues)
 
 </div>
 
@@ -182,7 +182,7 @@ dist/fiverr-cn.user.js    构建产物（入库）
 
 ## 贡献
 
-欢迎补充词条、规则与文档。开始前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [docs/项目规范.md](docs/项目规范.md)。
+欢迎补充词条、规则与文档。开始前请阅读 [CONTRIBUTING.md](.github/CONTRIBUTING.md) 与 [docs/项目规范.md](docs/项目规范.md)。
 
 ## 许可证
 

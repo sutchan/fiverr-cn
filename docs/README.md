@@ -28,12 +28,13 @@
 | [任务清单](tasks.md) | 当前进行中与待办（SSOT） | 任务状态变化 |
 | [已完成任务](tasks-done.md) | 按版本归档的完成记录 | 任务验收后 |
 
-## 根目录文档
+## 根目录与 .github 文档
 
 | 文档 | 内容 |
 |------|------|
 | [README](../README.md) | 项目介绍、安装、使用、开发命令 |
-| [CONTRIBUTING](../CONTRIBUTING.md) | 贡献流程、代码规范、PR 清单 |
+| [CONTRIBUTING](../.github/CONTRIBUTING.md) | 贡献流程、代码规范、PR 清单 |
+| [SUPPORT](../.github/SUPPORT.md) | 获取帮助、问题反馈与安全报告入口 |
 | [SECURITY](../SECURITY.md) | 漏洞报告、安全模型、隐私边界 |
 | [CHANGELOG](../CHANGELOG.md) | 版本变更记录 |
 | [LICENSE](../LICENSE) | MIT 许可证 |

@@ -8,6 +8,7 @@
 
 - 仓库同步完整源码、构建产物、依赖锁文件与 GitHub Actions 检查工作流。
 - README 增加项目横幅、实测截图、状态徽章、一键安装按钮、安装指引与静态架构图。
+- 贡献指南迁入 `.github/CONTRIBUTING.md`，新增 `.github/SUPPORT.md` 与 Dependabot 配置，并同步更新全仓链接。
 - 补充 `.gitattributes` 与 Issue 模板导航配置，统一换行与反馈入口。
 
 ### 计划

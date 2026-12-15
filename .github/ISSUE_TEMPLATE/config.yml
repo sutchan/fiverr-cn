@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 获取支持
+    url: https://github.com/sutchan/fiverr-cn/blob/main/.github/SUPPORT.md
+    about: 查看支持入口、复现信息要求与安全报告方式
   - name: 安装 / 使用问题
     url: https://github.com/sutchan/fiverr-cn/blob/main/docs/FAQ.md
     about: 先查看常见问题：安装、未生效、漏译、误译、面板与性能
