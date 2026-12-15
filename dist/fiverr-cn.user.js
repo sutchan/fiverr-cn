@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.0
+// @version      0.2.1
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -19,6 +19,7 @@
 // @match        https://fiverr.com/*
 // @match        https://mira.fiverr.com/*
 // @match        https://community.fiverr.com/*
+// @match        https://help.fiverr.com/*
 // @run-at       document-idle
 // @grant        none
 // @noframes
@@ -2518,6 +2519,156 @@
     'Verify access': { 'zh-CN': '验证访问权限', 'zh-TW': '驗證存取權限' },
     'Refresh': { 'zh-CN': '刷新', 'zh-TW': '重新整理' },
     'Minimize': { 'zh-CN': '最小化', 'zh-TW': '最小化' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Trust Matters Most': { 'zh-CN': '信任最重要', 'zh-TW': '信任最重要' },
+    'Millions of Gigs. Millions of users.': {
+      'zh-CN': '数百万服务，数百万用户。',
+      'zh-TW': '數百萬服務，數百萬使用者。',
+    },
+    'But your trust & safety is our #1 priority.': {
+      'zh-CN': '但你的信任与安全是我们的第一要务。',
+      'zh-TW': '但你的信任與安全是我們的第一要務。',
+    },
+    'Getting to know your sellers is easy': {
+      'zh-CN': '了解你的卖家并不难',
+      'zh-TW': '了解你的賣家並不難',
+    },
+    "Feedback and reputation are essential to the Fiverr marketplace. With seller ratings, levels and buyer feedback, we've made it simple to review, compare and purchase the services you need.": {
+      'zh-CN': '评价与口碑是 Fiverr 市场的基石。借助卖家评分、等级与买家反馈，你可以轻松查看、比较并购买所需服务。',
+      'zh-TW': '評價與口碑是 Fiverr 市場的基石。藉由賣家評分、等級與買家回饋，你可以輕鬆查看、比較並購買所需服務。',
+    },
+    "Seller's feedback": { 'zh-CN': '卖家反馈', 'zh-TW': '賣家回饋' },
+    'Seller Ratings': { 'zh-CN': '卖家评分', 'zh-TW': '賣家評分' },
+    'After a seller completes a Gig, buyers can rate their experience based on criteria all made visible to you.': {
+      'zh-CN': '卖家完成服务后，买家可按全部公开的评分标准评价体验。',
+      'zh-TW': '賣家完成服務後，買家可按全部公開的評分標準評價體驗。',
+    },
+    'Buyer Feedback': { 'zh-CN': '买家反馈', 'zh-TW': '買家回饋' },
+    'Full transparency. Buyers can leave feedback on their interaction with sellers, and share their order for all to see.': {
+      'zh-CN': '完全透明。买家可对与卖家的互动留下反馈，并公开分享订单。',
+      'zh-TW': '完全透明。買家可對與賣家的互動留下回饋，並公開分享訂單。',
+    },
+    'Seller Levels': { 'zh-CN': '卖家等级', 'zh-TW': '賣家等級' },
+    'Sellers who deliver high quality work and maintain strong ratings can earn new levels of status that provide additional benefits.': {
+      'zh-CN': '持续提供高质量作品并保持良好评分的卖家可获得更高等级，享受更多权益。',
+      'zh-TW': '持續提供高品質作品並保持良好評分的賣家可獲得更高等級，享有更多權益。',
+    },
+    'Buy and sell, worry free': { 'zh-CN': '买卖无忧', 'zh-TW': '買賣無憂' },
+    'With millions of orders taking place, Fiverr uses the latest high tech anti-fraud and data security measures to keep your transactions and data safe.': {
+      'zh-CN': '面对数百万笔订单，Fiverr 采用最新的反欺诈与数据安全技术，保障你的交易与数据安全。',
+      'zh-TW': '面對數百萬筆訂單，Fiverr 採用最新的反詐欺與資料安全技術，保障你的交易與資料安全。',
+    },
+    'Personal Details': { 'zh-CN': '个人信息', 'zh-TW': '個人資訊' },
+    "Fiverr values your privacy. Your data is secure at all times and we'll never share your personal information with third parties.": {
+      'zh-CN': 'Fiverr 重视你的隐私。你的数据始终安全，我们绝不向第三方共享你的个人信息。',
+      'zh-TW': 'Fiverr 重視你的隱私。你的資料始終安全，我們絕不向第三方分享你的個人資訊。',
+    },
+    'Safe Payments': { 'zh-CN': '安全支付', 'zh-TW': '安全付款' },
+    'All transactions are conducted on the Fiverr platform. Whether a buyer uses a credit card, PayPal or other form of payment, we handle everything, and ensure the security of your personal details. Fiverr is committed to the highest security standards as a Level 1 PCI-DSS service provider.': {
+      'zh-CN': '所有交易均在 Fiverr 平台完成。无论买家使用信用卡、PayPal 还是其他支付方式，全流程由我们处理，并保障你的个人信息安全。作为 Level 1 PCI-DSS 服务提供商，Fiverr 遵循最高安全标准。',
+      'zh-TW': '所有交易均在 Fiverr 平台完成。無論買家使用信用卡、PayPal 還是其他付款方式，全流程由我們處理，並保障你的個人資訊安全。作為 Level 1 PCI-DSS 服務提供者，Fiverr 遵循最高安全標準。',
+    },
+    'Secure Communications': { 'zh-CN': '安全沟通', 'zh-TW': '安全溝通' },
+    'You can safely communicate and exchange files with any Seller on Fiverr through our secure messaging system.': {
+      'zh-CN': '你可以通过我们的安全消息系统，与 Fiverr 上的任何卖家安全沟通并交换文件。',
+      'zh-TW': '你可以透過我們的安全訊息系統，與 Fiverr 上的任何賣家安全溝通並交換檔案。',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Making an Impact': { 'zh-CN': '创造影响', 'zh-TW': '創造影響' },
+    "Join Fiverr's movement toward a more meaningful future": {
+      'zh-CN': '加入 Fiverr 的行动，共建更有意义的未来',
+      'zh-TW': '加入 Fiverr 的行動，共建更有意義的未來',
+    },
+    'Our Social Impact Mission': { 'zh-CN': '我们的社会影响使命', 'zh-TW': '我們的社會影響使命' },
+    'Make way for community breakthroughs by nurturing equity, well-being, and impact.': {
+      'zh-CN': '通过培育公平、福祉与影响力，为社区的突破铺路。',
+      'zh-TW': '透過培育公平、福祉與影響力，為社群的突破鋪路。',
+    },
+    'Empowering breakthroughs across key focus areas': {
+      'zh-CN': '在重点领域推动突破',
+      'zh-TW': '在重點領域推動突破',
+    },
+    'Economic Opportunity': { 'zh-CN': '经济机会', 'zh-TW': '經濟機會' },
+    'By launching targeted programs and partnerships that empower underrepresented groups, Fiverr can globally boost economic opportunities for freelancers and businesses.': {
+      'zh-CN': '通过推出针对性项目与合作、为弱势群体赋能，Fiverr 可在全球范围内为自由职业者与企业创造更多经济机会。',
+      'zh-TW': '透過推出針對性計畫與合作、為弱勢族群賦能，Fiverr 可在全球範圍內為自由工作者與企業創造更多經濟機會。',
+    },
+    'Freelancer Well-being': { 'zh-CN': '自由职业者福祉', 'zh-TW': '自由工作者福祉' },
+    'By advocating for freelancers and establishing support mechanisms during times of crisis, Fiverr is helping to foster a more sustainable workforce.': {
+      'zh-CN': '通过为自由职业者发声、在危机时期建立支持机制，Fiverr 助力打造更可持续的劳动力队伍。',
+      'zh-TW': '透過為自由工作者發聲、在危機時期建立支持機制，Fiverr 助力打造更永續的勞動力隊伍。',
+    },
+    'Nonprofit Impact': { 'zh-CN': '公益影响', 'zh-TW': '公益影響' },
+    'By donating funds, volunteering employee time, and empowering nonprofits to leverage freelance talent, Fiverr seeks to augment positive impact.': {
+      'zh-CN': '通过捐款、员工志愿服务，以及帮助非营利组织借助自由职业人才，Fiverr 致力于放大正向影响。',
+      'zh-TW': '透過捐款、員工志願服務，以及協助非營利組織借助自由工作人才，Fiverr 致力於放大正向影響。',
+    },
+    'key programs': { 'zh-CN': '重点项目', 'zh-TW': '重點計畫' },
+    "See how we're making an impact": { 'zh-CN': '看看我们如何创造影响', 'zh-TW': '看看我們如何創造影響' },
+    'Giving at a glance': { 'zh-CN': '公益数据一览', 'zh-TW': '公益數據一覽' },
+    "Donated to date through Fiverr's Colors Foundation": {
+      'zh-CN': '迄今通过 Fiverr Colors 基金会的捐赠',
+      'zh-TW': '迄今透過 Fiverr Colors 基金會的捐贈',
+    },
+    'Employee volunteer hours in 2023': {
+      'zh-CN': '2023 年员工志愿服务时长',
+      'zh-TW': '2023 年員工志願服務時數',
+    },
+    'Underrepresented entrepreneurs uplifted with credits and mentorship': {
+      'zh-CN': '获得额度与指导支持的弱势创业者',
+      'zh-TW': '獲得額度與指導支持的弱勢創業者',
+    },
+    'Donated to on-the-ground NGOs in times of crisis': {
+      'zh-CN': '危机时期捐赠给一线非政府组织',
+      'zh-TW': '危機時期捐贈給一線非政府組織',
+    },
+    "Nonprofits received donations from Fiverr's Colors Foundation": {
+      'zh-CN': '收到 Fiverr Colors 基金会捐赠的非营利组织',
+      'zh-TW': '收到 Fiverr Colors 基金會捐贈的非營利組織',
+    },
+    'Given directly to underrepresented entrepreneurs alongside mentorship': {
+      'zh-CN': '直接提供给弱势创业者并配套指导',
+      'zh-TW': '直接提供給弱勢創業者並搭配指導',
+    },
+    "Fiverr is committed to a more sustainable future. Read more about how we're making that happen in our Annual ESG report.": {
+      'zh-CN': 'Fiverr 致力于更可持续的未来。在我们的年度 ESG 报告中了解具体进展。',
+      'zh-TW': 'Fiverr 致力於更永續的未來。在我們的年度 ESG 報告中瞭解具體進展。',
+    },
+    'Testimonials': { 'zh-CN': '客户评价', 'zh-TW': '客戶評價' },
+    'What our partners are saying': { 'zh-CN': '合作伙伴怎么说', 'zh-TW': '合作夥伴怎麼說' },
+    'Digital Workforce Development': { 'zh-CN': '数字人才培育', 'zh-TW': '數位人才培育' },
+    'Crisis Response': { 'zh-CN': '危机响应', 'zh-TW': '危機應變' },
+    'Freelance Community Impact Grant': {
+      'zh-CN': '自由职业社区影响基金',
+      'zh-TW': '自由工作社群影響基金',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'How can we help you?': { 'zh-CN': '我们能帮你做什么？', 'zh-TW': '我們能幫你做什麼？' },
+    'Top searches': { 'zh-CN': '热门搜索', 'zh-TW': '熱門搜尋' },
+    'For Pro clients': { 'zh-CN': '面向 Pro 客户', 'zh-TW': '面向 Pro 客戶' },
+    'Account settings & security': { 'zh-CN': '账户设置与安全', 'zh-TW': '帳戶設定與安全' },
+    'Selling on Fiverr': { 'zh-CN': '在 Fiverr 上卖服务', 'zh-TW': '在 Fiverr 上賣服務' },
+    'Order management': { 'zh-CN': '订单管理', 'zh-TW': '訂單管理' },
+    'Withdrawals & finances': { 'zh-CN': '提现与资金', 'zh-TW': '提領與資金' },
+    'Features & programs': { 'zh-CN': '功能与项目', 'zh-TW': '功能與計畫' },
+    'Find a freelancer': { 'zh-CN': '寻找自由职业者', 'zh-TW': '尋找自由工作者' },
+    'See all articles': { 'zh-CN': '查看全部文章', 'zh-TW': '查看全部文章' },
+    'Search the help center': { 'zh-CN': '搜索帮助中心', 'zh-TW': '搜尋幫助中心' },
+    'Search articles': { 'zh-CN': '搜索文章', 'zh-TW': '搜尋文章' },
+    'Related articles': { 'zh-CN': '相关文章', 'zh-TW': '相關文章' },
+    'Was this article helpful?': { 'zh-CN': '这篇文章有帮助吗？', 'zh-TW': '這篇文章有幫助嗎？' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
