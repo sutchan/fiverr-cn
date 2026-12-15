@@ -7,6 +7,14 @@
 **把 fiverr.com 的英文界面实时翻译成中文**  
 本地词典 · 零网络请求 · 简 / 繁 / EN 三态 · 动态页面跟随
 
+<p>
+  <a href="https://github.com/sutchan/fiverr-cn/raw/main/dist/fiverr-cn.user.js">
+    <img src="docs/assets/install-button.svg" alt="一键安装 fiverr-cn.user.js" width="340">
+  </a>
+</p>
+
+<sub>仓库为私有：一键安装需登录有权限的 GitHub 账号；未登录请使用下方手动安装。</sub>
+
 [![Version](https://img.shields.io/badge/version-0.1.0-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
@@ -55,16 +63,21 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 ## 安装
 
-> 仓库目前为 **私有**，`raw.githubusercontent.com` 直链需要登录，推荐下载后安装。
+### 一键安装
 
-**方式一：下载安装（推荐）**
+先安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox），然后点击：
 
-1. 安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox）。
-2. 打开 [`dist/fiverr-cn.user.js`](dist/fiverr-cn.user.js)，点击右上角 **Download raw file**。
-3. 打开 Tampermonkey 管理面板 →「添加新脚本」，粘贴文件全部内容并保存。
-4. 访问 <https://www.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+**[⚡ 一键安装 fiverr-cn.user.js](https://github.com/sutchan/fiverr-cn/raw/main/dist/fiverr-cn.user.js)**
 
-**方式二：从源码构建**
+> 仓库为 **私有**：一键安装需要先登录有仓库权限的 GitHub 账号。Tampermonkey 识别到 `.user.js` 后会弹出安装页；若返回 404 或没有弹窗，请使用下方手动安装。
+
+### 手动安装（备用）
+
+1. 打开 [`dist/fiverr-cn.user.js`](dist/fiverr-cn.user.js)，点击右上角 **Download raw file**。
+2. 打开 Tampermonkey 管理面板 →「添加新脚本」，粘贴文件全部内容并保存。
+3. 访问 <https://www.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+
+### 从源码构建
 
 ```bash
 git clone https://github.com/sutchan/fiverr-cn.git
