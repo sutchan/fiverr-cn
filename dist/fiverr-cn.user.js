@@ -5,7 +5,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.1.16
+// @version      0.1.17
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1506,10 +1506,27 @@
       'zh-TW': '展示你在所在領域獲得的認證，證明你的專業水平。',
     },
     'Add certifications': { 'zh-CN': '添加认证', 'zh-TW': '新增認證' },
-    'Create an Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
+    'Create Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
     'List experience': { 'zh-CN': '列出工作经历', 'zh-TW': '列出工作經歷' },
     'Include education': { 'zh-CN': '添加教育背景', 'zh-TW': '新增教育背景' },
     'List certifications': { 'zh-CN': '列出认证', 'zh-TW': '列出認證' },
+    'Add experience': { 'zh-CN': '添加工作经历', 'zh-TW': '新增工作經歷' },
+    'Make a strong first impression and earn client trust.': {
+      'zh-CN': '打造有力的第一印象，赢得客户信任。',
+      'zh-TW': '打造有力的第一印象，贏得客戶信任。',
+    },
+    'Show your credentials to boost client confidence.': {
+      'zh-CN': '展示你的资质，增强客户信心。',
+      'zh-TW': '展示你的資歷，增強客戶信心。',
+    },
+    'Add your professional background to show clients your expertise.': {
+      'zh-CN': '添加你的专业背景，向客户展示你的专长。',
+      'zh-TW': '新增你的專業背景，向客戶展示你的專長。',
+    },
+    'Show your degrees and training to strengthen your profile.': {
+      'zh-CN': '展示你的学历和培训，让资料更完整。',
+      'zh-TW': '展示你的學歷和培訓，讓資料更完整。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -1630,6 +1647,70 @@
     'How are these levels related to Pro?': {
       'zh-CN': '这些等级与 Pro 有什么关系？',
       'zh-TW': '這些等級與 Pro 有什麼關係？',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Growth & Marketing': { 'zh-CN': '增长与营销', 'zh-TW': '成長與行銷' },
+    'Contacts': { 'zh-CN': '联系人', 'zh-TW': '聯絡人' },
+    'Program Benefits': { 'zh-CN': '计划权益', 'zh-TW': '計畫權益' },
+    'Introduce yourself and let buyers know why they should work with you.': {
+      'zh-CN': '介绍你自己，让买家了解为什么该与你合作。',
+      'zh-TW': '介紹你自己，讓買家瞭解為什麼該與你合作。',
+    },
+    'Earn trust by showcasing your skills and past projects.': {
+      'zh-CN': '通过展示你的技能和过往项目赢得信任。',
+      'zh-TW': '透過展示你的技能與過往專案贏得信任。',
+    },
+    'Access all level benefits, appear in an exclusive catalog with a Vetted Pro badge, and more.': {
+      'zh-CN': '解锁全部等级权益，以认证 Pro 徽章出现在专属目录中，还有更多。',
+      'zh-TW': '解鎖全部等級權益，以認證 Pro 徽章出現在專屬目錄中，還有更多。',
+    },
+    'Set predefined order goals, each with its own deadline, delivery, and payment.': {
+      'zh-CN': '设置预设的订单目标，各自带有截止时间、交付与付款安排。',
+      'zh-TW': '設定預設的訂單目標，各自帶有截止時間、交付與付款安排。',
+    },
+    'Jumpstart your business growth with exclusive tools and insights.': {
+      'zh-CN': '用专属工具与洞察快速启动业务增长。',
+      'zh-TW': '用專屬工具與洞察快速啟動業務成長。',
+    },
+    'Generate steady work and reliable income with recurring orders.': {
+      'zh-CN': '通过循环订单获得稳定的工作与可靠收入。',
+      'zh-TW': '透過循環訂單獲得穩定的工作與可靠收入。',
+    },
+    'Increase your visibility and gain more orders.': {
+      'zh-CN': '提升曝光，获得更多订单。',
+      'zh-TW': '提升曝光，獲得更多訂單。',
+    },
+    'Optimize your performance with this paid program': {
+      'zh-CN': '通过这项付费计划优化你的表现',
+      'zh-TW': '透過這項付費計畫優化你的表現',
+    },
+    'Optimize your performance with this paid program.': {
+      'zh-CN': '通过这项付费计划优化你的表现',
+      'zh-TW': '透過這項付費計畫優化你的表現',
+    },
+    'Help buyers reach their goals with paid video call consultations.': {
+      'zh-CN': '通过付费视频通话咨询帮助买家达成目标。',
+      'zh-TW': '透過付費視訊通話諮詢幫助買家達成目標。',
+    },
+    "Build credibility by featuring past clients and brands you've worked with.": {
+      'zh-CN': '展示合作过的客户与品牌，建立可信度。',
+      'zh-TW': '展示合作過的客戶與品牌，建立可信度。',
+    },
+    'Skip the clearing period and get paid immediately. (Fee applies)': {
+      'zh-CN': '跳过清算期，立即收款。（需支付费用）',
+      'zh-TW': '跳過清算期，立即收款。（需支付費用）',
+    },
+    'Your earnings clear in 7 days instead of 14.': {
+      'zh-CN': '你的收益 7 天即可清算，而不是 14 天。',
+      'zh-TW': '你的收益 7 天即可清算，而不是 14 天。',
+    },
+    'Get faster responses to your Help Center tickets.': {
+      'zh-CN': '帮助中心工单获得更快回复。',
+      'zh-TW': '幫助中心工單獲得更快回覆。',
     },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -1791,6 +1872,18 @@
       'zh-TW': '所有買家都可以聯絡我',
     },
     'Add a message': { 'zh-CN': '添加留言', 'zh-TW': '新增留言' },
+    'While unavailable, your Gigs are hidden and you will not receive new orders. During this time you can still message buyers with active orders.': {
+      'zh-CN': '不可接单期间，你的服务会被隐藏，也不会收到新订单。这段时间你仍然可以给有进行中订单的买家发消息。',
+      'zh-TW': '不可接單期間，你的服務會被隱藏，也不會收到新訂單。這段時間你仍然可以給有進行中訂單的買家發訊息。',
+    },
+    'Only enable if you can reply, since your response time to new messages will affect your response rate.': {
+      'zh-CN': '只有在你能回复时才启用，因为你对新消息的响应速度会影响响应率。',
+      'zh-TW': '只有在你能回覆時才啟用，因為你對新訊息的回應速度會影響回應率。',
+    },
+    'Buyers will see this message on your profile and Gig pages.': {
+      'zh-CN': '买家会在你的个人资料页和服务页看到这条留言。',
+      'zh-TW': '買家會在你的個人資料頁和服務頁看到這則留言。',
+    },
     'Delete scheduled dates': {
       'zh-CN': '删除已安排的日期',
       'zh-TW': '刪除已安排的日期',
@@ -1940,6 +2033,7 @@
     { test: /^(\d+) Active Gigs$/, 'zh-CN': '$1 个上架服务', 'zh-TW': '$1 個上架服務' },
     { test: /^Showing (\d+) projects?$/, 'zh-CN': '显示 $1 个项目', 'zh-TW': '顯示 $1 個專案' },
     { test: /^(\d+) \/ (\d+) max$/, 'zh-CN': '$1 / $2 上限', 'zh-TW': '$1 / $2 上限' },
+    { test: /^Offer (\d+) Gigs on the Fiverr marketplace\.$/, 'zh-CN': '在 Fiverr 平台上提供 $1 个服务。', 'zh-TW': '在 Fiverr 平台上提供 $1 個服務。' },
     { test: /^Earned in January$/, 'zh-CN': '1 月收入', 'zh-TW': '1 月收入' },
     { test: /^Earned in February$/, 'zh-CN': '2 月收入', 'zh-TW': '2 月收入' },
     { test: /^Earned in March$/, 'zh-CN': '3 月收入', 'zh-TW': '3 月收入' },

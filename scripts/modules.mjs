@@ -31,6 +31,7 @@ export const MODULES = [
   'dict/seller-profile',
   'dict/seller-earnings',
   'dict/seller-levels',
+  'dict/seller-benefits',
   'dict/seller-referrals',
   'dict/seller-analytics',
   'dict/seller-dialogs',

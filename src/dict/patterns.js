@@ -83,6 +83,7 @@
     { test: /^(\d+) Active Gigs$/, 'zh-CN': '$1 个上架服务', 'zh-TW': '$1 個上架服務' },
     { test: /^Showing (\d+) projects?$/, 'zh-CN': '显示 $1 个项目', 'zh-TW': '顯示 $1 個專案' },
     { test: /^(\d+) \/ (\d+) max$/, 'zh-CN': '$1 / $2 上限', 'zh-TW': '$1 / $2 上限' },
+    { test: /^Offer (\d+) Gigs on the Fiverr marketplace\.$/, 'zh-CN': '在 Fiverr 平台上提供 $1 个服务。', 'zh-TW': '在 Fiverr 平台上提供 $1 個服務。' },
 
     // 数据分析：按月统计（整串精确匹配，避免误伤正文）
     { test: /^Earned in January$/, 'zh-CN': '1 月收入', 'zh-TW': '1 月收入' },

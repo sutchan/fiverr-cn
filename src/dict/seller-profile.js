@@ -57,10 +57,27 @@
     },
     'Add certifications': { 'zh-CN': '添加认证', 'zh-TW': '新增認證' },
 
-    // 资料完整度四项
-    'Create an Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
+    // 资料完整度四项（标题 + 描述 + 操作按钮）
+    'Create Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
     'List experience': { 'zh-CN': '列出工作经历', 'zh-TW': '列出工作經歷' },
     'Include education': { 'zh-CN': '添加教育背景', 'zh-TW': '新增教育背景' },
     'List certifications': { 'zh-CN': '列出认证', 'zh-TW': '列出認證' },
+    'Add experience': { 'zh-CN': '添加工作经历', 'zh-TW': '新增工作經歷' },
+    'Make a strong first impression and earn client trust.': {
+      'zh-CN': '打造有力的第一印象，赢得客户信任。',
+      'zh-TW': '打造有力的第一印象，贏得客戶信任。',
+    },
+    'Show your credentials to boost client confidence.': {
+      'zh-CN': '展示你的资质，增强客户信心。',
+      'zh-TW': '展示你的資歷，增強客戶信心。',
+    },
+    'Add your professional background to show clients your expertise.': {
+      'zh-CN': '添加你的专业背景，向客户展示你的专长。',
+      'zh-TW': '新增你的專業背景，向客戶展示你的專長。',
+    },
+    'Show your degrees and training to strengthen your profile.': {
+      'zh-CN': '展示你的学历和培训，让资料更完整。',
+      'zh-TW': '展示你的學歷和培訓，讓資料更完整。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

@@ -2,6 +2,12 @@
 
 > 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
 
+## v0.1.17
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-33 | 补齐资料完整度描述、可接单弹窗正文与等级页权益卡片（0.1.17） | 新增 `src/dict/seller-benefits.js`（左侧 `Growth & Marketing` 分组、`Contacts`、`Program Benefits` 与 14 条权益卡片描述）；`seller-profile.js` 补资料完整度四项描述与 `Create Intro video`、`Add experience` 真实按钮文案；`seller-dialogs.js` 补可接单弹窗三段说明；`patterns.js` 新增 `Offer N Gigs on the Fiverr marketplace.` 规则；修正 `Create an Intro video` 死键 | `npm run check` 通过（1356 词条 / 92 规则）；`npm test`、`version:check` 通过；产物 182,836 字节，脚本头 `@version 0.1.17` |
+
 ## v0.1.16
 
 | 编号 | 任务 | 完成内容 | 验收证据 |

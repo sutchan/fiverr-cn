@@ -2,6 +2,21 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.17] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/seller-benefits.js`：左侧导航 `Growth & Marketing`、`Contacts`、`Program Benefits`，以及等级页 14 条权益卡片描述（介绍视频、作品集、认证 Pro、里程碑、Seller Plus 标准版/高级版、订阅、Fiverr 广告、咨询、重要客户、提前放款、更快收款、优先支持）。
+- 补齐资料完整度四项的描述句与真实按钮文案 `Create Intro video`、`Add experience`。
+- 补齐可接单时间弹窗三段正文：不可接单期间的服务可见性与订单说明、响应率提示、买家可见性说明。
+- 新增规则 `Offer N Gigs on the Fiverr marketplace.`，避免硬编码数量。
+- 词典增至 1356 条，动态规则增至 92 条。
+
+### 修复
+
+- 删除 0.1.16 中按截图推测的 `Create an Intro video` 死词条，实际 DOM 使用 `Create Intro video`。
+- `Optimize your performance with this paid program` 同时收录带句号与不带句号两种形态，规避站点标点不一致导致的漏译。
+
 ## [0.1.16] - 2026-12-15
 
 ### 新增

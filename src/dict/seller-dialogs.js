@@ -35,6 +35,18 @@
       'zh-TW': '所有買家都可以聯絡我',
     },
     'Add a message': { 'zh-CN': '添加留言', 'zh-TW': '新增留言' },
+    'While unavailable, your Gigs are hidden and you will not receive new orders. During this time you can still message buyers with active orders.': {
+      'zh-CN': '不可接单期间，你的服务会被隐藏，也不会收到新订单。这段时间你仍然可以给有进行中订单的买家发消息。',
+      'zh-TW': '不可接單期間，你的服務會被隱藏，也不會收到新訂單。這段時間你仍然可以給有進行中訂單的買家發訊息。',
+    },
+    'Only enable if you can reply, since your response time to new messages will affect your response rate.': {
+      'zh-CN': '只有在你能回复时才启用，因为你对新消息的响应速度会影响响应率。',
+      'zh-TW': '只有在你能回覆時才啟用，因為你對新訊息的回應速度會影響回應率。',
+    },
+    'Buyers will see this message on your profile and Gig pages.': {
+      'zh-CN': '买家会在你的个人资料页和服务页看到这条留言。',
+      'zh-TW': '買家會在你的個人資料頁和服務頁看到這則留言。',
+    },
     'Delete scheduled dates': {
       'zh-CN': '删除已安排的日期',
       'zh-TW': '刪除已安排的日期',
