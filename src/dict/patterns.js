@@ -38,6 +38,7 @@
     { test: /^(\d+) orders? in queue$/, 'zh-CN': '$1 个订单排队中', 'zh-TW': '$1 個訂單排隊中' },
     { test: /^([\d,]+)\+ results$/, 'zh-CN': '$1+ 个结果', 'zh-TW': '$1+ 個結果' },
     { test: /^([\d,]+) results$/, 'zh-CN': '$1 个结果', 'zh-TW': '$1 個結果' },
+    { test: /^Showing ([\d,]+) results?\.$/, 'zh-CN': '显示 $1 条结果。', 'zh-TW': '顯示 $1 筆結果。' },
 
     // 评价与评分
     { test: /^([\d,]+) reviews? for this Gig ([\d.]+)$/, 'zh-CN': '本服务共 $1 条评价 $2', 'zh-TW': '本服務共 $1 則評價 $2' },

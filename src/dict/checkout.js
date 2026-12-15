@@ -54,5 +54,15 @@
     'VAT': { 'zh-CN': '增值税', 'zh-TW': '加值稅' },
     'Discount': { 'zh-CN': '折扣', 'zh-TW': '折扣' },
     'Grand total': { 'zh-CN': '总计', 'zh-TW': '總計' },
+    'Billing Info': { 'zh-CN': '账单信息', 'zh-TW': '帳單資訊' },
+    'Date range': { 'zh-CN': '日期范围', 'zh-TW': '日期範圍' },
+    'Document': { 'zh-CN': '单据', 'zh-TW': '單據' },
+    'Search by invoice or order number': { 'zh-CN': '按发票或订单号搜索', 'zh-TW': '依發票或訂單號搜尋' },
+    'Date': { 'zh-CN': '日期', 'zh-TW': '日期' },
+    'Service': { 'zh-CN': '服务', 'zh-TW': '服務' },
+    'Order': { 'zh-CN': '订单', 'zh-TW': '訂單' },
+    'No invoices yet...': { 'zh-CN': '还没有发票……', 'zh-TW': '還沒有發票……' },
+    'Ready to place an order?': { 'zh-CN': '准备下单了吗？', 'zh-TW': '準備下單了嗎？' },
+    'Make sure your billing info is up to date.': { 'zh-CN': '请确保你的账单信息是最新的。', 'zh-TW': '請確保你的帳單資訊是最新的。' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

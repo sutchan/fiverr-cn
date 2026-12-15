@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.8
+// @version      0.1.9
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1427,6 +1427,16 @@
     'VAT': { 'zh-CN': '增值税', 'zh-TW': '加值稅' },
     'Discount': { 'zh-CN': '折扣', 'zh-TW': '折扣' },
     'Grand total': { 'zh-CN': '总计', 'zh-TW': '總計' },
+    'Billing Info': { 'zh-CN': '账单信息', 'zh-TW': '帳單資訊' },
+    'Date range': { 'zh-CN': '日期范围', 'zh-TW': '日期範圍' },
+    'Document': { 'zh-CN': '单据', 'zh-TW': '單據' },
+    'Search by invoice or order number': { 'zh-CN': '按发票或订单号搜索', 'zh-TW': '依發票或訂單號搜尋' },
+    'Date': { 'zh-CN': '日期', 'zh-TW': '日期' },
+    'Service': { 'zh-CN': '服务', 'zh-TW': '服務' },
+    'Order': { 'zh-CN': '订单', 'zh-TW': '訂單' },
+    'No invoices yet...': { 'zh-CN': '还没有发票……', 'zh-TW': '還沒有發票……' },
+    'Ready to place an order?': { 'zh-CN': '准备下单了吗？', 'zh-TW': '準備下單了嗎？' },
+    'Make sure your billing info is up to date.': { 'zh-CN': '请确保你的账单信息是最新的。', 'zh-TW': '請確保你的帳單資訊是最新的。' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -1456,6 +1466,7 @@
     { test: /^(\d+) orders? in queue$/, 'zh-CN': '$1 个订单排队中', 'zh-TW': '$1 個訂單排隊中' },
     { test: /^([\d,]+)\+ results$/, 'zh-CN': '$1+ 个结果', 'zh-TW': '$1+ 個結果' },
     { test: /^([\d,]+) results$/, 'zh-CN': '$1 个结果', 'zh-TW': '$1 個結果' },
+    { test: /^Showing ([\d,]+) results?\.$/, 'zh-CN': '显示 $1 条结果。', 'zh-TW': '顯示 $1 筆結果。' },
     { test: /^([\d,]+) reviews? for this Gig ([\d.]+)$/, 'zh-CN': '本服务共 $1 条评价 $2', 'zh-TW': '本服務共 $1 則評價 $2' },
     { test: /^([\d,]+) Reviews? ([\d.]+)$/, 'zh-CN': '$1 条评价 $2', 'zh-TW': '$1 則評價 $2' },
     { test: /^(\d+)-(\d+) out of ([\d,]+) Reviews$/, 'zh-CN': '第 $1-$2 条，共 $3 条评价', 'zh-TW': '第 $1-$2 則，共 $3 則評價' },

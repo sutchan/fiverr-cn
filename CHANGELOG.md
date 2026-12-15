@@ -2,6 +2,15 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.9] - 2026-12-15
+
+### 新增
+
+- 补齐 Billing 账单页：Billing Info 标签、日期范围、单据筛选、发票/订单号搜索、日期/单据/服务/订单表头。
+- 补齐发票空态：`No invoices yet...`、下单提示与账单信息更新提示。
+- 新增 `Showing 0 results.` 数量规则。
+- 词典增至 1143 条，动态规则增至 74 条。
+
 ## [0.1.8] - 2026-12-15
 
 ### 新增

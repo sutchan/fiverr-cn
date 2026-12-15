@@ -79,4 +79,8 @@ export const SAMPLES = [
   ['See All Inbox', 'zh-TW', '查看全部收件匣'],
   ['Real-time notifications', 'zh-CN', '实时通知'],
   ['CN¥35/project', 'zh-CN', 'CN¥35/项目'],
+  ['Billing Info', 'zh-CN', '账单信息'],
+  ['No invoices yet...', 'zh-CN', '还没有发票……'],
+  ['Showing 0 results.', 'zh-CN', '显示 0 条结果。'],
+  ['Search by invoice or order number', 'zh-TW', '依發票或訂單號搜尋'],
 ];
