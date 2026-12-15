@@ -1,7 +1,7 @@
 /**
  * 词典：分类页、服务菜单与筛选扩展
  * path: src/dict/categories-plus.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

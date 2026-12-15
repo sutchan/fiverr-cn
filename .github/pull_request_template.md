@@ -21,6 +21,7 @@
 - [ ] `npm run build` 成功，`dist/` 已更新
 - [ ] `npm run check` 全绿
 - [ ] `npm run test:dom` 全绿
+- [ ] `npm run test:bundle` 全绿
 - [ ] `npm run version:check` 通过（如涉及版本）
 
 ## 翻译检查（词条 / 规则变更必填）

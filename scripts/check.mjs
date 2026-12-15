@@ -1,37 +1,35 @@
 /**
  * 校验脚本：语法检查 + 词典完整性 + 术语一致性 + 翻译引擎抽样 + 版本槽位
  * path: scripts/check.mjs
- * version: 0.1.0
+ * version: 0.1.1
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { MODULES } from './modules.mjs';
+import { checkSource } from './check-source.mjs';
+import { checkContract } from './check-contract.mjs';
 import { SAMPLES } from './samples.mjs';
 import { BANNED_TERMS } from './glossary.mjs';
 import { readVersionFile, checkVersionConsistency } from './version.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MAX_LINES = 200;
 const MIN_ENTRIES = 300;
 
 // 词典子模块清单（用于跨模块重复词条检测）
 const DICT_MODULES = MODULES.filter((name) => name.startsWith('dict/'));
 
-// 仅做语法解析（不执行），new Function 构造失败即存在语法错误
-function syntaxCheck(code, name) {
-  try {
-    // eslint-disable-next-line no-new-func
-    new Function(code);
-  } catch (e) {
-    throw new Error(`${name}: ${e.message}`);
-  }
-}
-
-// 重复检测使用的规整键：大小写与弯引号不敏感
+// 重复检测使用的规整键：大小写与弯引号、NBSP、零宽字符不敏感
 function normalizeKey(text) {
-  return text.replace(/[\u2018\u2019]/g, "'").toLowerCase();
+  return text
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u00a0\u2007\u202f]/g, ' ')
+    .replace(/[\u200b-\u200d\ufeff]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
 }
 
 // 在隔离沙箱中加载模块（不触 DOM）
@@ -48,55 +46,11 @@ function loadNamespace() {
 async function main() {
   let errors = 0;
 
-  // 1) 语法检查（全部源文件 + 构建产物）与单文件行数上限
-  for (const name of MODULES) {
-    try {
-      const code = await readFile(join(root, 'src', name + '.js'), 'utf8');
-      syntaxCheck(code, 'src/' + name + '.js');
-      const lines = code.replace(/\r/g, '').replace(/\n$/, '').split('\n').length;
-      if (lines > MAX_LINES) {
-        console.error(`✗ src/${name}.js 共 ${lines} 行，超过 ${MAX_LINES} 行上限`);
-        errors++;
-      }
-    } catch (e) {
-      console.error('✗', e.message);
-      errors++;
-    }
-  }
-  try {
-    const bundle = await readFile(join(root, 'dist', 'fiverr-cn.user.js'), 'utf8');
-    syntaxCheck(bundle, 'dist/fiverr-cn.user.js');
-  } catch (e) {
-    // 仅当产物尚未生成时跳过；已存在产物若语法错误必须计入失败
-    if (e.code !== 'ENOENT') {
-      console.error('✗', e.message);
-      errors++;
-    }
-  }
-
-  // 1.1) 安全与 ID 基线：源码禁用内联执行面；元素 id 统一 fiverr-cn- 前缀
-  const FORBIDDEN = [
-    { re: /\.(?:inner|outer)HTML\s*(?:[+\-*/]?=)/, hint: 'innerHTML / outerHTML 赋值（改用 createElement / textContent）' },
-    { re: /insertAdjacentHTML\s*\(/, hint: 'insertAdjacentHTML' },
-    { re: /document\.write(?:ln)?\s*\(/, hint: 'document.write' },
-    { re: /\beval\s*\(/, hint: 'eval' },
-    { re: /new\s+Function\s*\(/, hint: 'new Function' },
-  ];
-  const ID_PATTERN = /id:\s*['"]([^'"]+)['"]/g;
-  for (const name of MODULES) {
-    const code = await readFile(join(root, 'src', name + '.js'), 'utf8');
-    for (const rule of FORBIDDEN) {
-      if (rule.re.test(code)) {
-        console.error(`✗ src/${name}.js 命中禁用写法：${rule.hint}`);
-        errors++;
-      }
-    }
-    for (const m of code.matchAll(ID_PATTERN)) {
-      if (!m[1].startsWith('fiverr-cn-')) {
-        console.error(`✗ src/${name}.js 元素 id "${m[1]}" 未使用 fiverr-cn- 前缀`);
-        errors++;
-      }
-    }
+  // 1) 语法、单文件行数、危险 API、元素 ID 前缀与重复 ID
+  const sourceCheck = await checkSource(root, MODULES);
+  for (const message of sourceCheck.errors) {
+    console.error('✗', message);
+    errors++;
   }
 
   // 2) 加载 config + 词典子模块 + 运行时模块（main 会触 DOM，不执行）
@@ -106,6 +60,12 @@ async function main() {
     await load(name);
   }
   const ns = sandbox.window.FiverrCN;
+
+  // 2.0) 面板语义化 ID 与扫描器公开契约
+  for (const message of checkContract(ns)) {
+    console.error('✗', message);
+    errors++;
+  }
 
   // 2.1) 跨模块重复词条检测：逐模块独立加载，避免 Object.assign 静默覆盖
   const owners = new Map();

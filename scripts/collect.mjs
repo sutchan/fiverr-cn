@@ -1,7 +1,7 @@
 /**
  * 候选字符串提取：只处理人工保存到 snapshots/ 的本地 HTML 快照
  * path: scripts/collect.mjs
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 不联网、不绕过访问控制；提取文本与四类展示属性，输出候选 JSON 供人工筛选。
  * 用法：npm run collect

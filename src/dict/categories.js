@@ -1,7 +1,7 @@
 /**
  * 词典：一级分类与常见二级分类
  * path: src/dict/categories.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

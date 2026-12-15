@@ -1,7 +1,7 @@
 /**
  * 版本号统一来源工具：根目录 VERSION 为唯一 SemVer 来源
  * path: scripts/version.mjs
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 下游槽位由 VERSION 派生：package.json、package-lock.json、构建产物 @version、
  * README 当前版本行、docs/tasks.md 当前版本行。check 校验全部受管槽位一致；

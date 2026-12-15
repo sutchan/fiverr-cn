@@ -1,7 +1,7 @@
 /**
  * 词典：卖家后台、Gig 管理、经营分析与收益
  * path: src/dict/seller.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

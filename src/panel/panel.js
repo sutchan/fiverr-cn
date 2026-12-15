@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
  * path: src/panel/panel.js
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。
  * 样式表与语义化 ID 拆到 panel-style.js；面板为 fixed 独立浮层，不进入页面布局流。
@@ -12,86 +12,7 @@
 
   const ID = ns.panelIds;
   const CSS = ns.panelStyle;
-
-  // 元素工厂：样式与属性一次创建，避免 innerHTML 注入面
-  function el(tag, css, attrs) {
-    const node = document.createElement(tag);
-    if (css) node.style.cssText = css;
-    if (attrs) {
-      for (const key of Object.keys(attrs)) {
-        if (key === 'text') node.textContent = attrs[key];
-        else node.setAttribute(key, attrs[key]);
-      }
-    }
-    return node;
-  }
-
-  // 构建面板 DOM（返回 host，并把关键节点存进 ns.panel._ui）
-  function buildPanel(state) {
-    const host = el('div', CSS.host, {
-      id: ns.config.PANEL_ID,
-      role: 'region',
-      'aria-label': 'Fiverr 中文翻译控制面板',
-      'data-fc-skip': '',
-      'data-fc-role': 'control-panel',
-    });
-    host.style.zIndex = String(ns.config.PANEL_Z_INDEX);
-
-    const title = el('span', CSS.title, { id: ID.title, text: 'Fiverr 中文翻译' });
-    const collapse = el('button', CSS.collapse, {
-      id: ID.collapse,
-      type: 'button',
-      title: '收起面板',
-      'aria-label': '收起面板',
-      text: '−',
-    });
-    const status = el('span', CSS.status, { id: ID.status, text: '开启' });
-    const track = el('span', CSS.track, { id: ID.track });
-    const knob = el('span', CSS.knob, { id: ID.knob });
-    const toggle = el('input', CSS.toggle, {
-      id: ID.toggle,
-      type: 'checkbox',
-      'aria-label': '翻译开关',
-      'data-fc-role': 'toggle',
-    });
-    const label = el('label', CSS.switch, { id: ID.switch });
-    track.appendChild(knob);
-    label.append(track, toggle);
-
-    const controls = el('span', CSS.controls, { id: ID.controls });
-    controls.append(collapse, status, label);
-    const head = el('div', CSS.head, { id: ID.head });
-    head.append(title, controls);
-
-    const langGroup = el('div', CSS.langGroup, {
-      id: ID.langGroup,
-      role: 'group',
-      'aria-label': '目标语言',
-    });
-    const note = el('div', CSS.note, {
-      id: ID.note,
-      text: '本地词典翻译 · 不上传数据',
-    });
-
-    host.append(head, langGroup, note);
-    ns.panel._ui = { host, head, title, controls, collapse, status, toggle, track, knob, langGroup, note };
-    document.body.appendChild(host);
-
-    toggle.addEventListener('change', () => {
-      const s = ns.panel.getState();
-      s.enabled = toggle.checked;
-      ns.panel.setState(s);
-    });
-    collapse.addEventListener('click', (e) => {
-      e.stopPropagation();
-      ns.panel.setPrefs({ collapsed: !ns.panel.getState().collapsed });
-    });
-
-    ns.panel._buildLangButtons(langGroup);
-    ns.panelMove.applyPos(host, state.pos);
-    ns.panelMove.attach(host, head);
-    return host;
-  }
+  const el = ns.panelDom.el;
 
   ns.panel = {
     _state: null,
@@ -104,10 +25,24 @@
 
     // 初始化面板并应用初始状态
     init() {
-      if (ns.panel._host || !document.body) return;
-      ns.panel._state = ns.panelStore.load();
-      ns.panel._host = buildPanel(ns.panel._state);
+      if (!document.body) return;
+      if (!ns.panel._state) ns.panel._state = ns.panelStore.load();
+      ns.panel.ensureMounted();
       ns.panel.apply(ns.panel._state);
+    },
+
+    // 确保面板仍挂在当前 body 上；body 被 SPA 整体替换后重建
+    ensureMounted() {
+      if (!document.body) return;
+      if (ns.panel._host && ns.panel._host.isConnected) return;
+      if (ns.panel._host) {
+        ns.panelMove.detach();
+        ns.panel._host = null;
+        ns.panel._ui = null;
+      }
+      if (!ns.panel._state) ns.panel._state = ns.panelStore.load();
+      ns.panel._host = ns.panelDom.buildPanel(ns.panel._state);
+      ns.panel._applyUi(ns.panel._state);
     },
 
     // 更新状态（持久化 + 应用翻译）
@@ -135,6 +70,7 @@
       const ui = ns.panel._ui;
       if (!ui) return;
       ui.toggle.checked = s.enabled;
+      ui.toggle.setAttribute('aria-checked', s.enabled ? 'true' : 'false');
       ui.track.style.background = s.enabled ? '#1dbf73' : '#3f3f3f';
       ui.knob.style.transform = s.enabled ? 'translateX(14px)' : 'translateX(0)';
       ui.status.textContent = s.enabled ? '开启' : '关闭';
@@ -147,6 +83,7 @@
       ui.status.style.display = collapsed ? 'none' : 'inline';
       ui.title.textContent = collapsed ? 'Fiverr 中译' : 'Fiverr 中文翻译';
       ui.collapse.textContent = collapsed ? '+' : '−';
+      ui.collapse.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
       const label = collapsed ? '展开面板' : '收起面板';
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);

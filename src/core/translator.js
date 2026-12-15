@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/core/translator.js
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典；异步 API 兜底作为扩展预留。
@@ -12,6 +12,10 @@
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
   const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let entriesIndex = null; // 规整化小写键 -> 词条对象
+  let entriesVersion = -1; // 索引对应的 dictionary.version，词条热更新后自动重建
+  const URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const SYMBOL_OR_NUMBER_RE = /^[\d\s.,:;+\-–—%$€£¥/()]+$/;
 
   // 查询用规整化：统一弯引号、不换行空格与零宽字符，降低站点排版差异造成的漏译
   function normalizeLookup(text) {
@@ -20,17 +24,22 @@
       .replace(/[\u201c\u201d]/g, '"')
       .replace(/[\u00a0\u2007\u202f]/g, ' ')
       .replace(/[\u200b-\u200d\ufeff]/g, '')
+      .trim()
+      .replace(/\s+/g, ' ')
       .toLowerCase();
   }
 
-  // 构建规整化索引（懒加载，仅一次）
+  // 构建规整化索引（懒加载；词典版本变化时重建并清空旧缓存）
   function ensureEntriesIndex() {
-    if (entriesIndex) return;
+    const version = ns.dictionary.version || 0;
+    if (entriesIndex && entriesVersion === version) return;
     entriesIndex = new Map();
     const entries = ns.dictionary.entries || {};
     for (const src of Object.keys(entries)) {
       entriesIndex.set(normalizeLookup(src), entries[src]);
     }
+    entriesVersion = version;
+    cache.clear();
   }
 
   function monthNumber(name) {
@@ -104,18 +113,21 @@
      * @returns {string|null} 命中返回译文，未命中返回 null
      */
     translate(text, lang) {
-      if (!text || lang === 'en') return null;
+      if (typeof text !== 'string' || !text || lang === 'en') return null;
       // 折叠内部换行 / 制表 / 连续空白，兼容 React 多行渲染带进文本节点的缩进
       const src = text.trim().replace(/\s+/g, ' ');
       if (!src || src.length > ns.config.MAX_TEXT_LENGTH) return null;
+      // 数字、金额、URL 与邮箱不是界面文案，直接保留，避免规则误伤
+      if (SYMBOL_OR_NUMBER_RE.test(src) || URL_RE.test(src) || EMAIL_RE.test(src)) return null;
 
+      // 先按词典版本刷新索引/缓存，避免热更新后仍命中旧译文
+      ensureEntriesIndex();
       const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
 
       let result = null;
 
       // 1) 精确 / 大小写与引号不敏感词条
-      ensureEntriesIndex();
       const entry = entriesIndex.get(normalizeLookup(src));
       if (entry && entry[lang]) result = entry[lang];
 
@@ -173,6 +185,7 @@
     clearCache() {
       cache.clear();
       entriesIndex = null;
+      entriesVersion = -1;
     },
   };
 })((window.FiverrCN = window.FiverrCN || {}));

@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 控制面板样式常量
  * path: src/panel/panel-style.js
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 从 panel.js 拆出的纯样式表，避免面板模块超过 200 行；全部内联，避免与宿主样式冲突。
  */

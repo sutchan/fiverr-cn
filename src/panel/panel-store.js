@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 面板设置持久化
  * path: src/panel/panel-store.js
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 职责：读写 localStorage 中的面板设置（开关 / 语言 / 收起状态 / 位置）。
  * 全部字段做类型与枚举校验，异常一律回退默认值，避免坏数据让面板消失。

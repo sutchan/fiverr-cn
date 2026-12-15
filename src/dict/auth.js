@@ -1,7 +1,7 @@
 /**
  * 词典：登录、注册与账户入口
  * path: src/dict/auth.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

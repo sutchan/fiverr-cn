@@ -1,7 +1,7 @@
 /**
  * DOM 回归测试：文本 / 属性翻译、动态重译、还原、语言切换、跳过区域与面板隔离
  * path: scripts/dom-test.mjs
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 用 jsdom 加载最小模块集，验证 scanner 对同一节点被页面改写后仍能重译，
  * 以及属性变更监听、关闭开关后的原文还原；并覆盖面板语义化 ID、面板自身不被翻译。
@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { MODULES } from './modules.mjs';
+import { runLifecycleTests } from './dom-lifecycle-test.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -79,6 +80,8 @@ assert.equal(input.getAttribute('placeholder'), '搜索评价');
 // 关闭开关：还原为页面当前原文，而不是首次翻译时的旧值
 ns.scanner.applyState({ enabled: false, lang: 'zh-CN' });
 assert.equal(text.textContent, '3 months ago');
+ns.scanner.translateAll();
+assert.equal(text.textContent, '3 months ago', '关闭状态下全量扫描不得重新翻译');
 assert.equal(opt.textContent, 'English');
 assert.equal(input.getAttribute('placeholder'), 'Search reviews');
 assert.equal(input.getAttribute('title'), 'Search reviews');
@@ -163,6 +166,9 @@ try {
   ns.panelStore.save = originalSave;
 }
 
+// 动态重扫与 body 整体替换：面板应重建，新节点与属性应继续翻译
+await runLifecycleTests(ns, window, wait);
+
 ns.scanner.stop();
 window.close();
-console.log('✓ DOM 回归通过：文本 / 属性重译、还原、简繁切换、跳过区域、面板语义化 ID、翻译隔离与拖动幂等');
+console.log('✓ DOM 回归通过：文本 / 属性重译、还原、简繁切换、跳过区域、面板语义化 ID、翻译隔离、拖动幂等、body 重建与词典热更新');

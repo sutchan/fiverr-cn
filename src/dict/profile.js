@@ -1,7 +1,7 @@
 /**
  * 词典：卖家主页与个人资料
  * path: src/dict/profile.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

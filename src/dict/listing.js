@@ -1,7 +1,7 @@
 /**
  * 词典：分类页、搜索结果页、筛选与 Gig 卡片
  * path: src/dict/listing.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

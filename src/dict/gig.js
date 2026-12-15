@@ -1,7 +1,7 @@
 /**
  * 词典：Gig 详情页（套餐、交付、评价、卖家卡片）
  * path: src/dict/gig.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

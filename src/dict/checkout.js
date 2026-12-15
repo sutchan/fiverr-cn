@@ -1,7 +1,7 @@
 /**
  * 词典：结算、付款方式与支付安全提示
  * path: src/dict/checkout.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

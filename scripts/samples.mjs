@@ -9,6 +9,7 @@ export const SAMPLES = [
   ['Home', 'zh-TW', '首頁'],
   ['From', 'zh-CN', '低至'],
   ['Search for any service', 'zh-TW', '搜尋任意服務'],
+  ['Search  for   any service', 'zh-CN', '搜索任意服务'],
   ['2 months ago', 'zh-CN', '2 个月前'],
   ['2 months ago', 'zh-TW', '2 個月前'],
   ['Member since Aug 2018', 'zh-CN', '2018年8月加入'],

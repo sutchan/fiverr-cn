@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 配置与常量模块
  * path: src/core/config.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

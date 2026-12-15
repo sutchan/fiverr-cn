@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.0
+// @version      0.1.1
 // @description  将 fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -65,6 +65,7 @@
   ns.dictionary = {
     entries: Object.create(null),
     patterns: [],
+    version: 0,
     months: {
       Jan: 1,
       Feb: 2,
@@ -96,6 +97,7 @@
     },
     add(entries, patterns) {
       const target = ns.dictionary.entries;
+      let changed = false;
       for (const key of Object.keys(entries || {})) {
         if (BLOCKED_KEYS.has(key)) continue;
         Object.defineProperty(target, key, {
@@ -104,10 +106,13 @@
           configurable: true,
           writable: true,
         });
+        changed = true;
       }
       if (patterns && patterns.length) {
         ns.dictionary.patterns.push(...patterns);
+        changed = true;
       }
+      if (changed) ns.dictionary.version += 1;
     },
   };
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -1290,21 +1295,30 @@
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
   const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let entriesIndex = null; // 规整化小写键 -> 词条对象
+  let entriesVersion = -1; // 索引对应的 dictionary.version，词条热更新后自动重建
+  const URL_RE = /^(?:https?:\/\/|www\.)\S+$/i;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const SYMBOL_OR_NUMBER_RE = /^[\d\s.,:;+\-–—%$€£¥/()]+$/;
   function normalizeLookup(text) {
     return text
       .replace(/[\u2018\u2019]/g, "'")
       .replace(/[\u201c\u201d]/g, '"')
       .replace(/[\u00a0\u2007\u202f]/g, ' ')
       .replace(/[\u200b-\u200d\ufeff]/g, '')
+      .trim()
+      .replace(/\s+/g, ' ')
       .toLowerCase();
   }
   function ensureEntriesIndex() {
-    if (entriesIndex) return;
+    const version = ns.dictionary.version || 0;
+    if (entriesIndex && entriesVersion === version) return;
     entriesIndex = new Map();
     const entries = ns.dictionary.entries || {};
     for (const src of Object.keys(entries)) {
       entriesIndex.set(normalizeLookup(src), entries[src]);
     }
+    entriesVersion = version;
+    cache.clear();
   }
   function monthNumber(name) {
     if (!name) return null;
@@ -1351,13 +1365,14 @@
   ns.translator = {
     apiProvider: null,
     translate(text, lang) {
-      if (!text || lang === 'en') return null;
+      if (typeof text !== 'string' || !text || lang === 'en') return null;
       const src = text.trim().replace(/\s+/g, ' ');
       if (!src || src.length > ns.config.MAX_TEXT_LENGTH) return null;
+      if (SYMBOL_OR_NUMBER_RE.test(src) || URL_RE.test(src) || EMAIL_RE.test(src)) return null;
+      ensureEntriesIndex();
       const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
       let result = null;
-      ensureEntriesIndex();
       const entry = entriesIndex.get(normalizeLookup(src));
       if (entry && entry[lang]) result = entry[lang];
       if (result === null) result = localizeDate(src);
@@ -1402,6 +1417,7 @@
     clearCache() {
       cache.clear();
       entriesIndex = null;
+      entriesVersion = -1;
     },
   };
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -1410,15 +1426,19 @@
   const SKIP = ns.config.SKIP_SELECTORS;
   let skipSelector = ''; // 惰性拼接并缓存，避免每个文本节点重复 join
   let skipSelectorNoSelect = ''; // 同上，但排除 select（供 option 文案例外使用）
-  const ATTR_FILTER = ns.config.ATTRS;
   ns.scanner = {
     enabled: false,
     lang: ns.config.DEFAULT_LANG,
     originals: new WeakMap(), // Text 节点 -> { src, out }（用于还原与识别外部更新）
-    _observer: null,
-    _timer: null,
-    _pending: new Set(),
-    _body: null,
+    selfWrites: new WeakMap(), // 节点 -> 最近一次脚本写入值，用于过滤自身 Mutation 记录
+    _markWrite(node, key, value) {
+      let rec = ns.scanner.selfWrites.get(node);
+      if (!rec) {
+        rec = Object.create(null);
+        ns.scanner.selfWrites.set(node, rec);
+      }
+      rec[key] = value;
+    },
     _isSkipped(node) {
       const el = node.parentElement;
       if (!el) return true;
@@ -1454,11 +1474,15 @@
       const output = leading + translated + trailing;
       ns.scanner.originals.set(node, { src: original, out: output });
       node.nodeValue = output;
+      ns.scanner._markWrite(node, '#text', output);
     },
     restoreNode(node) {
       const rec = ns.scanner.originals.get(node);
       if (!rec) return;
-      if (node.nodeValue === rec.out) node.nodeValue = rec.src;
+      if (node.nodeValue === rec.out) {
+        node.nodeValue = rec.src;
+        ns.scanner._markWrite(node, '#text', rec.src);
+      }
       ns.scanner.originals.delete(node);
     },
     translateSubtree(root) {
@@ -1479,7 +1503,7 @@
       while ((node = walker.nextNode())) ns.scanner.restoreNode(node);
     },
     translateAll() {
-      if (!document.body) return;
+      if (!ns.scanner.enabled || !document.body) return;
       ns.scanner.translateSubtree(document.body);
       ns.scanner.translateAttrs(document.body);
     },
@@ -1492,67 +1516,10 @@
       const enabled = !!state.enabled;
       const lang = state.lang || ns.config.DEFAULT_LANG;
       ns.scanner.restoreAll();
-      ns.scanner._pending.clear(); // 旧语言下的待处理节点已失效
+      if (ns.scanner._clearPending) ns.scanner._clearPending(); // 旧语言下的待处理节点已失效
       ns.scanner.enabled = enabled;
       ns.scanner.lang = lang;
       if (enabled) ns.scanner.translateAll();
-    },
-    start() {
-      if (ns.scanner._observer) return;
-      ns.scanner._body = document.body;
-      ns.scanner._observer = new MutationObserver((records) => {
-        for (const r of records) {
-          if (r.type === 'characterData') ns.scanner._pending.add(r.target);
-          else if (r.type === 'attributes') ns.scanner._pending.add(r.target);
-          else if (r.type === 'childList') {
-            for (const n of r.addedNodes) ns.scanner._pending.add(n);
-          }
-        }
-        if (ns.scanner._timer) clearTimeout(ns.scanner._timer);
-        ns.scanner._timer = setTimeout(
-          ns.scanner._flush,
-          ns.config.OBSERVE_DEBOUNCE_MS
-        );
-      });
-      ns.scanner._observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: ATTR_FILTER,
-      });
-    },
-    _flush() {
-      ns.scanner._timer = null;
-      if (!ns.scanner.enabled) {
-        ns.scanner._pending.clear();
-        return;
-      }
-      if (document.body && ns.scanner._body !== document.body) {
-        ns.scanner.stop();
-        ns.scanner.start();
-        ns.scanner.translateAll();
-        return;
-      }
-      for (const node of ns.scanner._pending) {
-        if (node.nodeType === Node.TEXT_NODE) ns.scanner.translateNode(node);
-        else {
-          ns.scanner.translateSubtree(node);
-          ns.scanner.translateAttrs(node);
-        }
-      }
-      ns.scanner._pending.clear();
-    },
-    stop() {
-      if (ns.scanner._observer) {
-        ns.scanner._observer.disconnect();
-        ns.scanner._observer = null;
-      }
-      if (ns.scanner._timer) {
-        clearTimeout(ns.scanner._timer);
-        ns.scanner._timer = null;
-      }
-      ns.scanner._pending.clear();
     },
   };
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -1581,6 +1548,7 @@
       if (!store) store = {};
       store[attr] = { src: value, out };
       el.setAttribute(attr, out);
+      ns.scanner._markWrite(el, attr, out);
     }
     if (store) ns.scanner.attrOriginals.set(el, store);
     else ns.scanner.attrOriginals.delete(el);
@@ -1607,6 +1575,7 @@
       for (const attr of Object.keys(store)) {
         if (el.getAttribute(attr) === store[attr].out) {
           el.setAttribute(attr, store[attr].src);
+          ns.scanner._markWrite(el, attr, store[attr].src);
         }
       }
       ns.scanner.attrOriginals.delete(el);
@@ -1616,6 +1585,119 @@
     let el;
     while ((el = walker.nextNode())) restoreEl(el);
   };
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  const s = ns.scanner;
+  const ATTR_FILTER = ns.config.ATTRS;
+  const DEBOUNCE = ns.config.OBSERVE_DEBOUNCE_MS;
+  s._observer = null;
+  s._timer = null;
+  s._pending = new Set();
+  s._body = null;
+  function inBody(node) {
+    const body = document.body;
+    if (!body || !node) return false;
+    return node === body || body.contains(node);
+  }
+  function clearPending() {
+    s._pending.clear();
+  }
+  function consumeSelfWrite(target, type, attr) {
+    const rec = s.selfWrites.get(target);
+    if (!rec) return false;
+    const key = type === 'characterData' ? '#text' : attr;
+    if (!Object.prototype.hasOwnProperty.call(rec, key)) return false;
+    const current = type === 'characterData' ? target.nodeValue : target.getAttribute(attr);
+    if (current !== rec[key]) return false;
+    delete rec[key];
+    if (!Object.keys(rec).length) s.selfWrites.delete(target);
+    return true;
+  }
+  function start() {
+    if (s._observer || !document.body) return;
+    s._body = document.body;
+    s._observer = new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === 'characterData') {
+          if (consumeSelfWrite(r.target, 'characterData')) continue;
+          if (inBody(r.target)) s._pending.add(r.target);
+        } else if (r.type === 'attributes') {
+          if (consumeSelfWrite(r.target, 'attributes', r.attributeName)) continue;
+          if (inBody(r.target)) s._pending.add(r.target);
+        } else if (r.type === 'childList') {
+          for (const n of r.addedNodes) {
+            if (inBody(n)) s._pending.add(n);
+          }
+        }
+      }
+      if (s._timer) clearTimeout(s._timer);
+      s._timer = setTimeout(flush, DEBOUNCE);
+    });
+    s._observer.observe(document.documentElement || document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ATTR_FILTER,
+    });
+  }
+  function flush() {
+    s._timer = null;
+    if (!s.enabled || !document.body) {
+      clearPending();
+      return;
+    }
+    if (s._body !== document.body) {
+      stop();
+      start();
+      if (ns.panel && typeof ns.panel.ensureMounted === 'function') {
+        ns.panel.ensureMounted();
+      }
+      s.translateAll();
+      return;
+    }
+    const pending = s._pending;
+    s._pending = new Set();
+    for (const node of pending) {
+      try {
+        if (node.nodeType === Node.TEXT_NODE) s.translateNode(node);
+        else {
+          s.translateSubtree(node);
+          s.translateAttrs(node);
+        }
+      } catch (e) {
+      }
+    }
+  }
+  function stop() {
+    if (s._observer) {
+      s._observer.disconnect();
+      s._observer = null;
+    }
+    if (s._timer) {
+      clearTimeout(s._timer);
+      s._timer = null;
+    }
+    clearPending();
+    s._body = null;
+  }
+  function rescan() {
+    if (!document.body) return;
+    if (s._body !== document.body) {
+      stop();
+      start();
+      if (ns.panel && typeof ns.panel.ensureMounted === 'function') {
+        ns.panel.ensureMounted();
+      }
+    }
+    s.translateAll();
+  }
+  s.start = start;
+  s.stop = stop;
+  s.rescan = rescan;
+  s._flush = flush;
+  s._clearPending = clearPending;
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
   'use strict';
@@ -1682,25 +1764,36 @@
 ((ns) => {
   'use strict';
   const M = 8; // 距视口边缘的最小间距
-  let attached = false; // attach 幂等：避免重复 init 叠加多个 window 级监听
+  let cleanup = null; // 当前面板的事件清理函数；非空时 attach 幂等
+  let resizeTimer = null;
   function clamp(host) {
     if (!host.style.left) return;
     const w = host.offsetWidth;
     const h = host.offsetHeight;
-    const x = Math.min(Math.max(M, parseFloat(host.style.left) || M), innerWidth - w - M);
-    const y = Math.min(Math.max(M, parseFloat(host.style.top) || M), innerHeight - h - M);
-    host.style.left = Math.max(M, x) + 'px';
-    host.style.top = Math.max(M, y) + 'px';
+    const maxX = Math.max(M, window.innerWidth - w - M);
+    const maxY = Math.max(M, window.innerHeight - h - M);
+    const x = Math.min(Math.max(M, parseFloat(host.style.left) || M), maxX);
+    const y = Math.min(Math.max(M, parseFloat(host.style.top) || M), maxY);
+    host.style.left = x + 'px';
+    host.style.top = y + 'px';
   }
   function savePos(host) {
-    const r = host.getBoundingClientRect();
     const s = ns.panel.getState();
+    if (!s) return;
+    const r = host.getBoundingClientRect();
     s.pos = { x: Math.round(r.left), y: Math.round(r.top) };
     ns.panelStore.save(s);
+  }
+  function detach() {
+    if (!cleanup) return;
+    const fn = cleanup;
+    cleanup = null;
+    fn();
   }
   ns.panelMove = {
     clamp,
     savePos,
+    detach,
     applyPos(host, pos) {
       if (!pos) return;
       host.style.right = 'auto';
@@ -1710,15 +1803,15 @@
       clamp(host);
     },
     attach(host, handle) {
-      if (attached) return;
-      attached = true;
+      if (cleanup) return;
       let sx = 0;
       let sy = 0;
       let ox = 0;
       let oy = 0;
       let on = false;
       const down = (e) => {
-        if (e.button !== 0 || e.target.closest('button,input,label')) return;
+        if (e.button !== 0 || !e.target || typeof e.target.closest !== 'function') return;
+        if (e.target.closest('button,input,label')) return;
         const r = host.getBoundingClientRect();
         host.style.right = 'auto';
         host.style.bottom = 'auto';
@@ -1744,16 +1837,25 @@
         handle.style.cursor = 'grab';
         savePos(host);
       };
+      const onResize = () => {
+        clamp(host);
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => savePos(host), 200); // 连续改变窗口时只落盘一次
+      };
       handle.addEventListener('pointerdown', down);
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up);
       window.addEventListener('pointercancel', up);
-      let resizeTimer = null;
-      window.addEventListener('resize', () => {
-        clamp(host);
+      window.addEventListener('resize', onResize);
+      cleanup = () => {
+        handle.removeEventListener('pointerdown', down);
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        window.removeEventListener('resize', onResize);
         if (resizeTimer) clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => savePos(host), 200); // 连续改变窗口时只落盘一次
-      });
+        resizeTimer = null;
+      };
     },
   };
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -1776,7 +1878,7 @@
     const host = el('div', CSS.host, {
       id: ns.config.PANEL_ID,
       role: 'region',
-      'aria-label': 'Fiverr 中文翻译控制面板',
+      'aria-labelledby': ID.title,
       'data-fc-skip': '',
       'data-fc-role': 'control-panel',
     });
@@ -1787,35 +1889,64 @@
       type: 'button',
       title: '收起面板',
       'aria-label': '收起面板',
+      'aria-controls': `${ID.langGroup} ${ID.note}`,
+      'data-fc-role': 'collapse',
       text: '−',
     });
-    const status = el('span', CSS.status, { id: ID.status, text: '开启' });
-    const track = el('span', CSS.track, { id: ID.track });
-    const knob = el('span', CSS.knob, { id: ID.knob });
+    const status = el('span', CSS.status, {
+      id: ID.status,
+      'aria-live': 'polite',
+      'aria-atomic': 'true',
+      'data-fc-role': 'status',
+      text: '开启',
+    });
+    const track = el('span', CSS.track, { id: ID.track, 'aria-hidden': 'true' });
+    const knob = el('span', CSS.knob, { id: ID.knob, 'aria-hidden': 'true' });
     const toggle = el('input', CSS.toggle, {
       id: ID.toggle,
       type: 'checkbox',
+      role: 'switch',
       'aria-label': '翻译开关',
       'data-fc-role': 'toggle',
     });
-    const label = el('label', CSS.switch, { id: ID.switch });
+    const label = el('label', CSS.switch, {
+      id: ID.switch,
+      'data-fc-role': 'switch-label',
+    });
     track.appendChild(knob);
     label.append(track, toggle);
-    const controls = el('span', CSS.controls, { id: ID.controls });
+    const controls = el('span', CSS.controls, {
+      id: ID.controls,
+      'data-fc-role': 'panel-controls',
+    });
     controls.append(collapse, status, label);
-    const head = el('div', CSS.head, { id: ID.head });
+    const head = el('div', CSS.head, { id: ID.head, 'data-fc-role': 'drag-handle' });
     head.append(title, controls);
     const langGroup = el('div', CSS.langGroup, {
       id: ID.langGroup,
       role: 'group',
       'aria-label': '目标语言',
+      'data-fc-role': 'language-switcher',
     });
     const note = el('div', CSS.note, {
       id: ID.note,
+      'data-fc-role': 'privacy-note',
       text: '本地词典翻译 · 不上传数据',
     });
     host.append(head, langGroup, note);
-    ns.panel._ui = { host, head, title, controls, collapse, status, toggle, track, knob, langGroup, note };
+    ns.panel._ui = {
+      host,
+      head,
+      title,
+      controls,
+      collapse,
+      status,
+      toggle,
+      track,
+      knob,
+      langGroup,
+      note,
+    };
     document.body.appendChild(host);
     toggle.addEventListener('change', () => {
       const s = ns.panel.getState();
@@ -1831,6 +1962,13 @@
     ns.panelMove.attach(host, head);
     return host;
   }
+  ns.panelDom = { el, buildPanel };
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  const ID = ns.panelIds;
+  const CSS = ns.panelStyle;
+  const el = ns.panelDom.el;
   ns.panel = {
     _state: null,
     _host: null,
@@ -1839,10 +1977,22 @@
       return ns.panel._state;
     },
     init() {
-      if (ns.panel._host || !document.body) return;
-      ns.panel._state = ns.panelStore.load();
-      ns.panel._host = buildPanel(ns.panel._state);
+      if (!document.body) return;
+      if (!ns.panel._state) ns.panel._state = ns.panelStore.load();
+      ns.panel.ensureMounted();
       ns.panel.apply(ns.panel._state);
+    },
+    ensureMounted() {
+      if (!document.body) return;
+      if (ns.panel._host && ns.panel._host.isConnected) return;
+      if (ns.panel._host) {
+        ns.panelMove.detach();
+        ns.panel._host = null;
+        ns.panel._ui = null;
+      }
+      if (!ns.panel._state) ns.panel._state = ns.panelStore.load();
+      ns.panel._host = ns.panelDom.buildPanel(ns.panel._state);
+      ns.panel._applyUi(ns.panel._state);
     },
     setState(s) {
       ns.panel._state = s;
@@ -1863,6 +2013,7 @@
       const ui = ns.panel._ui;
       if (!ui) return;
       ui.toggle.checked = s.enabled;
+      ui.toggle.setAttribute('aria-checked', s.enabled ? 'true' : 'false');
       ui.track.style.background = s.enabled ? '#1dbf73' : '#3f3f3f';
       ui.knob.style.transform = s.enabled ? 'translateX(14px)' : 'translateX(0)';
       ui.status.textContent = s.enabled ? '开启' : '关闭';
@@ -1873,6 +2024,7 @@
       ui.status.style.display = collapsed ? 'none' : 'inline';
       ui.title.textContent = collapsed ? 'Fiverr 中译' : 'Fiverr 中文翻译';
       ui.collapse.textContent = collapsed ? '+' : '−';
+      ui.collapse.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
       const label = collapsed ? '展开面板' : '收起面板';
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);
@@ -1921,16 +2073,21 @@
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
   'use strict';
+  const MAX_BOOT_RETRIES = 50; // body 最多等待 5 秒，避免异常页面无限定时器
+  const CHALLENGE_RE = /ERRCODE PX|HUMAN CHALLENGE/i;
   function isChallengePage() {
     if (document.title === ns.config.CHALLENGE_TITLE) return true;
+    if (CHALLENGE_RE.test(document.title)) return true;
     const body = document.body;
     if (!body) return false;
-    const text = body.textContent || '';
-    return /ERRCODE PX|HUMAN CHALLENGE/.test(text);
+    const text = (body.innerText || body.textContent || '').slice(0, 4000);
+    return CHALLENGE_RE.test(text);
   }
-  function boot() {
+  function boot(attempt) {
+    const tries = Number.isInteger(attempt) ? attempt : 0;
     if (!document.body) {
-      setTimeout(boot, 100);
+      if (tries >= MAX_BOOT_RETRIES) return;
+      setTimeout(() => boot(tries + 1), 100);
       return;
     }
     if (isChallengePage()) return;
@@ -1938,10 +2095,10 @@
     ns.scanner.start();
     ns.scanner.translateAll();
   }
-  ns.main = { boot, isChallengePage };
+  ns.main = { boot: () => boot(0), isChallengePage };
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot, { once: true });
+    document.addEventListener('DOMContentLoaded', () => boot(0), { once: true });
   } else {
-    boot();
+    boot(0);
   }
 })((window.FiverrCN = window.FiverrCN || {}));

@@ -1,7 +1,7 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 展示属性翻译通道
  * path: src/scan/scanner-attrs.js
- * version: 0.1.0
+ * version: 0.1.1
  *
  * 职责：placeholder / title / aria-label / alt 的翻译与还原。
  * 与文本通道分离，避免 scanner.js 超过 200 行；只处理展示属性，不改表单值。
@@ -38,6 +38,7 @@
       if (!store) store = {};
       store[attr] = { src: value, out };
       el.setAttribute(attr, out);
+      ns.scanner._markWrite(el, attr, out);
     }
     if (store) ns.scanner.attrOriginals.set(el, store);
     else ns.scanner.attrOriginals.delete(el);
@@ -69,6 +70,7 @@
       for (const attr of Object.keys(store)) {
         if (el.getAttribute(attr) === store[attr].out) {
           el.setAttribute(attr, store[attr].src);
+          ns.scanner._markWrite(el, attr, store[attr].src);
         }
       }
       ns.scanner.attrOriginals.delete(el);

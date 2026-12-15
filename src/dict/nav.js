@@ -1,7 +1,7 @@
 /**
  * 词典：全局导航、页头、页脚、语言与无障碍入口
  * path: src/dict/nav.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

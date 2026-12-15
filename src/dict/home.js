@@ -1,7 +1,7 @@
 /**
  * 词典：首页与市场引导
  * path: src/dict/home.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

@@ -2,7 +2,7 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
-## [Unreleased]
+## [0.1.1] - 2026-12-15
 
 ### 新增
 
@@ -22,14 +22,19 @@
 ### 修复
 
 - 修复初始扫描与监听启动之间的竞态：启动监听后补扫一次，避免推荐位/懒加载卡片漏译。
+- 修复关闭开关后启动补扫仍翻译页面：`translateAll()` 现在严格尊重 `enabled`。
+- 修复 `body` 被 SPA 整体替换后面板消失、observer 失效：监听提升到 `documentElement`，自动重挂并调用 `panel.ensureMounted()`。
+- 修复词典热更新后旧索引/缓存不失效：`dictionary.version` 变化时先重建索引并清空缓存，覆盖已有词条后也不会返回旧译文。
+- 修复面板重建时旧 pointer/resize 监听残留：`panel-move` 保存并执行清理函数，`attach()` 保持幂等。
 - 修复登录/注册页分段标题的译文顺序，按“成功，从这里 / 开始。”输出。
 - 清理 `Order details`、`View profile`、`Seller level`、`Seller` 四个跨模块重复词条。
 
-### 计划
+### 工程
 
-- 取得有效搜索页样本并补测（匿名 `/search` 当前返回 404）。
-- 补充买家工作台与卖家后台的登录态实页回归。
-- 评估 `pro.fiverr.com` 子域术语差异。
+- 拆分 `scanner-observer.js`、`panel-dom.js`、`check-source.mjs`、`check-contract.mjs` 与 DOM 生命周期/构建冒烟测试，26 个源码模块均不超过 200 行。
+- 面板补充 `role="switch"`、`aria-checked`、`aria-expanded`、`aria-live` 与装饰元素 `aria-hidden`；所有控件保留 `fiverr-cn-panel-*` 语义化 ID。
+- 静态门禁新增重复元素 ID、`panelIds` 前缀/唯一性、扫描器公开方法、生产构建语法检查。
+- `npm test` 覆盖源码 DOM 回归、body 重建、词典热更新与 `dist/` 生产构建冒烟；CI 顺序调整为 build → check → version → test。
 
 ## [0.1.0] - 2026-12-14
 

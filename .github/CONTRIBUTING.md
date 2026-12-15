@@ -24,7 +24,7 @@
 4. **落文件**：按页面域写入 `src/dict/` 对应文件；跨页面通用文案放 `common.js`。
 5. **补简繁**：每条必须同时提供 `zh-CN` 与 `zh-TW`，不得空值。
 6. **补抽样**：在 `scripts/samples.mjs` 增加至少一条原文/译文断言。
-7. **跑门禁**：`npm run build && npm run check && npm run test:dom`。
+7. **跑门禁**：`npm run build && npm test`。
 
 ## 规则贡献流程
 
@@ -39,7 +39,7 @@
 - 不使用 `innerHTML`、`eval`、`new Function`、`document.write`。
 - 所有元素 ID 使用 `fiverr-cn-` 前缀；全局命名空间只挂 `window.FiverrCN`。
 - 词典容器使用 `null` 原型，写入时防原型污染。
-- 只修改 `textContent` 与 `placeholder` / `title` / `aria-label` / `alt`。
+- 只修改 `Text.nodeValue` 与 `placeholder` / `title` / `aria-label` / `alt`。
 - 新增模块必须登记到 `scripts/modules.mjs`，顺序即依赖顺序。
 
 ## 提交规范
@@ -61,6 +61,7 @@ chore(version): 同步 0.1.1 版本槽位
 - [ ] `npm run build` 成功，`dist/` 已更新。
 - [ ] `npm run check` 全绿。
 - [ ] `npm run test:dom` 全绿。
+- [ ] `npm run test:bundle` 全绿。
 - [ ] 新词条同时包含简中与繁中。
 - [ ] 新词条来自真实页面，未翻译 UGC。
 - [ ] 新规则无 `g` / `y`，并配有抽样。

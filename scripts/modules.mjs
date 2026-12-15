@@ -30,9 +30,11 @@ export const MODULES = [
   'core/translator',
   'scan/scanner',
   'scan/scanner-attrs',
+  'scan/scanner-observer',
   'panel/panel-store',
   'panel/panel-style',
   'panel/panel-move',
+  'panel/panel-dom',
   'panel/panel',
   'main',
 ];

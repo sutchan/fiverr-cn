@@ -1,7 +1,7 @@
 /**
  * 词典：买家工作台、订单、收件箱与账户设置
  * path: src/dict/account.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';

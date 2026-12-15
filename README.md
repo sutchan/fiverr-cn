@@ -15,7 +15,7 @@
 
 <sub>仓库为私有：一键安装需登录有权限的 GitHub 账号；未登录请使用下方手动安装。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.1.0-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.1-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.1.0**（词典 960 条 / 动态规则 64 条）
+当前版本 **0.1.1**（词典 960 条 / 动态规则 64 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
@@ -127,7 +127,7 @@ npm run build
 2. **正则规则**：带数字、日期、复数、动态计数的文案走 `src/dict/patterns.js`，规则不使用 `g` / `y`，避免 `lastIndex` 状态污染。
 3. **长文本保护**：超过 1500 字符的节点跳过，避免把整段营销文案误当 UI。
 4. **动态监听**：160ms 防抖，`body` 被替换时自动重新挂载。
-5. **安全写入**：只改 `textContent` / 展示属性，不使用 `innerHTML`、`eval`、`new Function`。
+5. **安全写入**：只改文本节点的 `nodeValue` / 展示属性，不使用 `innerHTML`、`eval`、`new Function`。
 
 ## 隐私与安全
 
@@ -146,9 +146,10 @@ npm run build
 ```bash
 npm ci
 npm run build        # 合并 src/ 生成 dist/fiverr-cn.user.js
-npm run check        # 语法 / 行数 / 词典 / 术语 / 版本 / 抽样
-npm run test:dom     # jsdom 回归：动态重译、还原、语言切换、面板隔离
-npm test             # check + dom-test
+npm run check        # 语法 / 行数 / ID / 词典 / 术语 / 版本 / 抽样
+npm run test:dom     # jsdom 回归：动态重译、还原、语言切换、面板隔离、body 重建
+npm run test:bundle  # 直接执行生产构建，验证入口与首屏翻译
+npm test             # check + dom-test + bundle-test
 ```
 
 发布前同时运行 `npm run build`，确保 `dist/` 与源码一致。CI 配置见 [`.github/workflows/check.yml`](.github/workflows/check.yml)。
@@ -160,9 +161,9 @@ VERSION                   版本号唯一来源
 src/main.js               主入口：验证页识别 + 面板 + 扫描器
 src/core/                 配置、词典容器、翻译引擎
 src/dict/                 按页面域拆分的词条与动态规则
-src/scan/                 文本节点、展示属性扫描与 MutationObserver
-src/panel/                控制面板、样式、拖动、偏好存储
-scripts/                  构建、校验、版本、抽样、DOM 回归、采集
+src/scan/                 文本、属性扫描，MutationObserver 与 body 重挂
+src/panel/                控制面板、DOM 构建、样式、拖动、偏好存储
+scripts/                  构建、源码/词典校验、版本、抽样、DOM/构建回归、采集
 docs/                     分析、规范、架构、术语、开发、测试、发布等文档
 dist/fiverr-cn.user.js    构建产物（入库）
 ```

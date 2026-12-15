@@ -1,7 +1,7 @@
 /**
  * 词典：通用操作、状态、空态与账户菜单
  * path: src/dict/common.js
- * version: 0.1.0
+ * version: 0.1.1
  */
 ((ns) => {
   'use strict';
