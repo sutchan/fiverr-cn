@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.3
+// @version      0.1.4
 // @description  将 fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -968,6 +968,14 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'Go to profile': { 'zh-CN': '前往个人资料', 'zh-TW': '前往個人檔案' },
+    'Personal Information': { 'zh-CN': '个人信息', 'zh-TW': '個人資訊' },
+    'Update your name, email address, and account status.': { 'zh-CN': '更新你的姓名、邮箱地址和账户状态。', 'zh-TW': '更新你的姓名、電子郵件地址和帳戶狀態。' },
+    'Account security': { 'zh-CN': '账户安全', 'zh-TW': '帳戶安全' },
+    'Update your password and manage additional security settings.': { 'zh-CN': '更新密码并管理其他安全设置。', 'zh-TW': '更新密碼並管理其他安全設定。' },
+    "Select the notifications you want—and how you'd like to receive them.": { 'zh-CN': '选择你想要的通知，以及希望接收通知的方式。', 'zh-TW': '選擇你想要的通知，以及希望接收通知的方式。' },
+    'Linked apps': { 'zh-CN': '关联应用', 'zh-TW': '連結應用程式' },
+    'Manage third-party apps linked to your Fiverr account.': { 'zh-CN': '管理已关联到 Fiverr 账户的第三方应用。', 'zh-TW': '管理已連結到 Fiverr 帳戶的第三方應用程式。' },
     'Client profile': { 'zh-CN': '客户资料', 'zh-TW': '客戶資料' },
     'Create your client profile on Fiverr.': { 'zh-CN': '在 Fiverr 创建你的客户资料。', 'zh-TW': '在 Fiverr 建立你的客戶資料。' },
     'Are you a freelancer? Visit your': { 'zh-CN': '你是自由职业者吗？访问你的', 'zh-TW': '你是自由工作者嗎？前往你的' },

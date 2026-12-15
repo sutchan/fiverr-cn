@@ -2,6 +2,14 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.4] - 2026-12-15
+
+### 新增
+
+- 补齐 Account settings 页面：前往个人资料、个人信息、账户安全、通知偏好、关联应用及三张卡片说明，共 8 条文案。
+- `NEW` 徽标复用通用词条，显示为「新」。
+- 词典规模增至 1017 条，动态规则保持 65 条。
+
 ## [0.1.3] - 2026-12-15
 
 ### 新增
