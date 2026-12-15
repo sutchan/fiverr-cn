@@ -83,15 +83,38 @@ jobs:
             exit 1
           fi
 
-      - name: Detect existing release
+      # 发布闸门：只有「CI 已全绿 + 版本号已 bump 且尚未发布」才放行
+      #   - 自动模式：VERSION 必须严格高于最新 Release 的标签；未 bump（等于已发布版本）则跳过
+      #   - 版本回退（VERSION 低于最新 Release）直接失败，避免误发旧号
+      #   - 标签存在但 Release 缺失时视为上次发布中断，补发 Release 而不重建标签
+      - name: Decide whether to publish
         id: gate
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="${{ steps.target.outputs.tag }}"
-          if [ "${{ steps.target.outputs.exists }}" = "true" ] && gh release view "$tag" >/dev/null 2>&1; then
-            echo "::notice::${tag} 已发布，跳过本次发布"
+          version="${{ steps.target.outputs.version }}"
+          exists="${{ steps.target.outputs.exists }}"
+          mode="${{ steps.target.outputs.mode }}"
+
+          latest="$(gh release list --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)"
+          echo "最新 Release 标签：${latest:-（无）}；本次 VERSION：${version}；模式：${mode}"
+
+          if [ "${mode}" = "tag" ]; then
+            echo "::notice::手动标签模式，不做版本递增校验（可用于补发历史版本）"
+          elif [ -z "${latest}" ]; then
+            echo "::notice::尚无历史 Release，直接发布 ${tag}"
+          elif [ "${tag}" != "${latest}" ]; then
+            highest="$(printf '%s\n%s\n' "${latest}" "${tag}" | sort -V | tail -1)"
+            if [ "${highest}" != "${tag}" ]; then
+              echo "::error::VERSION ${version} 低于最新 Release ${latest}，拒绝发版"
+              exit 1
+            fi
+          fi
+
+          if [ "${exists}" = "true" ] && gh release view "${tag}" >/dev/null 2>&1; then
+            echo "::notice::${tag} 已发布，版本号未 bump，跳过本次发布"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
