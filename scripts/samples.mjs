@@ -69,4 +69,9 @@ export const SAMPLES = [
   ['Add language', 'zh-CN', '添加语言'],
   ['Talent headhunting, reimagined.', 'zh-CN', '重新定义人才猎寻。'],
   ['Search Fiverr instead', 'zh-TW', '改為搜尋 Fiverr'],
+  ['Download all', 'zh-CN', '全部下载'],
+  ['Your orders, sorted by project', 'zh-CN', '按项目整理你的订单'],
+  ['All projects', 'zh-TW', '全部專案'],
+  ['Chat with Mira', 'zh-CN', '与 Mira 对话'],
+  ['Need top-quality talent? Our AI headhunter will find it', 'zh-CN', '需要顶尖人才？我们的 AI 猎头会为你找到'],
 ];

@@ -15,7 +15,7 @@
 
 <sub>仓库为私有：一键安装需登录有权限的 GitHub 账号；未登录请使用下方手动安装。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.1.6-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.7-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.1.6**（词典 1102 条 / 动态规则 72 条）
+当前版本 **0.1.7**（词典 1117 条 / 动态规则 72 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
