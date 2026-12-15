@@ -15,7 +15,7 @@
 
 <sub>仓库为私有：一键安装需登录有权限的 GitHub 账号；未登录请使用下方手动安装。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.1.5-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.6-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.1.5**（词典 1053 条 / 动态规则 72 条）
+当前版本 **0.1.6**（词典 1102 条 / 动态规则 72 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
@@ -75,7 +75,7 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 1. 打开 [`dist/fiverr-cn.user.js`](dist/fiverr-cn.user.js)，点击右上角 **Download raw file**。
 2. 打开 Tampermonkey 管理面板 →「添加新脚本」，粘贴文件全部内容并保存。
-3. 访问 <https://www.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+3. 访问 <https://www.fiverr.com/> 或 <https://mira.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
 
 ### 从源码构建
 
@@ -183,7 +183,7 @@ dist/fiverr-cn.user.js    构建产物（入库）
 
 - Fiverr 使用 PerimeterX，部分网络环境会触发「按住」式人机验证；脚本会主动跳过挑战页。
 - Fiverr 存在 A/B 实验与文案改版，个别文案可能短期未覆盖。
-- 登录后工作台、卖家后台与结算页已内置词条，但缺少登录态实页回归；`pro.fiverr.com` 暂未纳入 `@match`。
+- 登录后工作台、卖家后台与结算页已内置词条，但缺少登录态实页回归；Mira 公共落地页已接入，应用内深层页面待回归；`pro.fiverr.com` 暂未纳入 `@match`。
 - 主要面向桌面浏览器；移动端浏览器 + 油猴组合未做完整验证。
 
 ## 贡献

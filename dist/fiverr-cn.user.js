@@ -4,12 +4,13 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.5
-// @description  将 fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
+// @version      0.1.6
+// @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
 // @match        https://www.fiverr.com/*
 // @match        https://fiverr.com/*
+// @match        https://mira.fiverr.com/*
 // @run-at       document-idle
 // @grant        none
 // @noframes
@@ -601,6 +602,14 @@
     'Offers video consultations': { 'zh-CN': '提供视频咨询', 'zh-TW': '提供視訊諮詢' },
     'From': { 'zh-CN': '低至', 'zh-TW': '低至' },
     'Gigs you may like': { 'zh-CN': '你可能喜欢的服务', 'zh-TW': '你可能喜歡的服務' },
+    'Offers hourly rates': { 'zh-CN': '提供按小时计费', 'zh-TW': '提供按小時計費' },
+    'Project management': { 'zh-CN': '项目管理', 'zh-TW': '專案管理' },
+    'Business development': { 'zh-CN': '业务拓展', 'zh-TW': '業務拓展' },
+    'Project coordination': { 'zh-CN': '项目协调', 'zh-TW': '專案協調' },
+    'Market research': { 'zh-CN': '市场调研', 'zh-TW': '市場調查' },
+    'Audio recording': { 'zh-CN': '音频录制', 'zh-TW': '音訊錄製' },
+    'Proofreading': { 'zh-CN': '校对', 'zh-TW': '校對' },
+    'Chinese accent': { 'zh-CN': '中文口音', 'zh-TW': '中文口音' },
     'Verified Pro services in Project Management': { 'zh-CN': '项目管理领域的认证 Pro 服务', 'zh-TW': '專案管理領域的認證 Pro 服務' },
     'Hand-vetted talent for all your professional needs.': { 'zh-CN': '为你所有专业需求精心筛选的人才。', 'zh-TW': '為你所有專業需求精心篩選的人才。' },
     'Show All': { 'zh-CN': '查看全部', 'zh-TW': '查看全部' },
@@ -1189,6 +1198,57 @@
     'Payment receipt': { 'zh-CN': '付款收据', 'zh-TW': '付款收據' },
     'Transaction': { 'zh-CN': '交易', 'zh-TW': '交易' },
     'Billing history': { 'zh-CN': '账单历史', 'zh-TW': '帳單紀錄' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'No Notifications...yet': { 'zh-CN': '暂无通知……', 'zh-TW': '暫無通知……' },
+    "The more you do out there, the more you'll see in here.": { 'zh-CN': '你在 Fiverr 上做得越多，这里显示的内容就越多。', 'zh-TW': '你在 Fiverr 上做得越多，這裡顯示的內容就越多。' },
+    'Customer Support': { 'zh-CN': '客户支持', 'zh-TW': '客戶支援' },
+    'Browse articles and guides to find answers to common questions on Fiverr.': { 'zh-CN': '浏览文章和指南，查找 Fiverr 常见问题的答案。', 'zh-TW': '瀏覽文章和指南，尋找 Fiverr 常見問題的答案。' },
+    "Learn about Fiverr's policies, safety, and community standards.": { 'zh-CN': '了解 Fiverr 的政策、安全和社区准则。', 'zh-TW': '了解 Fiverr 的政策、安全和社群準則。' },
+    'Contact Support for help with your account, orders, or payments.': { 'zh-CN': '联系支持团队，获取账户、订单或付款方面的帮助。', 'zh-TW': '聯絡支援團隊，取得帳戶、訂單或付款方面的協助。' },
+    'Support tickets': { 'zh-CN': '支持工单', 'zh-TW': '支援工單' },
+    'Track and manage your requests with Customer Support.': { 'zh-CN': '跟踪并管理与客户支持团队的请求。', 'zh-TW': '追蹤並管理與客戶支援團隊的請求。' },
+    'Edit your profile overview': { 'zh-CN': '编辑你的资料概览', 'zh-TW': '編輯你的資料概覽' },
+    'Knowing more about your goals helps us tailor your experience to ensure you achieve them.': { 'zh-CN': '了解你的目标有助于我们为你量身定制体验，帮助你实现目标。', 'zh-TW': '了解你的目標有助於我們為你量身打造體驗，幫助你實現目標。' },
+    'What do you plan to do at Fiverr?': { 'zh-CN': '你打算在 Fiverr 做什么？', 'zh-TW': '你打算在 Fiverr 做什麼？' },
+    'I am a client': { 'zh-CN': '我是客户', 'zh-TW': '我是客戶' },
+    'I want to order freelance services.': { 'zh-CN': '我想订购自由职业服务。', 'zh-TW': '我想訂購自由工作服務。' },
+    'I am a freelancer': { 'zh-CN': '我是自由职业者', 'zh-TW': '我是自由工作者' },
+    "I'm looking to offer my services.": { 'zh-CN': '我想提供我的服务。', 'zh-TW': '我想提供我的服務。' },
+    'Edit your communication preferences': { 'zh-CN': '编辑你的沟通偏好', 'zh-TW': '編輯你的溝通偏好' },
+    'Share your collaboration preferences and availability to streamline your communication with freelancers.': { 'zh-CN': '分享你的协作偏好和空闲时间，简化与自由职业者的沟通。', 'zh-TW': '分享你的協作偏好和空閒時間，簡化與自由工作者的溝通。' },
+    'Working days': { 'zh-CN': '工作日', 'zh-TW': '工作日' },
+    'Start day': { 'zh-CN': '开始日期', 'zh-TW': '開始日期' },
+    'End day': { 'zh-CN': '结束日期', 'zh-TW': '結束日期' },
+    'Working hours': { 'zh-CN': '工作时间', 'zh-TW': '工作時間' },
+    'Start time': { 'zh-CN': '开始时间', 'zh-TW': '開始時間' },
+    'End time': { 'zh-CN': '结束时间', 'zh-TW': '結束時間' },
+    'Native/Bilingual': { 'zh-CN': '母语/双语', 'zh-TW': '母語/雙語' },
+    'Fluent': { 'zh-CN': '流利', 'zh-TW': '流利' },
+    'Add language': { 'zh-CN': '添加语言', 'zh-TW': '新增語言' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Talent headhunting, reimagined.': { 'zh-CN': '重新定义人才猎寻。', 'zh-TW': '重新定義人才獵尋。' },
+    "Describe the role or job you're looking for, and let Mira find the right talent.": { 'zh-CN': '描述你正在寻找的职位或工作，让 Mira 为你找到合适的人才。', 'zh-TW': '描述你正在尋找的職位或工作，讓 Mira 為你找到合適的人才。' },
+    'Meet Mira, your AI headhunter': { 'zh-CN': '认识 Mira，你的 AI 猎头', 'zh-TW': '認識 Mira，你的 AI 獵頭' },
+    'How does Mira work?': { 'zh-CN': 'Mira 如何运作？', 'zh-TW': 'Mira 如何運作？' },
+    'How long does it take to get my talent shortlist?': { 'zh-CN': '多久能拿到人才候选名单？', 'zh-TW': '多久能拿到人才候選名單？' },
+    'What details can I tell Mira?': { 'zh-CN': '我可以告诉 Mira 哪些细节？', 'zh-TW': '我可以告訴 Mira 哪些細節？' },
+    'Does Mira remember my business and preferences?': { 'zh-CN': 'Mira 会记住我的业务和偏好吗？', 'zh-TW': 'Mira 會記住我的業務和偏好嗎？' },
+    'What happens after Mira creates my shortlist?': { 'zh-CN': 'Mira 生成候选名单后会发生什么？', 'zh-TW': 'Mira 生成候選名單後會發生什麼？' },
+    'Does Mira cost extra?': { 'zh-CN': '使用 Mira 需要额外付费吗？', 'zh-TW': '使用 Mira 需要額外付費嗎？' },
+    'Where can I get support?': { 'zh-CN': '在哪里可以获得支持？', 'zh-TW': '在哪裡可以獲得支援？' },
+    'Finding talent with Mira': { 'zh-CN': '使用 Mira 寻找人才', 'zh-TW': '使用 Mira 尋找人才' },
+    'review and edit your profile': { 'zh-CN': '查看并编辑你的资料', 'zh-TW': '查看並編輯你的資料' },
+    'Search Fiverr instead': { 'zh-CN': '改为搜索 Fiverr', 'zh-TW': '改為搜尋 Fiverr' },
+    'Fiverr Help Center': { 'zh-CN': 'Fiverr 帮助中心', 'zh-TW': 'Fiverr 幫助中心' },
+    'Submit a request': { 'zh-CN': '提交请求', 'zh-TW': '提交請求' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {

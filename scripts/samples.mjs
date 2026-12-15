@@ -62,4 +62,11 @@ export const SAMPLES = [
   ['Upgrade to Fiverr Pro', 'zh-CN', '升级到 Fiverr Pro'],
   ['While browsing, click the heart icon to save to a list freelancers or services that stood out.', 'zh-CN', '浏览时，点击爱心图标即可将出众的自由职业者或服务保存到列表。'],
   ['All your hires in one place', 'zh-CN', '所有雇佣记录，集中一处'],
+  ['Offers hourly rates', 'zh-CN', '提供按小时计费'],
+  ['No Notifications...yet', 'zh-CN', '暂无通知……'],
+  ['Customer Support', 'zh-TW', '客戶支援'],
+  ['Edit your communication preferences', 'zh-CN', '编辑你的沟通偏好'],
+  ['Add language', 'zh-CN', '添加语言'],
+  ['Talent headhunting, reimagined.', 'zh-CN', '重新定义人才猎寻。'],
+  ['Search Fiverr instead', 'zh-TW', '改為搜尋 Fiverr'],
 ];

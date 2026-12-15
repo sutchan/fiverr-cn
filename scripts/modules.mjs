@@ -24,6 +24,8 @@ export const MODULES = [
   'dict/auth',
   'dict/common',
   'dict/account',
+  'dict/settings',
+  'dict/mira',
   'dict/seller',
   'dict/checkout',
   'dict/patterns',
