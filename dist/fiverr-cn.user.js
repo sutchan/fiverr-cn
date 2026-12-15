@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.8
+// @version      0.2.9
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -460,6 +460,150 @@
     "Children's Book Illustration": { 'zh-CN': '儿童书籍插画', 'zh-TW': '兒童書籍插畫' },
     'Dropshipping Tool': { 'zh-CN': '代发货工具', 'zh-TW': '代發貨工具' },
     'Voiceover': { 'zh-CN': '配音', 'zh-TW': '配音' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'You think it. A programmer develops it.': {
+      'zh-CN': '你想的，程序员来实现。',
+      'zh-TW': '你想的，程式設計師來實現。',
+    },
+    'Most Popular in Programming & Tech': {
+      'zh-CN': '编程与技术热门服务',
+      'zh-TW': '程式設計與技術熱門服務',
+    },
+    'Python Developers': { 'zh-CN': 'Python 开发者', 'zh-TW': 'Python 開發者' },
+    'HTML & CSS Developers': { 'zh-CN': 'HTML 与 CSS 开发者', 'zh-TW': 'HTML 與 CSS 開發者' },
+    'JavaScript Developers': { 'zh-CN': 'JavaScript 开发者', 'zh-TW': 'JavaScript 開發者' },
+    'WordPress Developers': { 'zh-CN': 'WordPress 开发者', 'zh-TW': 'WordPress 開發者' },
+    'Shopify Developers': { 'zh-CN': 'Shopify 开发者', 'zh-TW': 'Shopify 開發者' },
+    'Wix Developers': { 'zh-CN': 'Wix 开发者', 'zh-TW': 'Wix 開發者' },
+    'iOS App Development': { 'zh-CN': 'iOS 应用开发', 'zh-TW': 'iOS 應用程式開發' },
+    'Android App Development': { 'zh-CN': 'Android 应用开发', 'zh-TW': 'Android 應用程式開發' },
+    'Unity Developers': { 'zh-CN': 'Unity 开发者', 'zh-TW': 'Unity 開發者' },
+    'Big development project? We’ll handle it': {
+      'zh-CN': '大型开发项目？交给我们。',
+      'zh-TW': '大型開發專案？交給我們。',
+    },
+    'Explore Programming & Tech': { 'zh-CN': '探索编程与技术', 'zh-TW': '探索程式設計與技術' },
+    Websites: { 'zh-CN': '网站', 'zh-TW': '網站' },
+    'Application Development': { 'zh-CN': '应用开发', 'zh-TW': '應用程式開發' },
+    'Website Platforms': { 'zh-CN': '建站平台', 'zh-TW': '架站平台' },
+    'Support & Cybersecurity': { 'zh-CN': '技术支持与网络安全', 'zh-TW': '技術支援與網路安全' },
+    'Blockchain & Cryptocurrency': { 'zh-CN': '区块链与加密货币', 'zh-TW': '區塊鏈與加密貨幣' },
+    'Website Maintenance': { 'zh-CN': '网站维护', 'zh-TW': '網站維護' },
+    'Custom Websites': { 'zh-CN': '定制网站', 'zh-TW': '客製網站' },
+    'Full Stack Web Apps': { 'zh-CN': '全栈 Web 应用', 'zh-TW': '全端 Web 應用' },
+    'Desktop Applications': { 'zh-CN': '桌面应用', 'zh-TW': '桌面應用程式' },
+    'Chatbot Development': { 'zh-CN': '聊天机器人开发', 'zh-TW': '聊天機器人開發' },
+    'Browser Extensions': { 'zh-CN': '浏览器扩展', 'zh-TW': '瀏覽器擴充功能' },
+    'APIs & Integrations': { 'zh-CN': 'API 与集成', 'zh-TW': 'API 與整合' },
+    Scripting: { 'zh-CN': '脚本开发', 'zh-TW': '腳本開發' },
+    'Plugins Development': { 'zh-CN': '插件开发', 'zh-TW': '外掛開發' },
+    'Mobile App Development': { 'zh-CN': '移动应用开发', 'zh-TW': '行動應用程式開發' },
+    'Cross-platform Apps': { 'zh-CN': '跨平台应用', 'zh-TW': '跨平台應用' },
+    'Mobile App Maintenance': { 'zh-CN': '移动应用维护', 'zh-TW': '行動應用維護' },
+    'Development & MVP': { 'zh-CN': '开发与 MVP', 'zh-TW': '開發與 MVP' },
+    'Troubleshooting & Improvements': { 'zh-CN': '排障与优化', 'zh-TW': '排錯與優化' },
+    'Deployments & DevOps': { 'zh-CN': '部署与 DevOps', 'zh-TW': '部署與 DevOps' },
+    'Consultation & Training': { 'zh-CN': '咨询与培训', 'zh-TW': '諮詢與培訓' },
+    'Support & IT': { 'zh-CN': '技术支持与 IT', 'zh-TW': '技術支援與 IT' },
+    'Cloud Computing': { 'zh-CN': '云计算', 'zh-TW': '雲端運算' },
+    'DevOps Engineering': { 'zh-CN': 'DevOps 工程', 'zh-TW': 'DevOps 工程' },
+    'Development for Streamers': { 'zh-CN': '主播定制开发', 'zh-TW': '實況主客製開發' },
+    'Convert Files': { 'zh-CN': '文件格式转换', 'zh-TW': '檔案格式轉換' },
+    'Blockchain Development & Solutions': {
+      'zh-CN': '区块链开发与解决方案',
+      'zh-TW': '區塊鏈開發與解決方案',
+    },
+    'Decentralized Apps (dApps)': { 'zh-CN': '去中心化应用（dApp）', 'zh-TW': '去中心化應用（dApp）' },
+    'Coin Design & Tokenization': { 'zh-CN': '代币设计与通证化', 'zh-TW': '代幣設計與代幣化' },
+    'Blockchain Security & Auditing': { 'zh-CN': '区块链安全与审计', 'zh-TW': '區塊鏈安全與審計' },
+    'Exchange Platforms': { 'zh-CN': '交易所平台', 'zh-TW': '交易所平台' },
+    'Electronics Engineering': { 'zh-CN': '电子工程', 'zh-TW': '電子工程' },
+    'QA & Review': { 'zh-CN': '测试与评审', 'zh-TW': '測試與審查' },
+    'User Testing': { 'zh-CN': '用户测试', 'zh-TW': '使用者測試' },
+    'Online Coding Lessons': { 'zh-CN': '在线编程课程', 'zh-TW': '線上程式設計課程' },
+    'Guides related to Programming & Tech': {
+      'zh-CN': '编程与技术相关指南',
+      'zh-TW': '程式設計與技術相關指南',
+    },
+    'You might be interested in Programming & Tech': {
+      'zh-CN': '你可能还会关注这些编程与技术相关服务',
+      'zh-TW': '你可能還會關注這些程式設計與技術相關服務',
+    },
+    'Fivem Script': { 'zh-CN': 'Fivem 脚本', 'zh-TW': 'Fivem 腳本' },
+    'Convert Website to App': { 'zh-CN': '网站转 App', 'zh-TW': '網站轉 App' },
+    'Custom App': { 'zh-CN': '定制 App', 'zh-TW': '客製 App' },
+    'Discord Server': { 'zh-CN': 'Discord 服务器', 'zh-TW': 'Discord 伺服器' },
+    'Python Developer': { 'zh-CN': 'Python 开发者', 'zh-TW': 'Python 開發者' },
+    'PHP Programmer': { 'zh-CN': 'PHP 程序员', 'zh-TW': 'PHP 程式設計師' },
+    'Unity Developer': { 'zh-CN': 'Unity 开发者', 'zh-TW': 'Unity 開發者' },
+    'Discord Chatbot': { 'zh-CN': 'Discord 聊天机器人', 'zh-TW': 'Discord 聊天機器人' },
+    'Twitch Trivia Bot': { 'zh-CN': 'Twitch 问答机器人', 'zh-TW': 'Twitch 問答機器人' },
+    'Shopify Expert': { 'zh-CN': 'Shopify 专家', 'zh-TW': 'Shopify 專家' },
+    'Wix website builder': { 'zh-CN': 'Wix 建站', 'zh-TW': 'Wix 架站' },
+    'Squarespace Programmer': { 'zh-CN': 'Squarespace 开发', 'zh-TW': 'Squarespace 開發' },
+    'Roblox Scripter': { 'zh-CN': 'Roblox 脚本开发', 'zh-TW': 'Roblox 腳本開發' },
+    'Bloxburg Builder': { 'zh-CN': 'Bloxburg 建造', 'zh-TW': 'Bloxburg 建造' },
+    'Minecraft Builders': { 'zh-CN': 'Minecraft 建筑', 'zh-TW': 'Minecraft 建築' },
+    'Wordpress Customization': { 'zh-CN': 'WordPress 定制', 'zh-TW': 'WordPress 客製' },
+    'Book Formatting': { 'zh-CN': '书籍排版', 'zh-TW': '書籍排版' },
+    'Custom Landing Page': { 'zh-CN': '定制落地页', 'zh-TW': '客製到達頁' },
+    'Web Scraping': { 'zh-CN': '网页抓取', 'zh-TW': '網頁擷取' },
+    'NFT Promotion': { 'zh-CN': 'NFT 推广', 'zh-TW': 'NFT 推廣' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Programming & Tech FAQs': { 'zh-CN': '编程与技术常见问题', 'zh-TW': '程式設計與技術常見問題' },
+    'What is Web programming?': { 'zh-CN': '什么是 Web 编程？', 'zh-TW': '什麼是 Web 程式設計？' },
+    'Web programming or development use code to focus on the website functionality and ensure it works and is easy to use. It involves markup, writing, network security and coding which is client and server side. The most popular web programming languages are HTML, XML, JavaScript, PHP, ASP.Net and Python.': {
+      'zh-CN': 'Web 编程（Web 开发）是用代码实现网站功能，保证网站能正常运行并且好上手。它涉及标记语言、写作、网络安全，以及客户端与服务端的编码。目前最主流的 Web 编程语言有 HTML、XML、JavaScript、PHP、ASP.Net 和 Python。',
+      'zh-TW': 'Web 程式設計（Web 開發）是用程式碼實現網站功能，確保網站能正常運作且容易上手。它涉及標記語言、寫作、網路安全，以及用戶端與伺服器端的編碼。目前最主流的 Web 程式語言有 HTML、XML、JavaScript、PHP、ASP.Net 和 Python。',
+    },
+    'How do I choose the right freelance programmer for my project?': {
+      'zh-CN': '如何为我的项目挑到合适的自由职业程序员？',
+      'zh-TW': '如何為我的專案挑到合適的自由工作程式設計師？',
+    },
+    'With so many programming services, it’s a challenge to choose the right programmer. Formulate a clear brief, decide on a budget, deadlines and scope. Select a programmer based not only on their skills and experience but also on how well you might work and communicate.': {
+      'zh-CN': '编程服务如此之多，要挑对人并不容易。先把需求说明写清楚，定好预算、期限和范围。选人时不只看技能与经验，也要考虑你们协作和沟通是否顺畅。',
+      'zh-TW': '程式設計服務如此之多，要挑對人並不容易。先把需求說明寫清楚，定好預算、期限和範圍。選人時不只看技能與經驗，也要考慮你們協作和溝通是否順暢。',
+    },
+    'Do I need to prepare something for my programmer?': {
+      'zh-CN': '我需要为程序员提前准备什么吗？',
+      'zh-TW': '我需要為程式設計師提前準備什麼嗎？',
+    },
+    'Yes, good documentation and a clear brief are crucial for the success of getting the desired result for your project. Formulate your initial high level idea and brainstorm it until you have a clear vision. Next, turn your idea into detailed functionality requirements for the backend programming and detail your technical requirements (platform, devices etc.) Also add non-functional requirements e.g. performance, security, load and clearly specify the scope of the project.': {
+      'zh-CN': '需要。规范的文档与清晰的需求说明，是项目拿到理想结果的关键。先把大方向的想法写下来并反复推演，直到思路清晰；再把想法拆成后端开发所需的具体功能需求，写清技术要求（平台、设备等）；同时补充非功能需求，例如性能、安全、负载，并明确项目边界。',
+      'zh-TW': '需要。規範的文件與清晰的需求說明，是專案拿到理想結果的關鍵。先把大方向的想法寫下來並反覆推演，直到思路清晰；再把想法拆成後端開發所需的具體功能需求，寫清技術要求（平台、裝置等）；同時補充非功能需求，例如效能、安全、負載，並明確專案範圍。',
+    },
+    'What type of services can I find in Programming & Tech?': {
+      'zh-CN': '在编程与技术分类里能找到哪些服务？',
+      'zh-TW': '在程式設計與技術分類裡能找到哪些服務？',
+    },
+    'Starting with web development for client-side (frontend) and server-side (backend), the category also offers specialists in Wordpress and e-commerce development, mobile or desktop apps, support & cybersecurity, as well as user testing and QA.': {
+      'zh-CN': '从客户端（前端）到服务端（后端）的 Web 开发起步，这个分类还提供 WordPress 与电商开发、移动端与桌面应用、技术支持与网络安全，以及用户测试和 QA 方面的专家。',
+      'zh-TW': '從用戶端（前端）到伺服器端（後端）的 Web 開發起步，這個分類還提供 WordPress 與電商開發、行動與桌面應用、技術支援與網路安全，以及使用者測試和 QA 方面的專家。',
+    },
+    'How do I find good developers on Fiverr?': {
+      'zh-CN': '怎么在 Fiverr 上找到靠谱的开发者？',
+      'zh-TW': '怎麼在 Fiverr 上找到可靠的開發者？',
+    },
+    'Fiverr offers a huge choice of developers, so refine your requirements to determine whether you need a full-stack developer - proficient at both backend (server-side) and frontend (client-side) or a more narrow specialist. Get quotes and discuss your needs with at least 3 developers for an informed decision.': {
+      'zh-CN': 'Fiverr 上的开发者数量极多，先理清需求，判断你要的是前后端通吃的全栈开发者，还是更垂直的专才。至少向 3 位开发者询价并沟通需求，再做决定。',
+      'zh-TW': 'Fiverr 上的開發者數量極多，先釐清需求，判斷你要的是前後端通吃的全端開發者，還是更專精的單一領域專家。至少向 3 位開發者詢價並溝通需求，再做決定。',
+    },
+    'Can I hire developers in less than 48 hours?': {
+      'zh-CN': '能在 48 小时内雇到开发者吗？',
+      'zh-TW': '能在 48 小時內僱到開發者嗎？',
+    },
+    'Yes, on Fiverr we have developers worldwide available 24/7. If you need urgent bug fixing, have a cyber security emergency or a server load issue, you can be sure that a professional on Fiverr is within reach. Publish a buyer request or make direct contact for best results.': {
+      'zh-CN': '可以。Fiverr 上的开发者遍布全球、全天在线。无论是紧急修 Bug、安全事件还是服务器负载问题，都能就近找到专业人士。发布买家需求或直接联系，效果最好。',
+      'zh-TW': '可以。Fiverr 上的開發者遍佈全球、全天在線。無論是緊急修 Bug、安全事件還是伺服器負載問題，都能就近找到專業人士。發布買家需求或直接聯繫，效果最好。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {

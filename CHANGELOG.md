@@ -2,6 +2,27 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.9] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/categories-tech.js`（74 条）：`/categories/programming-tech` 页面主体。
+  - 页头 `You think it. A programmer develops it.`、`Most Popular in Programming & Tech` 与九张热门服务卡
+  - 项目经理横幅标题 `Big development project? We’ll handle it`
+  - `Explore Programming & Tech` 十张分类卡标题与其 44 个二级入口（含 Vibe Coding、Support & Cybersecurity、Blockchain & Cryptocurrency）
+  - 相关服务 20 个标签（Fivem Script、Discord Server、Roblox Scripter 等）
+- 新增 `src/dict/categories-tech-faq.js`（9 条）：`Programming & Tech FAQs` 六个问答全文。
+
+### 说明
+
+- 平台品牌名 Wix、Webflow、GoDaddy、Squarespace、WooCommerce 保留原文，不收录。
+- 横幅里的 `Money-back guarantee`、`Book a free consultation`、`Our project managers, certified by Fiverr` 等 8 条已在 `categories-plus.js` / `pages-pro.js` 覆盖，本批未重复。
+- 指南卡片标题（如 `9 Best Website Builders for 2025`）属编辑内容，按既定边界不译。
+
+### 变更
+
+- 词典 1889 条 / 102 规则 / 58 模块；产物 297,560 字节（290.6 KB）。
+
 ## [0.2.8] - 2026-12-15
 
 ### 新增

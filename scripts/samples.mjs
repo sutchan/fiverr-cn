@@ -12,6 +12,8 @@ export const SAMPLES = [
   ['How Fiverr works', 'zh-TW', 'Fiverr 如何運作'],
   ['Wix website redesign', 'zh-CN', 'Wix 网站改版'],
   ['Develop WordPress website for a real estate agency', 'zh-TW', '為房地產仲介開發 WordPress 網站'],
+  ['Most Popular in Programming & Tech', 'zh-CN', '编程与技术热门服务'],
+  ['What is Web programming?', 'zh-TW', '什麼是 Web 程式設計？'],
   ['Message Ullana K.', 'zh-CN', '给 Ullana K. 发消息'],
   ['Avg. response time: 1 Hour', 'zh-TW', '平均回應時間：1 小時'],
   ['Ask Ullana K. a question or share your project details (requirements, timeline, budget, etc.)', 'zh-CN', '向 Ullana K. 提问，或分享你的项目详情（需求、时间线、预算等）'],
