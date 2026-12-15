@@ -2,6 +2,24 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.8] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/home-search.js`（9 条）：首页搜索框的快速搜索三句建议与热门搜索六个标签。
+  - 快速搜索：`Develop WordPress website for a real estate agency`、`WhatsApp AI chatbot for E-commerce`、`Minimal feel logo and brand kit for a new fitness studio`
+  - 热门搜索：`Wix website redesign`、`Build Squarespace website`、`AI movie trailer`、`QuickBooks clean up`、`Female voiceover`、`YouTube channel monetization`
+
+### 说明
+
+- 搜索建议是 Fiverr 编辑维护的种子词，会随时间轮换；词典只覆盖当前在线条目，出现新建议时需要再加。
+- 输入框里逐字动画的示例占位文案（如 `UGC videos for my skincare brand`）不翻：由页面 JS 持续重写 `placeholder`，静态替换会被立刻覆盖。
+- `Quick search` / `Trending searches` 两个标签此前已在 `nav.js` 覆盖，无需重复。
+
+### 变更
+
+- 词典 1806 条 / 102 规则 / 56 模块；产物 284,218 字节（277.6 KB）。
+
 ## [0.2.7] - 2026-12-15
 
 ### 新增

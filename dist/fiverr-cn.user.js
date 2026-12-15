@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.7
+// @version      0.2.8
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -591,6 +591,29 @@
       'zh-CN': '通过代理机构，你除了实际工作费用，还要支付运营成本和加价。在 Fiverr 上，你可以直接接触人才，价格透明，从需求简报到项目启动只需数小时，而不是数月。',
       'zh-TW': '透過代理機構，你除了實際工作費用，還要支付營運成本和加成。在 Fiverr 上，你可以直接接觸人才，價格透明，從需求簡報到專案啟動只需數小時，而不是數月。',
     },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Develop WordPress website for a real estate agency': {
+      'zh-CN': '为房产中介开发 WordPress 网站',
+      'zh-TW': '為房地產仲介開發 WordPress 網站',
+    },
+    'WhatsApp AI chatbot for E-commerce': {
+      'zh-CN': '面向电商的 WhatsApp AI 聊天机器人',
+      'zh-TW': '面向電商的 WhatsApp AI 聊天機器人',
+    },
+    'Minimal feel logo and brand kit for a new fitness studio': {
+      'zh-CN': '新健身工作室的极简风 Logo 与品牌套件',
+      'zh-TW': '新健身工作室的極簡風 Logo 與品牌套件',
+    },
+    'Wix website redesign': { 'zh-CN': 'Wix 网站改版', 'zh-TW': 'Wix 網站改版' },
+    'Build Squarespace website': { 'zh-CN': '搭建 Squarespace 网站', 'zh-TW': '架設 Squarespace 網站' },
+    'AI movie trailer': { 'zh-CN': 'AI 电影预告片', 'zh-TW': 'AI 電影預告片' },
+    'QuickBooks clean up': { 'zh-CN': 'QuickBooks 账目整理', 'zh-TW': 'QuickBooks 帳目整理' },
+    'Female voiceover': { 'zh-CN': '女声配音', 'zh-TW': '女聲配音' },
+    'YouTube channel monetization': { 'zh-CN': 'YouTube 频道变现', 'zh-TW': 'YouTube 頻道變現' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {

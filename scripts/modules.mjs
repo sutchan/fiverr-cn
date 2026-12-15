@@ -17,6 +17,7 @@ export const MODULES = [
   'dict/categories',
   'dict/categories-plus',
   'dict/home',
+  'dict/home-search',
   'dict/listing',
   'dict/gig',
   'dict/profile',

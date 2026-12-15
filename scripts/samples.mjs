@@ -10,6 +10,8 @@ export const SAMPLES = [
   ['Under $30', 'zh-TW', '$30 以下'],
   ['ABOUT US', 'zh-CN', '关于我们'],
   ['How Fiverr works', 'zh-TW', 'Fiverr 如何運作'],
+  ['Wix website redesign', 'zh-CN', 'Wix 网站改版'],
+  ['Develop WordPress website for a real estate agency', 'zh-TW', '為房地產仲介開發 WordPress 網站'],
   ['Message Ullana K.', 'zh-CN', '给 Ullana K. 发消息'],
   ['Avg. response time: 1 Hour', 'zh-TW', '平均回應時間：1 小時'],
   ['Ask Ullana K. a question or share your project details (requirements, timeline, budget, etc.)', 'zh-CN', '向 Ullana K. 提问，或分享你的项目详情（需求、时间线、预算等）'],
