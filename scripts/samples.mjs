@@ -91,4 +91,8 @@ export const SAMPLES = [
   ['Available balance', 'zh-TW', '可用餘額'],
   ['Funds from canceled orders.', 'zh-CN', '来自已取消订单的资金。'],
   ['Add a payment method', 'zh-CN', '添加付款方式'],
+  ['Local clubs', 'zh-CN', '本地社群'],
+  ['Millionaire Milestone Club', 'zh-TW', '百萬里程碑俱樂部'],
+  ['See upcoming events', 'zh-CN', '查看即将开始的活动'],
+  ['Peer support', 'zh-CN', '同行支持'],
 ];

@@ -71,6 +71,7 @@
     { test: /^Clients from ([\d+]+) countries$/, 'zh-CN': '客户来自 $1 个国家', 'zh-TW': '客戶來自 $1 個國家' },
     { test: /^(\d+)\+ years? of experience$/, 'zh-CN': '$1+ 年经验', 'zh-TW': '$1+ 年經驗' },
     { test: /^(\d+)-employee agency$/, 'zh-CN': '$1 人代理机构', 'zh-TW': '$1 人代理機構' },
+    { test: /^Become a Fiverr freelancer$/, 'zh-CN': '成为 Fiverr 自由职业者', 'zh-TW': '成為 Fiverr 自由工作者' },
     { test: /^\$(\d+)[–-]\$(\d+)\/hour$/, 'zh-CN': '每小时 $$$1–$$$2', 'zh-TW': '每小時 $$$1–$$$2' },
     { test: /^\+(\d+) Projects?$/, 'zh-CN': '+$1 个项目', 'zh-TW': '+$1 個專案' },
 

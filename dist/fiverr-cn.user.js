@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.11
+// @version      0.1.12
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -866,6 +866,16 @@
     'Additional verification may be required at a later stage': { 'zh-CN': '后续可能需要额外验证', 'zh-TW': '後續可能需要額外驗證' },
     'Continue with Apple': { 'zh-CN': '使用 Apple 继续', 'zh-TW': '使用 Apple 繼續' },
     'Continue with Facebook': { 'zh-CN': '使用 Facebook 继续', 'zh-TW': '使用 Facebook 繼續' },
+    "Join Fiverr's community of trusted talent": { 'zh-CN': '加入 Fiverr 值得信赖的人才社区', 'zh-TW': '加入 Fiverr 值得信賴的人才社群' },
+    'Work with': { 'zh-CN': '合作客户', 'zh-TW': '合作客戶' },
+    'Local clubs': { 'zh-CN': '本地社群', 'zh-TW': '在地社群' },
+    'Find your community': { 'zh-CN': '找到你的社群', 'zh-TW': '找到你的社群' },
+    'Millionaire Milestone Club': { 'zh-CN': '百万里程碑俱乐部', 'zh-TW': '百萬里程碑俱樂部' },
+    'Explore the stories': { 'zh-CN': '探索这些故事', 'zh-TW': '探索這些故事' },
+    'Webinars': { 'zh-CN': '网络研讨会', 'zh-TW': '網路研討會' },
+    'See upcoming events': { 'zh-CN': '查看即将开始的活动', 'zh-TW': '查看即將開始的活動' },
+    'Peer support': { 'zh-CN': '同行支持', 'zh-TW': '同行支持' },
+    'Join the conversation': { 'zh-CN': '加入讨论', 'zh-TW': '加入討論' },
     'sign up using email': { 'zh-CN': '使用邮箱注册', 'zh-TW': '使用電子郵件註冊' },
     'Success': { 'zh-CN': '成功，', 'zh-TW': '成功，' },
     'starts': { 'zh-CN': '从这里', 'zh-TW': '從這裡' },
@@ -1510,6 +1520,7 @@
     { test: /^Clients from ([\d+]+) countries$/, 'zh-CN': '客户来自 $1 个国家', 'zh-TW': '客戶來自 $1 個國家' },
     { test: /^(\d+)\+ years? of experience$/, 'zh-CN': '$1+ 年经验', 'zh-TW': '$1+ 年經驗' },
     { test: /^(\d+)-employee agency$/, 'zh-CN': '$1 人代理机构', 'zh-TW': '$1 人代理機構' },
+    { test: /^Become a Fiverr freelancer$/, 'zh-CN': '成为 Fiverr 自由职业者', 'zh-TW': '成為 Fiverr 自由工作者' },
     { test: /^\$(\d+)[–-]\$(\d+)\/hour$/, 'zh-CN': '每小时 $$$1–$$$2', 'zh-TW': '每小時 $$$1–$$$2' },
     { test: /^\+(\d+) Projects?$/, 'zh-CN': '+$1 个项目', 'zh-TW': '+$1 個專案' },
     { test: /^Show all \((\d+)\)$/, 'zh-CN': '显示全部（$1）', 'zh-TW': '顯示全部（$1）' },

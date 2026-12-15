@@ -2,6 +2,14 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.12] - 2026-12-15
+
+### 新增
+
+- 补齐 `/start_selling` 卖家落地页剩余文案：品牌合作区标题、社区卡片（本地社群、百万里程碑俱乐部、网络研讨会、同行支持）及入口按钮。
+- 新增 `Become a Fiverr freelancer` 小写标题动态规则。
+- 词典增至 1168 条，动态规则 75 条。
+
 ## [0.1.11] - 2026-12-15
 
 ### 新增
