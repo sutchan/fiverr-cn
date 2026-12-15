@@ -2,9 +2,10 @@
 // @name         Fiverr 中文翻译
 // @namespace    https://github.com/sutchan/fiverr-cn
 // @homepageURL  https://github.com/sutchan/fiverr-cn
-// @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.13
+// @supportURL   https://github.com/sutchan/fiverr-cn/issues
+// @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
+// @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
+// @version      0.1.14
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT

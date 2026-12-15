@@ -2,6 +2,14 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.14] - 2026-12-15
+
+### 修复
+
+- 自动更新地址由不存在的 `releases/latest/download` 改为 raw `main` 构建产物，解决 Tampermonkey 检查更新始终 404。
+- 仓库转为公开，raw 地址可匿名访问；补充 `@supportURL`。
+- README 增加自动更新说明：`0.1.13` 及更早版本需手动覆盖一次。
+
 ## [0.1.13] - 2026-12-15
 
 ### 新增

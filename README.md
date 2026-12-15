@@ -13,9 +13,9 @@
   </a>
 </p>
 
-<sub>仓库为私有：一键安装需登录有权限的 GitHub 账号；未登录请使用下方手动安装。</sub>
+<sub>仓库已公开：可直接一键安装，后续版本由 Tampermonkey 通过 raw 地址自动检查更新。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.1.13-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.14-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.1.13**（词典 1173 条 / 动态规则 75 条）
+当前版本 **0.1.14**（词典 1173 条 / 动态规则 75 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
@@ -35,7 +35,7 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 | 指标 | 当前值 | 口径 |
 |------|--------|------|
-| 版本 | 0.1.13 | `VERSION` |
+| 版本 | 0.1.14 | `VERSION` |
 | 词典词条 | 1173 | `npm run check` |
 | 动态规则 | 75 | `npm run check` |
 | 源码模块 | 28 | `scripts/modules.mjs` |
@@ -46,7 +46,7 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 | 安装量 | 未采集 | Tampermonkey 不上报安装事件 |
 | 仓库访问 / 克隆 | 仅维护者可见 | [Insights → Traffic](https://github.com/sutchan/fiverr-cn/graphs/traffic) |
 
-脚本没有埋点、没有联网上报，所以无法给出“全局安装量”。仓库当前为私有，raw 文件下载也不计入任何公开统计；发行版下载量只有在发布 Release 后才有意义。若需要真实安装数，可发布到 GreasyFork（显示安装量），或在脚本中加入一次性匿名上报——后者会打破“零网络请求”的隐私承诺，默认不做。
+脚本没有埋点、没有联网上报，所以无法给出“全局安装量”。仓库公开后 raw 文件仍不计入下载统计；发行版下载量只有在发布 Release 后才有意义。若需要真实安装数，可发布到 GreasyFork（显示安装量），或在脚本中加入一次性匿名上报——后者会打破“零网络请求”的隐私承诺，默认不做。
 
 ## 效果
 
@@ -88,13 +88,17 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 **[⚡ 一键安装 fiverr-cn.user.js](https://github.com/sutchan/fiverr-cn/raw/main/dist/fiverr-cn.user.js)**
 
-> 仓库为 **私有**：一键安装需要先登录有仓库权限的 GitHub 账号。Tampermonkey 识别到 `.user.js` 后会弹出安装页；若返回 404 或没有弹窗，请使用下方手动安装。
+> 仓库已公开，可直接安装。Tampermonkey 支持通过脚本头的 `@updateURL` 自动检查更新；安装过 `0.1.13` 及更早版本的用户需要手动安装一次 `0.1.14`，旧版本的更新地址指向不存在的 Release。
 
 ### 手动安装（备用）
 
 1. 打开 [`dist/fiverr-cn.user.js`](dist/fiverr-cn.user.js)，点击右上角 **Download raw file**。
 2. 打开 Tampermonkey 管理面板 →「添加新脚本」，粘贴文件全部内容并保存。
 3. 访问 <https://www.fiverr.com/> 或 <https://mira.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+
+### 自动更新
+
+脚本头的 `@updateURL` 指向 `raw.githubusercontent.com` 的 `main` 分支构建产物。安装 `0.1.14` 后，Tampermonkey 会按默认周期检查更新；本地词典与规则随新版本自动替换。`0.1.13` 及更早版本的更新地址指向不存在的 Release，必须手动覆盖安装一次。
 
 ### 从源码构建
 
