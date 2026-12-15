@@ -6,6 +6,9 @@
  */
 export const SAMPLES = [
   ['Home', 'zh-CN', '首页'],
+  ['Didn’t receive it? Wait a few minutes, or resend link', 'zh-CN', '没收到？请等几分钟，或重新发送链接'],
+  ['Looks like there’s a problem to connect via your Google account. Please try again.', 'zh-CN', '通过你的 Google 账号连接时出现问题，请重试。'],
+  ['Email or username', 'zh-TW', '電子郵件或使用者名稱'],
   ['Selling on Fiverr is super easy', 'zh-CN', '在 Fiverr 上卖服务非常简单。'],
   ['Home', 'zh-TW', '首頁'],
   ['From', 'zh-CN', '低至'],

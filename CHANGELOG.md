@@ -2,6 +2,22 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.2] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/auth-flow.js`（31 条 + 1 条规则），覆盖 `auth.fiverr.com/login` 登录域：`Email or username`、密码显隐、`Continue another way`、社交账号无邮箱提示、找回密码三步（`Check your inbox`、发送说明、未收到重发链接）、过期与密码复用提示、11 条输入校验文案，以及 `Looks like there's a problem to connect via your … account` 动态规则。
+- `@match` 增加 `https://auth.fiverr.com/*`，登录域此前完全无法注入。
+
+### 修复
+
+- 动态规则改为「原文命中失败时用去弯引号的等值串再试一次」：Fiverr 文案里 `Don’t`/`didn’t`/`we’ll` 用弯引号，而规则正则写的是直引号，此前这类规则会静默失效。
+
+### 变更
+
+- 词典 1653 条 / 96 规则 / 48 模块；产物 246,996 字节（241.2 KB）。
+- 抽样新增弯引号原文、`${provider}` 规则与繁体三例，锁定上述两处行为。
+
 ## [0.2.1] - 2026-12-15
 
 ### 新增

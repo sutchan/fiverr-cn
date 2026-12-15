@@ -38,6 +38,7 @@ function header(version) {
 // @match        https://mira.fiverr.com/*
 // @match        https://community.fiverr.com/*
 // @match        https://help.fiverr.com/*
+// @match        https://auth.fiverr.com/*
 // @run-at       document-idle
 // @grant        none
 // @noframes

@@ -46,6 +46,7 @@ export const MODULES = [
   'dict/trust-safety',
   'dict/social-impact',
   'dict/help-center',
+  'dict/auth-flow',
   'dict/checkout',
   'dict/patterns',
   'core/translator',

@@ -1,7 +1,5 @@
 /**
- * Fiverr 中文翻译油猴脚本 — 翻译引擎模块
- * path: src/core/translator.js
- * version: 0.1.4
+ * Fiverr 中文翻译油猴脚本 — 翻译引擎模块（path: src/core/translator.js，version: 0.1.5）
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存；异步 API 兜底为扩展预留。
  */
 ((ns) => {
@@ -17,14 +15,18 @@
 
   // 查询用规整化：统一弯引号、不换行空格与零宽字符，降低站点排版差异造成的漏译
   function normalizeLookup(text) {
+    return dequote(text).toLowerCase();
+  }
+
+  // 只规整排版字符、不改大小写：动态规则含引号时同样能吃弯引号原文
+  function dequote(text) {
     return text
       .replace(/[\u2018\u2019]/g, "'")
       .replace(/[\u201c\u201d]/g, '"')
       .replace(/[\u00a0\u2007\u202f]/g, ' ')
       .replace(/[\u200b-\u200d\ufeff]/g, '')
       .trim()
-      .replace(/\s+/g, ' ')
-      .toLowerCase();
+      .replace(/\s+/g, ' ');
   }
 
   // 构建规整化索引（懒加载；词典版本变化时重建并清空旧缓存）
@@ -109,10 +111,7 @@
     apiProvider: null,
 
     /**
-     * 同步查询词典/规则。
-     * @param {string} text 待翻译文本
-     * @param {string} lang 目标语言（en 表示原文，直接返回 null）
-     * @returns {string|null} 命中返回译文，未命中返回 null
+     * 同步查询词典/规则：命中返回译文，未命中返回 null（lang 为 en 时直接返回 null）。
      */
     translate(text, lang) {
       if (typeof text !== 'string' || !text || lang === 'en') return null;
@@ -148,13 +147,15 @@
       // 3) 动态规则（带变量，如时间 / 数量）
       if (result === null) {
         const patterns = ns.dictionary.patterns || [];
+        const flat = dequote(src);
         for (let i = 0; i < patterns.length; i++) {
           const p = patterns[i];
-          if (!p.test.test(src)) continue;
+          const subject = p.test.test(src) ? src : p.test.test(flat) ? flat : null;
+          if (subject === null) continue;
           const tpl = p[lang];
           if (!tpl) continue;
-          const out = src.replace(p.test, tpl);
-          if (out !== src) {
+          const out = subject.replace(p.test, tpl);
+          if (out !== subject) {
             result = out;
             break;
           }

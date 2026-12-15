@@ -15,7 +15,7 @@
 
 <sub>仓库已公开：可直接一键安装，后续版本由 Tampermonkey 通过 raw 地址自动检查更新。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.2.1-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.2.2-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.2.1**（词典 1622 条 / 动态规则 95 条）
+当前版本 **0.2.2**（词典 1653 条 / 动态规则 96 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
@@ -35,12 +35,12 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 | 指标 | 当前值 | 口径 |
 |------|--------|------|
-| 版本 | 0.2.1 | `VERSION` |
-| 词典词条 | 1622 | `npm run check` |
-| 动态规则 | 95 | `npm run check` |
-| 源码模块 | 47 | `scripts/modules.mjs` |
+| 版本 | 0.2.2 | `VERSION` |
+| 词典词条 | 1653 | `npm run check` |
+| 动态规则 | 96 | `npm run check` |
+| 源码模块 | 48 | `scripts/modules.mjs` |
 | 公开页词典命中率 | 88.0% | 7 个公开页 4,971 行文本，599 条未命中 |
-| 构建产物 | 235.1 KB | `dist/fiverr-cn.user.js` |
+| 构建产物 | 241.2 KB | `dist/fiverr-cn.user.js` |
 | Stars / Forks / Watchers | 0 / 0 / 0 | GitHub API |
 | 发行版下载 | 0 | v0.1.15 Release |
 | 安装量 | GreasyFork 实时显示（首发 0） | [GreasyFork 统计](https://greasyfork.org/zh-CN/scripts/610967) |
@@ -150,6 +150,7 @@ npm run build
 | 信任与安全 | 🟡 词条已内置 | `/trust_safety` 评价体系、卖家等级、支付与沟通安全三段全部中文化 |
 | 社会影响 | 🟡 词条已内置 | `/social-impact` 三大关注领域、公益数据一览与重点项目标题；合作伙伴证言与署名保持原文 |
 | 帮助中心 | 🟡 词条已内置 | `help.fiverr.com` 首页搜索、七个分类入口与通用按钮；知识库文章标题按需分批补 |
+| 登录域 SSO | 🟡 词条已内置 | `auth.fiverr.com/login` 社交登录、密码显隐、找回密码三步与输入校验提示（含 `${provider}` 连接失败规则） |
 | 客服聊天窗 | ⏸ 暂不生效 | Forethought 组件在跨源 iframe 内且脚本头带 `@noframes`，词条已备但需单独注入方案 |
 | 人机验证页 | ⏸ 主动跳过 | 不翻译、不注入，避免干扰验证 |
 
