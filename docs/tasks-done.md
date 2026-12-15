@@ -7,6 +7,7 @@
 | 编号 | 任务 | 完成内容 | 验收证据 |
 |------|------|----------|----------|
 | T-29 | 修复自动更新地址 | `@downloadURL` / `@updateURL` 从不存在 Release 改为 raw `main`；仓库转为公开；补 `@supportURL`；README 说明首次手动升级 | `npm test`、`version:check` 通过；raw 地址匿名访问返回 200；脚本头 `@version 0.1.14` |
+| T-30 | 发布工作流与 GreasyFork 分发文档 | 新增 `.github/workflows/release.yml`：tag 触发、构建门禁、tag/`VERSION` 校验、CHANGELOG 说明抽取、Release 资产上传；`docs/发布流程.md` 补发布检查清单与 GreasyFork 首次发布/自动同步/排障；README 增加 GreasyFork 入口与安装量口径 | YAML 解析通过；`check` / `version:check` / `test:dom` / `test:bundle` 通过；`git diff --exit-code` 无产物漂移 |
 
 ## v0.1.13
 

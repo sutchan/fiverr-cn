@@ -1,0 +1,90 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm run version:check
+      - run: npm run test:dom
+      - run: npm run test:bundle
+
+      - name: Verify tag matches VERSION
+        shell: bash
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          file_version="$(tr -d '[:space:]' < VERSION)"
+          if [ "$tag_version" != "$file_version" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match VERSION ${file_version}"
+            exit 1
+          fi
+
+      - name: Verify build output is committed
+        run: git diff --exit-code
+
+      - name: Build release notes from CHANGELOG
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p .tmp
+          awk -v ver="$version" '
+            $0 ~ "^## \\[" ver "\\]" { capture=1; next }
+            capture && /^## \[/ { exit }
+            capture { print }
+          ' CHANGELOG.md > .tmp/release-notes.md
+          if [ ! -s .tmp/release-notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for ${version}"
+            exit 1
+          fi
+
+      - name: Create or update GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          asset="dist/fiverr-cn.user.js"
+          if [[ "$tag" == *-* ]]; then
+            prerelease="true"
+          else
+            prerelease="false"
+          fi
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" \
+              --title "fiverr-cn $tag" \
+              --notes-file .tmp/release-notes.md \
+              --prerelease="$prerelease"
+            gh release upload "$tag" "$asset" --clobber
+          elif [ "$prerelease" = "true" ]; then
+            gh release create "$tag" "$asset" \
+              --title "fiverr-cn $tag" \
+              --notes-file .tmp/release-notes.md \
+              --prerelease
+          else
+            gh release create "$tag" "$asset" \
+              --title "fiverr-cn $tag" \
+              --notes-file .tmp/release-notes.md
+          fi

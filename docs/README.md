@@ -21,7 +21,7 @@
 | [术语表](术语表.md) | 核心术语、分类、不译清单、繁体约定、禁用词 | 新增核心术语时先改此表 |
 | [开发指南](开发指南.md) | 环境、命令、模块开发、补词流程、调试 | 工具链或流程变化 |
 | [测试与质量门禁](测试与质量门禁.md) | 静态检查、抽样、DOM 回归、实页回归、CI | 门禁规则或测试范围变化 |
-| [发布流程](发布流程.md) | SemVer、版本槽位、发布步骤、回滚 | 发布策略变化 |
+| [发布流程](发布流程.md) | SemVer、版本槽位、发布检查清单、GitHub Actions Release、GreasyFork 同步、回滚 | 发布策略或分发渠道变化 |
 | [故障排查](故障排查.md) | 未生效、漏译、误译、面板、性能问题 | 新增高频问题 |
 | [FAQ](FAQ.md) | 用户常见问题 | 用户反馈积累 |
 | [路线图](路线图.md) | 版本规划、Backlog、非目标 | 每个版本开始前 |
@@ -37,6 +37,8 @@
 | [SUPPORT](../.github/SUPPORT.md) | 获取帮助、问题反馈与安全报告入口 |
 | [SECURITY](../SECURITY.md) | 漏洞报告、安全模型、隐私边界 |
 | [CHANGELOG](../CHANGELOG.md) | 版本变更记录 |
+| [CI workflow](../.github/workflows/check.yml) | push / PR 的构建、门禁与产物漂移检查 |
+| [Release workflow](../.github/workflows/release.yml) | tag 触发的自动发布、CHANGELOG 说明与资产上传 |
 | [LICENSE](../LICENSE) | MIT 许可证 |
 
 ## 维护约定

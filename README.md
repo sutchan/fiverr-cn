@@ -40,13 +40,13 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 | 动态规则 | 75 | `npm run check` |
 | 源码模块 | 28 | `scripts/modules.mjs` |
 | 公开页词典命中率 | 88.0% | 7 个公开页 4,971 行文本，599 条未命中 |
-| 构建产物 | 152.1 KB | `dist/fiverr-cn.user.js` |
+| 构建产物 | 152.2 KB | `dist/fiverr-cn.user.js` |
 | Stars / Forks / Watchers | 0 / 0 / 0 | GitHub API |
 | 发行版下载 | 0 | v0.1.14 Release |
-| 安装量 | 未采集 | Tampermonkey 不上报安装事件 |
+| 安装量 | GreasyFork 实时显示（首发 0） | [GreasyFork 统计](https://greasyfork.org/zh-CN/scripts/610967) |
 | 仓库访问 / 克隆 | 仅维护者可见 | [Insights → Traffic](https://github.com/sutchan/fiverr-cn/graphs/traffic) |
 
-脚本没有埋点、没有联网上报，所以无法给出“全局安装量”。仓库公开后 raw 文件仍不计入下载统计；Release 资产的下载量只反映手动从 Release 下载的次数，不等于实际安装数。若需要真实安装数，可发布到 GreasyFork（显示安装量），或在脚本中加入一次性匿名上报——后者会打破“零网络请求”的隐私承诺，默认不做。
+脚本没有埋点、没有联网上报。GreasyFork 会显示真实安装量；Tampermonkey 直接安装不上报，raw 文件也不计入 GitHub 下载统计，Release 资产下载量只反映手动从 Release 下载的次数。
 
 ## 效果
 
@@ -89,6 +89,15 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 **[⚡ 一键安装 fiverr-cn.user.js](https://github.com/sutchan/fiverr-cn/raw/main/dist/fiverr-cn.user.js)**
 
 > 仓库已公开，可直接安装。Tampermonkey 支持通过脚本头的 `@updateURL` 自动检查更新；安装过 `0.1.13` 及更早版本的用户需要手动安装一次 `0.1.14`，旧版本的更新地址指向不存在的 Release。
+
+### GreasyFork（可查看安装量）
+
+不安装 Tampermonkey 也可以先浏览脚本页；需要统计安装量时，优先从这个入口分发：
+
+- [GreasyFork 脚本页](https://greasyfork.org/zh-CN/scripts/610967-fiverr-%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91)
+- [从 GreasyFork 直接安装](https://update.greasyfork.org/scripts/610967/Fiverr%20%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91.user.js)
+
+GreasyFork 会定期从 raw `main` 同步新版本；脚本头的 `@updateURL` 仍指向 raw，两个入口最终更新同一个文件。
 
 ### 手动安装（备用）
 
