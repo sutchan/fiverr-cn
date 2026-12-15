@@ -11,7 +11,7 @@
 | T-03 | 脚本骨架与工具链 | 19 个源码模块经 `scripts/modules.mjs` 合并为单文件 userscript；构建、校验、DOM 回归、版本同步脚本可用 | `npm run build` / `check` / `test:dom` 全绿；`dist/fiverr-cn.user.js` 入库 |
 | T-04 | 词典与质量门禁 | 436 条词条 + 49 条动态规则，覆盖页头页脚、分类、首页、列表、Gig、卖家、登录与通用文案；简繁双语、术语禁用词、抽样、规模基线全部纳入门禁 | `npm run check`：436 词条 / 49 规则通过；`npm run test:dom` 通过 |
 | T-10 | 文档体系补齐 | 增加架构设计、开发指南、测试与质量门禁、发布流程、故障排查、FAQ、路线图、文档索引与 GitHub Issue / PR 模板；统一交叉链接与版本口径 | [文档索引](README.md)、根目录 README / CONTRIBUTING / SECURITY / CHANGELOG |
-| T-11 | 仓库源码同步与页面优化 | 同步 19 个源码模块、构建脚本、`dist/` 产物、`package.json` / 锁文件与 CI 工作流；README 增加项目横幅、实测截图、徽章、安装与架构说明；补充 `.gitattributes` 与 Issue 导航配置；仓库 Description / Topics 更新 | `npm run check` / `npm run test:dom` 通过；GitHub Actions `check` 工作流通过 |
+| T-11 | 仓库源码同步与页面优化 | 同步 19 个源码模块、构建脚本、`dist/` 产物、`package.json` / 锁文件与 CI 工作流；README 增加项目横幅、实测截图、徽章、安装与架构说明；补充 `.gitattributes` 与 Issue 导航配置；仓库 Description / Topics 更新 | 本地 `npm run check` / `npm run test:dom` 通过；GitHub Actions 首次运行受账号计费限制未启动，工作流文件已入库待配额恢复 |
 
 ### 实页验证记录
 
