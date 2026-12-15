@@ -2,6 +2,18 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.15] - 2026-12-15
+
+### 新增
+
+- 补齐卖家后台 `/seller_dashboard` 新手引导：可见性提示、资料完整度、作品集入口与五步任务（信任与安全培训、创建首个服务、身份验证、W-9 表格、发布服务）。
+- 补齐 `Upgrade to Seller Plus`、`Available`、`Add portfolio`、`Complete training` 等按钮与状态文案。
+- 词典增至 1194 条，动态规则保持 75 条。
+
+### 变更
+
+- 本次发布起由 tag 触发的 `release` workflow 自动创建 GitHub Release，GreasyFork 从 raw `main` 同步新版本。
+
 ## [0.1.14] - 2026-12-15
 
 ### 修复

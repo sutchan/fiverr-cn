@@ -5,7 +5,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.1.14
+// @version      0.1.15
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1394,6 +1394,60 @@
     'Order cancellations': { 'zh-CN': '订单取消数', 'zh-TW': '訂單取消數' },
     'Late deliveries': { 'zh-CN': '逾期交付', 'zh-TW': '逾期交付' },
     'Repeat buyers': { 'zh-CN': '回头客', 'zh-TW': '回頭客' },
+    'Upgrade to Seller Plus': { 'zh-CN': '升级到 Seller Plus', 'zh-TW': '升級到 Seller Plus' },
+    'Available': { 'zh-CN': '可接单', 'zh-TW': '可接單' },
+    "You're not visible yet. Finish your tasks to show up for clients.": {
+      'zh-CN': '你目前还不会显示给客户。完成任务后，客户就能看到你。',
+      'zh-TW': '你目前還不會顯示給客戶。完成任務後，客戶就能看到你。',
+    },
+    'Profile strength': { 'zh-CN': '资料完整度', 'zh-TW': '資料完整度' },
+    'Build a stronger profile to stand out to potential clients.': {
+      'zh-CN': '完善资料，让你在潜在客户面前更突出。',
+      'zh-TW': '完善資料，讓你在潛在客戶面前更突出。',
+    },
+    'Showcase portfolio': { 'zh-CN': '展示作品集', 'zh-TW': '展示作品集' },
+    'Add your best work so clients can see what you deliver.': {
+      'zh-CN': '添加你的优秀作品，让客户了解你能交付的成果。',
+      'zh-TW': '新增你的優秀作品，讓客戶了解你能交付的成果。',
+    },
+    'Add portfolio': { 'zh-CN': '添加作品集', 'zh-TW': '新增作品集' },
+    'Complete these steps to become visible to clients': {
+      'zh-CN': '完成以下步骤，让客户能看到你',
+      'zh-TW': '完成以下步驟，讓客戶能看到你',
+    },
+    'Start strong with these tasks. Unlock new tips as you progress on Fiverr.': {
+      'zh-CN': '从这些任务开始，迈出坚实的第一步。随着你在 Fiverr 上不断进展，还会解锁新的提示。',
+      'zh-TW': '從這些任務開始，邁出堅實的第一步。隨著你在 Fiverr 上不斷進展，還會解鎖新的提示。',
+    },
+    'Complete the Trust & Safety training (Optional)': {
+      'zh-CN': '完成信任与安全培训（可选）',
+      'zh-TW': '完成信任與安全培訓（選填）',
+    },
+    'Learn how to stay safe, spot spam, and protect your business on Fiverr.': {
+      'zh-CN': '了解如何在 Fiverr 上保持安全、识别垃圾信息并保护你的业务。',
+      'zh-TW': '了解如何在 Fiverr 上保持安全、辨識垃圾訊息並保護你的業務。',
+    },
+    'Complete training': { 'zh-CN': '完成培训', 'zh-TW': '完成培訓' },
+    'Create your first service': { 'zh-CN': '创建你的第一个服务', 'zh-TW': '建立你的第一個服務' },
+    'Offer your expertise to clients all over the world.': {
+      'zh-CN': '向全球客户提供你的专业服务。',
+      'zh-TW': '向全球客戶提供你的專業服務。',
+    },
+    'ID verification': { 'zh-CN': '身份验证', 'zh-TW': '身分驗證' },
+    'Verify your ID to help maintain a trustworthy marketplace.': {
+      'zh-CN': '验证你的身份，共同维护值得信赖的交易环境。',
+      'zh-TW': '驗證你的身分，共同維護值得信賴的交易環境。',
+    },
+    'Submit your Form W-9': { 'zh-CN': '提交 W-9 表格', 'zh-TW': '提交 W-9 表格' },
+    'Required for U.S. freelancers to offer services on Fiverr.': {
+      'zh-CN': '美国自由职业者在 Fiverr 提供服务时必须提交。',
+      'zh-TW': '美國自由工作者在 Fiverr 提供服務時必須提交。',
+    },
+    'Publish your service': { 'zh-CN': '发布你的服务', 'zh-TW': '發布你的服務' },
+    'Start offering your services and advancing your business.': {
+      'zh-CN': '开始提供服务，推动你的业务发展。',
+      'zh-TW': '開始提供服務，推動你的業務發展。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {

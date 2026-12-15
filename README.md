@@ -15,7 +15,7 @@
 
 <sub>仓库已公开：可直接一键安装，后续版本由 Tampermonkey 通过 raw 地址自动检查更新。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.1.14-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.1.15-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.1.14**（词典 1173 条 / 动态规则 75 条）
+当前版本 **0.1.15**（词典 1194 条 / 动态规则 75 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
@@ -35,14 +35,14 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 | 指标 | 当前值 | 口径 |
 |------|--------|------|
-| 版本 | 0.1.14 | `VERSION` |
-| 词典词条 | 1173 | `npm run check` |
+| 版本 | 0.1.15 | `VERSION` |
+| 词典词条 | 1194 | `npm run check` |
 | 动态规则 | 75 | `npm run check` |
 | 源码模块 | 28 | `scripts/modules.mjs` |
 | 公开页词典命中率 | 88.0% | 7 个公开页 4,971 行文本，599 条未命中 |
-| 构建产物 | 152.2 KB | `dist/fiverr-cn.user.js` |
+| 构建产物 | 155.6 KB | `dist/fiverr-cn.user.js` |
 | Stars / Forks / Watchers | 0 / 0 / 0 | GitHub API |
-| 发行版下载 | 0 | v0.1.14 Release |
+| 发行版下载 | 0 | v0.1.15 Release |
 | 安装量 | GreasyFork 实时显示（首发 0） | [GreasyFork 统计](https://greasyfork.org/zh-CN/scripts/610967) |
 | 仓库访问 / 克隆 | 仅维护者可见 | [Insights → Traffic](https://github.com/sutchan/fiverr-cn/graphs/traffic) |
 
@@ -88,7 +88,7 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 **[⚡ 一键安装 fiverr-cn.user.js](https://github.com/sutchan/fiverr-cn/raw/main/dist/fiverr-cn.user.js)**
 
-> 仓库已公开，可直接安装。Tampermonkey 支持通过脚本头的 `@updateURL` 自动检查更新；安装过 `0.1.13` 及更早版本的用户需要手动安装一次 `0.1.14`，旧版本的更新地址指向不存在的 Release。
+> 仓库已公开，可直接安装。Tampermonkey 支持通过脚本头的 `@updateURL` 自动检查更新；安装过 `0.1.13` 及更早版本的用户需要手动安装一次当前版本，旧版本的更新地址指向不存在的 Release。
 
 ### GreasyFork（可查看安装量）
 
@@ -107,7 +107,7 @@ GreasyFork 会定期从 raw `main` 同步新版本；脚本头的 `@updateURL` �
 
 ### 自动更新
 
-脚本头的 `@updateURL` 指向 `raw.githubusercontent.com` 的 `main` 分支构建产物。安装 `0.1.14` 后，Tampermonkey 会按默认周期检查更新；本地词典与规则随新版本自动替换。`0.1.13` 及更早版本的更新地址指向不存在的 Release，必须手动覆盖安装一次。
+脚本头的 `@updateURL` 指向 `raw.githubusercontent.com` 的 `main` 分支构建产物。安装 `0.1.15` 后，Tampermonkey 会按默认周期检查更新；本地词典与规则随新版本自动替换。`0.1.13` 及更早版本的更新地址指向不存在的 Release，必须手动覆盖安装一次。
 
 ### 从源码构建
 
