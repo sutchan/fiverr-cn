@@ -1,0 +1,62 @@
+/**
+ * 词典：分类页、搜索结果页、筛选与 Gig 卡片
+ * path: src/dict/listing.js
+ * version: 0.1.0
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    'Select logo style': { 'zh-CN': '选择 Logo 风格', 'zh-TW': '選擇 Logo 風格' },
+    'Logo style': { 'zh-CN': 'Logo 风格', 'zh-TW': 'Logo 風格' },
+    'Budget': { 'zh-CN': '预算', 'zh-TW': '預算' },
+    'Vetted talent': { 'zh-CN': '认证人才', 'zh-TW': '認證人才' },
+    'Online now': { 'zh-CN': '当前在线', 'zh-TW': '目前線上' },
+    'Sort by:': { 'zh-CN': '排序方式：', 'zh-TW': '排序方式：' },
+    'Best selling': { 'zh-CN': '热销', 'zh-TW': '熱銷' },
+    'Relevance': { 'zh-CN': '相关性', 'zh-TW': '相關性' },
+    'Newest arrivals': { 'zh-CN': '最新上架', 'zh-TW': '最新上架' },
+    'Show results': { 'zh-CN': '显示结果', 'zh-TW': '顯示結果' },
+    'Price range': { 'zh-CN': '价格区间', 'zh-TW': '價格區間' },
+    'Delivery time': { 'zh-CN': '交付时间', 'zh-TW': '交付時間' },
+    'Seller level': { 'zh-CN': '卖家等级', 'zh-TW': '賣家等級' },
+    'Seller location': { 'zh-CN': '卖家所在地', 'zh-TW': '賣家所在地' },
+    'Pro services': { 'zh-CN': 'Pro 服务', 'zh-TW': 'Pro 服務' },
+    'Vetted Pro': { 'zh-CN': '认证 Pro', 'zh-TW': '認證 Pro' },
+    'Top Rated': { 'zh-CN': '顶级', 'zh-TW': '頂級' },
+    'Level 1': { 'zh-CN': '1 级', 'zh-TW': '1 級' },
+    'Level 2': { 'zh-CN': '2 级', 'zh-TW': '2 級' },
+    'New Seller': { 'zh-CN': '新卖家', 'zh-TW': '新賣家' },
+    'Rising Talent': { 'zh-CN': '新锐人才', 'zh-TW': '新銳人才' },
+    "Fiverr's Choice": { 'zh-CN': 'Fiverr 精选', 'zh-TW': 'Fiverr 精選' },
+    'Offers video consultations': { 'zh-CN': '提供视频咨询', 'zh-TW': '提供視訊諮詢' },
+    'From': { 'zh-CN': '低至', 'zh-TW': '低至' },
+    'All': { 'zh-CN': '全部', 'zh-TW': '全部' },
+    'Minimalist': { 'zh-CN': '极简', 'zh-TW': '極簡' },
+    'Modern': { 'zh-CN': '现代', 'zh-TW': '現代' },
+    'Hand-drawn': { 'zh-CN': '手绘', 'zh-TW': '手繪' },
+    'Vintage': { 'zh-CN': '复古', 'zh-TW': '復古' },
+    'Cartoon': { 'zh-CN': '卡通', 'zh-TW': '卡通' },
+    '3D': { 'zh-CN': '3D', 'zh-TW': '3D' },
+    'Lettering': { 'zh-CN': '字体设计', 'zh-TW': '字體設計' },
+    'Geometric': { 'zh-CN': '几何', 'zh-TW': '幾何' },
+    'Signature': { 'zh-CN': '签名', 'zh-TW': '簽名' },
+    'Watercolor': { 'zh-CN': '水彩', 'zh-TW': '水彩' },
+    'Category': { 'zh-CN': '分类', 'zh-TW': '分類' },
+    'Service type': { 'zh-CN': '服务类型', 'zh-TW': '服務類型' },
+    'No results found': { 'zh-CN': '未找到结果', 'zh-TW': '找不到結果' },
+    'Try adjusting your search': { 'zh-CN': '尝试调整搜索条件', 'zh-TW': '嘗試調整搜尋條件' },
+    'Clear filters': { 'zh-CN': '清除筛选', 'zh-TW': '清除篩選' },
+    'Filters': { 'zh-CN': '筛选', 'zh-TW': '篩選' },
+    'Filter': { 'zh-CN': '筛选', 'zh-TW': '篩選' },
+    'Any price': { 'zh-CN': '任意价格', 'zh-TW': '任意價格' },
+    'Any delivery time': { 'zh-CN': '任意交付时间', 'zh-TW': '任意交付時間' },
+    'Any level': { 'zh-CN': '任意等级', 'zh-TW': '任意等級' },
+    'Online sellers': { 'zh-CN': '在线卖家', 'zh-TW': '線上賣家' },
+    'Pro sellers': { 'zh-CN': 'Pro 卖家', 'zh-TW': 'Pro 賣家' },
+    'Show more': { 'zh-CN': '显示更多', 'zh-TW': '顯示更多' },
+    'Showing results for': { 'zh-CN': '搜索结果：', 'zh-TW': '搜尋結果：' },
+    'Search results': { 'zh-CN': '搜索结果', 'zh-TW': '搜尋結果' },
+    'Results for': { 'zh-CN': '搜索结果：', 'zh-TW': '搜尋結果：' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));

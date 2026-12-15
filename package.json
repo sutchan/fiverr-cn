@@ -1,0 +1,28 @@
+{
+  "name": "fiverr-cn",
+  "version": "0.1.0",
+  "description": "为 fiverr.com 提供实时中文翻译的 Tampermonkey 油猴脚本",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sutchan/fiverr-cn.git"
+  },
+  "homepage": "https://github.com/sutchan/fiverr-cn#readme",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test:dom": "node scripts/dom-test.mjs",
+    "version:sync": "node scripts/version.mjs sync",
+    "version:check": "node scripts/version.mjs check",
+    "collect": "node scripts/collect.mjs",
+    "test": "npm run check && npm run test:dom"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装 / 使用问题
+    url: https://github.com/sutchan/fiverr-cn/blob/main/docs/FAQ.md
+    about: 先查看常见问题：安装、未生效、漏译、误译、面板与性能
+  - name: 故障排查
+    url: https://github.com/sutchan/fiverr-cn/blob/main/docs/故障排查.md
+    about: 按步骤定位脚本未注入、未翻译、翻译错误或页面异常
+  - name: 贡献词条前必读
+    url: https://github.com/sutchan/fiverr-cn/blob/main/docs/术语表.md
+    about: 核心术语、分类、不译清单与简繁约定

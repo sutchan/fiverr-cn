@@ -1,0 +1,82 @@
+/**
+ * 词典：动态规则（时间、数量、价格标签、评价与页面标题）
+ * path: src/dict/patterns.js
+ * version: 0.1.0
+ *
+ * 规则约束：禁止 g / y 标记；模板使用 $1..$n 捕获；顺序即优先级。
+ */
+((ns) => {
+  'use strict';
+
+  const patterns = [
+    // 相对时间
+    { test: /^(\d+)\s+seconds?\s+ago$/, 'zh-CN': '$1 秒前', 'zh-TW': '$1 秒前' },
+    { test: /^(\d+)\s+minutes?\s+ago$/, 'zh-CN': '$1 分钟前', 'zh-TW': '$1 分鐘前' },
+    { test: /^(\d+)\s+hours?\s+ago$/, 'zh-CN': '$1 小时前', 'zh-TW': '$1 小時前' },
+    { test: /^(\d+)\s+days?\s+ago$/, 'zh-CN': '$1 天前', 'zh-TW': '$1 天前' },
+    { test: /^(\d+)\s+weeks?\s+ago$/, 'zh-CN': '$1 周前', 'zh-TW': '$1 週前' },
+    { test: /^(\d+)\s+months?\s+ago$/, 'zh-CN': '$1 个月前', 'zh-TW': '$1 個月前' },
+    { test: /^(\d+)\s+years?\s+ago$/, 'zh-CN': '$1 年前', 'zh-TW': '$1 年前' },
+    { test: /^an?\s+hour\s+ago$/, 'zh-CN': '1 小时前', 'zh-TW': '1 小時前' },
+    { test: /^an?\s+day\s+ago$/, 'zh-CN': '1 天前', 'zh-TW': '1 天前' },
+    { test: /^an?\s+week\s+ago$/, 'zh-CN': '1 周前', 'zh-TW': '1 週前' },
+    { test: /^an?\s+month\s+ago$/, 'zh-CN': '1 个月前', 'zh-TW': '1 個月前' },
+    { test: /^an?\s+year\s+ago$/, 'zh-CN': '1 年前', 'zh-TW': '1 年前' },
+    { test: /^a few seconds ago$/, 'zh-CN': '刚刚', 'zh-TW': '剛剛' },
+
+    // 交付、修改与套餐
+    { test: /^(\d+)-day delivery$/, 'zh-CN': '$1 天交付', 'zh-TW': '$1 天交付' },
+    { test: /^(\d+)\s+days?\s+delivery$/, 'zh-CN': '$1 天交付', 'zh-TW': '$1 天交付' },
+    { test: /^(\d+) Revisions?$/, 'zh-CN': '$1 次修改', 'zh-TW': '$1 次修改' },
+    { test: /^(\d+) concepts? included$/, 'zh-CN': '包含 $1 个方案', 'zh-TW': '包含 $1 個方案' },
+
+    // 列表与队列
+    { test: /^(\d+) orders? in queue$/, 'zh-CN': '$1 个订单排队中', 'zh-TW': '$1 個訂單排隊中' },
+    { test: /^([\d,]+)\+ results$/, 'zh-CN': '$1+ 个结果', 'zh-TW': '$1+ 個結果' },
+    { test: /^([\d,]+) results$/, 'zh-CN': '$1 个结果', 'zh-TW': '$1 個結果' },
+
+    // 评价与评分
+    { test: /^([\d,]+) reviews? for this Gig ([\d.]+)$/, 'zh-CN': '本服务共 $1 条评价 $2', 'zh-TW': '本服務共 $1 則評價 $2' },
+    { test: /^([\d,]+) Reviews? ([\d.]+)$/, 'zh-CN': '$1 条评价 $2', 'zh-TW': '$1 則評價 $2' },
+    { test: /^(\d+)-(\d+) out of ([\d,]+) Reviews$/, 'zh-CN': '第 $1-$2 条，共 $3 条评价', 'zh-TW': '第 $1-$2 則，共 $3 則評價' },
+    { test: /^Only show reviews with files \(([\d,]+)\)$/, 'zh-CN': '仅显示带附件的评价（$1）', 'zh-TW': '僅顯示含附件的評價（$1）' },
+    { test: /^(\d+) (?:person|people) found this review helpful\.?$/, 'zh-CN': '$1 人认为此评价有帮助。', 'zh-TW': '$1 人認為此評價有幫助。' },
+    { test: /^(\d+) Stars?$/, 'zh-CN': '$1 星', 'zh-TW': '$1 星' },
+    { test: /^Seller communication level ([\d.]+)$/, 'zh-CN': '卖家沟通水平 $1', 'zh-TW': '賣家溝通水準 $1' },
+    { test: /^Quality of delivery ([\d.]+)$/, 'zh-CN': '交付质量 $1', 'zh-TW': '交付品質 $1' },
+    { test: /^Value of delivery ([\d.]+)$/, 'zh-CN': '交付性价比 $1', 'zh-TW': '交付性價比 $1' },
+    { test: /^([\d,]+) reviews?$/, 'zh-CN': '$1 条评价', 'zh-TW': '$1 則評價' },
+
+    // 卖家响应与最近交付
+    { test: /^Avg\. response time (\d+) hours?$/, 'zh-CN': '平均响应时间 $1 小时', 'zh-TW': '平均回應時間 $1 小時' },
+    { test: /^Avg\. response time (\d+) minutes?$/, 'zh-CN': '平均响应时间 $1 分钟', 'zh-TW': '平均回應時間 $1 分鐘' },
+    { test: /^Average response time:? (\d+) hours?$/, 'zh-CN': '平均响应时间：$1 小时', 'zh-TW': '平均回應時間：$1 小時' },
+    { test: /^Average response time:? (\d+) minutes?$/, 'zh-CN': '平均响应时间：$1 分钟', 'zh-TW': '平均回應時間：$1 分鐘' },
+    { test: /^Last delivery about (\d+) hours?(?: ago)?$/, 'zh-CN': '最近交付约 $1 小时前', 'zh-TW': '最近交付約 $1 小時前' },
+    { test: /^Last delivery about (\d+) minutes?(?: ago)?$/, 'zh-CN': '最近交付约 $1 分钟前', 'zh-TW': '最近交付約 $1 分鐘前' },
+    { test: /^Last delivery about (\d+) days?(?: ago)?$/, 'zh-CN': '最近交付约 $1 天前', 'zh-TW': '最近交付約 $1 天前' },
+
+    // 列表与个人资料
+    { test: /^Show all \((\d+)\)$/, 'zh-CN': '显示全部（$1）', 'zh-TW': '顯示全部（$1）' },
+    { test: /^Trusted by (.+)$/, 'zh-CN': '深受 $1 信赖', 'zh-TW': '深受 $1 信賴' },
+    { test: /^Fiverr on (.+)$/, 'zh-CN': 'Fiverr 在 $1', 'zh-TW': 'Fiverr 在 $1' },
+    { test: /^Get to know (.+)$/, 'zh-CN': '了解 $1', 'zh-TW': '了解 $1' },
+    { test: /^Tell (.+) what you need\.$/, 'zh-CN': '告诉 $1 你的需求。', 'zh-TW': '告訴 $1 你的需求。' },
+    { test: /^(.+) was selected by the Fiverr Pro team for their expertise\.$/, 'zh-CN': '$1 因专业能力入选 Fiverr Pro 团队。', 'zh-TW': '$1 因專業能力入選 Fiverr Pro 團隊。' },
+
+    // 分类页动态标题
+    { test: /^(.+) tips from top-tier talent$/, 'zh-CN': '$1 资深人才建议', 'zh-TW': '$1 資深人才建議' },
+    { test: /^Explore More (.+) Services$/, 'zh-CN': '探索更多 $1 服务', 'zh-TW': '探索更多 $1 服務' },
+    { test: /^Hire freelancers related to (.+)$/, 'zh-CN': '雇佣与 $1 相关的自由职业者', 'zh-TW': '雇用與 $1 相關的自由工作者' },
+    { test: /^(.+) FAQs$/, 'zh-CN': '$1 常见问题', 'zh-TW': '$1 常見問題' },
+    { test: /^Guides related to (.+)$/, 'zh-CN': '与 $1 相关的指南', 'zh-TW': '與 $1 相關的指南' },
+    { test: /^Average rating based on approx\. (.+) reviews in this category$/, 'zh-CN': '本分类平均评分，基于约 $1 条评价', 'zh-TW': '本分類平均評分，基於約 $1 則評價' },
+  ];
+
+  ns.dictionary.add(
+    {
+      'Just now': { 'zh-CN': '刚刚', 'zh-TW': '剛剛' },
+    },
+    patterns
+  );
+})((window.FiverrCN = window.FiverrCN || {}));

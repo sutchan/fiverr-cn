@@ -1,110 +1,175 @@
-# Fiverr 中文翻译（fiverr-cn）
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="Fiverr 中文翻译 · Tampermonkey 用户脚本" width="100%">
+</div>
 
-把 fiverr.com 的英文界面实时翻译为中文的 Tampermonkey 用户脚本。采用**本地词典 + 精确词条 + 正则规则**，不联网、不上传页面内容；支持简体中文、繁体中文与英文原文三态切换。
+<div align="center">
 
-当前版本：**0.1.0**（词典 436 条 / 动态规则 49 条）
+**把 fiverr.com 的英文界面实时翻译成中文**  
+本地词典 · 零网络请求 · 简 / 繁 / EN 三态 · 动态页面跟随
 
-> **仓库状态**：本次提交为项目文档体系。脚本源码、`dist/` 构建产物与 CI 工作流位于项目代码目录，待同步后补入；安装与命令说明以完整项目为准。
+[![Version](https://img.shields.io/badge/version-0.1.0-1DBF73?style=flat-square)](VERSION)
+[![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
+[![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
+[![Node](https://img.shields.io/badge/Node.js-22.x-339933?style=flat-square&logo=nodedotjs&logoColor=white)](#开发)
 
-## 功能特性
+[安装](#安装) · [效果](#效果) · [覆盖范围](#覆盖范围) · [工作原理](#工作原理) · [文档](docs/README.md) · [FAQ](docs/FAQ.md) · [反馈](https://github.com/sutchan/fiverr-cn/issues)
 
-- **界面中文化**：页头、页脚、导航、分类、筛选器、排序、Gig 卡片、Gig 详情、卖家主页、登录页等稳定 UI。
-- **三态切换**：简体中文 / 繁體中文 / English，偏好保存在本地 `localStorage`。
-- **动态重译**：MutationObserver 监听 React 局部重渲染与异步加载，新出现的文案自动翻译。
-- **属性翻译**：`placeholder`、`title`、`aria-label`、`alt` 四类展示属性同步处理。
-- **可还原**：关闭翻译即恢复英文原文，不破坏页面结构与表单值。
-- **挑战页保护**：识别 PerimeterX 人机验证页后直接退出，不注入面板、不干扰验证。
-- **隐私优先**：`@grant none`，无网络请求、无遥测、无远程词典。
+</div>
+
+当前版本 **0.1.0**（词典 436 条 / 动态规则 49 条）
+
+Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
+
+## 效果
+
+首页注入脚本后，页头、主视觉、分类卡、页脚与控制面板均显示为中文；Gig 标题、评价正文等用户内容不动。
+
+![Fiverr 首页中文界面](docs/assets/homepage-zh.png)
+
+<details>
+<summary>面板细节</summary>
+
+![控制面板](docs/assets/panel.png)
+
+</details>
+
+## 为什么用它
+
+- **只翻界面，不翻内容**：Gig 标题、描述、评价、卖家简介保持英文，避免把商业信息翻错。
+- **不联网**：`@grant none`，无 `fetch` / `XHR` / WebSocket，页面内容不出浏览器。
+- **可还原**：关闭开关即恢复英文原文，不破坏 React 结构与表单值。
+- **跟随动态页面**：MutationObserver 监听重渲染与异步加载，筛选、排序、切换分类后新增文案会自动重译。
+
+## 功能
+
+| 能力 | 说明 |
+|------|------|
+| 实时中文化 | 页头、导航、分类、筛选、排序、Gig 卡片、详情、卖家页、登录页等稳定 UI |
+| 三态切换 | 简体中文 / 繁體中文 / English，偏好写入 `localStorage` |
+| 动态跟随 | React 局部重渲染、异步加载、无限滚动新增节点自动翻译 |
+| 属性翻译 | `placeholder`、`title`、`aria-label`、`alt` 四类展示属性 |
+| 面板控制 | 开关、切换语言、收起为胶囊、拖动位置并记忆 |
+| 安全边界 | 跳过输入框、下拉框、代码块、可编辑区域、脚本样式与面板自身 |
+| 挑战页保护 | 识别 PerimeterX 人机验证页后退出，不注入面板、不干扰验证 |
 
 ## 安装
 
-1. 安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox）。
-2. 打开 Tampermonkey 管理面板 →「添加新脚本」。
-3. 粘贴 `dist/fiverr-cn.user.js` 的全部内容并保存；或直接把该文件拖入浏览器。
-4. 打开 <https://www.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+> 仓库目前为 **私有**，`raw.githubusercontent.com` 直链需要登录，推荐下载后安装。
 
-> 从源码构建：`npm install && npm run build`，产物在 `dist/fiverr-cn.user.js`。
+**方式一：下载安装（推荐）**
+
+1. 安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox）。
+2. 打开 [`dist/fiverr-cn.user.js`](dist/fiverr-cn.user.js)，点击右上角 **Download raw file**。
+3. 打开 Tampermonkey 管理面板 →「添加新脚本」，粘贴文件全部内容并保存。
+4. 访问 <https://www.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+
+**方式二：从源码构建**
+
+```bash
+git clone https://github.com/sutchan/fiverr-cn.git
+cd fiverr-cn
+npm ci
+npm run build
+```
+
+产物在 `dist/fiverr-cn.user.js`，拖入浏览器或粘贴到 Tampermonkey 即可。
 
 ## 使用
 
-- 面板开关：开启 / 关闭翻译。
-- 语言按钮：`简中` / `繁中` / `EN`。
-- 拖动面板标题可移动位置；「−」收起面板。
-- 设置保存在 `fiverr-cn:settings`，清除站点数据会恢复默认。
+| 操作 | 说明 |
+|------|------|
+| 开关 | 关闭后恢复当前英文原文；再次开启按当前语言重译 |
+| 简中 / 繁中 / EN | 切换目标语言；`EN` 等同关闭翻译并还原原文 |
+| 收起 / 展开 | 收起为「Fiverr 中译」小胶囊，不遮挡页面 |
+| 拖动 | 按住面板标题栏拖动，位置自动记忆并限制在视口内 |
+
+设置保存在 `fiverr-cn:settings`，清除站点数据会恢复默认。
 
 ## 覆盖范围
 
 | 页面 | 状态 | 说明 |
 |------|------|------|
-| 首页 | ✅ 已覆盖 | 页头、主视觉、分类卡、推荐、FAQ、页脚 |
-| 分类 / 搜索列表 | ✅ 已覆盖 | 筛选、排序、Gig 卡片、结果数、分页 |
-| Gig 详情 | ✅ 已覆盖 | 套餐、交付、评价区、卖家卡片、推荐位 |
-| 卖家主页 | ✅ 已覆盖 | 资料、技能、作品集、评价、联系方式 |
-| 登录页 | ✅ 已覆盖 | 登录 / 注册入口、第三方登录、条款提示 |
+| 首页 | ✅ 已实测 | 页头、主视觉、分类卡、FAQ、页脚、面板 |
+| 分类 / 搜索列表 | ✅ 已实现 | 筛选、排序、结果数、Gig 卡片、分页；待最终实页回归 |
+| Gig 详情 | ✅ 已实现 | 套餐、交付、评价区、卖家卡片、FAQ；待最终实页回归 |
+| 卖家主页 | ✅ 已实现 | 资料、技能、作品集、评价；待最终实页回归 |
+| 登录页 | ✅ 已实现 | 登录 / 注册入口、第三方登录、条款提示；待最终实页回归 |
 | 人机验证页 | ⏸ 主动跳过 | 不翻译、不注入，避免干扰验证 |
 | 登录后工作台 | ⏳ 待覆盖 | 订单、收件箱、设置 |
 | 卖家后台 | ⏳ 待覆盖 | 经营分析、Gig 管理 |
 
 **不翻译**：Gig 标题与描述、评价正文、卖家简介等用户生成内容；金额、评分、评价数、结果数保持原样。
 
-## 翻译策略
+## 工作原理
+
+```mermaid
+flowchart LR
+  A[页面加载] --> B{PerimeterX 挑战页?}
+  B -- 是 --> X[退出，不注入]
+  B -- 否 --> C[加载词典与本地偏好]
+  C --> D[挂载控制面板]
+  D --> E[扫描文本节点与展示属性]
+  E --> F[精确词条 → 正则规则 → 保留原文]
+  F --> G[写入 textContent / 属性]
+  G --> H[MutationObserver 监听 React 重渲染]
+  H --> E
+```
 
 1. **精确词条**：稳定 UI 文案按页面域拆分到 `src/dict/*.js`，大小写不敏感，查询前统一弯引号、不换行空格与零宽字符。
 2. **正则规则**：带数字、日期、复数、动态计数的文案走 `src/dict/patterns.js`，规则不使用 `g` / `y`，避免 `lastIndex` 状态污染。
 3. **长文本保护**：超过 1500 字符的节点跳过，避免把整段营销文案误当 UI。
-4. **动态监听**：160ms 防抖，body 被替换时自动重新挂载。
+4. **动态监听**：160ms 防抖，`body` 被替换时自动重新挂载。
 5. **安全写入**：只改 `textContent` / 展示属性，不使用 `innerHTML`、`eval`、`new Function`。
 
-## 隐私与权限
+## 隐私与安全
 
 - `@grant none`：不申请任何油猴特权 API。
 - 无 `fetch` / `XMLHttpRequest` / WebSocket：页面内容不出浏览器。
 - 仅使用 `localStorage` 保存语言与开关偏好。
 - 不读取、不提交登录凭据、订单与支付信息。
+- 不绕过登录、人机验证、付费墙或地区限制。
 
 详见 [SECURITY.md](SECURITY.md)。
 
 ## 开发
 
-环境要求：Node.js 22+、npm 10+。
+环境要求：Node.js 22.x、npm ≥ 10。
 
 ```bash
-npm install
-npm run build       # 合并 src/ 生成 dist/fiverr-cn.user.js
-npm run check       # 语法 / 规范 / 词典 / 版本门禁
-npm run test:dom    # jsdom 回归
-npm run version:sync
-npm run version:check
+npm ci
+npm run build        # 合并 src/ 生成 dist/fiverr-cn.user.js
+npm run check        # 语法 / 行数 / 词典 / 术语 / 版本 / 抽样
+npm run test:dom     # jsdom 回归：动态重译、还原、语言切换、面板隔离
+npm test             # check + dom-test
 ```
 
-目录结构：
+发布前同时运行 `npm run build`，确保 `dist/` 与源码一致。CI 配置见 [`.github/workflows/check.yml`](.github/workflows/check.yml)。
+
+## 目录
 
 ```text
-src/
-  core/       配置、词典容器、翻译引擎
-  dict/       按页面域拆分的词条与规则
-  scan/       文本节点与属性扫描、MutationObserver
-  panel/      控制面板、样式、拖动、偏好存储
-  main.js     启动编排与挑战页识别
-scripts/      构建、校验、版本、抽样、DOM 回归、采集
-docs/         分析、规范、架构、术语、开发、测试、发布等文档
-dist/         构建产物（入库）
+VERSION                   版本号唯一来源
+src/main.js               主入口：验证页识别 + 面板 + 扫描器
+src/core/                 配置、词典容器、翻译引擎
+src/dict/                 按页面域拆分的词条与动态规则
+src/scan/                 文本节点、展示属性扫描与 MutationObserver
+src/panel/                控制面板、样式、拖动、偏好存储
+scripts/                  构建、校验、版本、抽样、DOM 回归、采集
+docs/                     分析、规范、架构、术语、开发、测试、发布等文档
+dist/fiverr-cn.user.js    构建产物（入库）
 ```
 
 ## 文档
 
-完整文档索引见 [docs/README.md](docs/README.md)。建议阅读顺序：
+完整索引见 [docs/README.md](docs/README.md)。建议阅读顺序：
 
 1. [docs/分析报告.md](docs/分析报告.md) — 目标站点与翻译边界
 2. [docs/项目规范.md](docs/项目规范.md) — 约束性纲领
 3. [docs/架构设计.md](docs/架构设计.md) — 模块与数据流
-4. [docs/术语表.md](docs/术语表.md) — 译名权威
+4. [docs/术语表.md](docs/术语表.md) — 译名权威与不译清单
 5. [docs/开发指南.md](docs/开发指南.md) — 本地开发与调试
 6. [docs/测试与质量门禁.md](docs/测试与质量门禁.md) — 验收标准
-
-## 版本与发布
-
-版本号唯一来源为根目录 `VERSION`。发布流程见 [docs/发布流程.md](docs/发布流程.md)；变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 已知限制
 
@@ -124,3 +189,7 @@ dist/         构建产物（入库）
 ## 致谢
 
 架构参考 [Vercel-cn](https://github.com/sutchan/vercel-cn) 的模块拆分、构建与质量门禁实践。
+
+---
+
+> 本项目为个人学习与使用的中文界面辅助工具，与 Fiverr International Ltd. 无隶属关系。Fiverr 名称与界面文案版权归其权利人所有。

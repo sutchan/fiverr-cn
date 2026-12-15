@@ -1,0 +1,33 @@
+/**
+ * 模块清单（唯一来源）：build.mjs、check.mjs、dom-test.mjs 共用，避免顺序漂移
+ * path: scripts/modules.mjs
+ *
+ * 数组顺序即合并顺序：core/config → core/dictionary → 词典子模块 → core/translator
+ * → scan 扫描 → panel 面板 → main 入口。
+ * 键为相对 src/ 的模块路径（不带 .js 后缀）：
+ *   core/   配置、词典聚合器、翻译引擎
+ *   dict/   业务域词条与动态规则
+ *   scan/   DOM 扫描与属性通道
+ *   panel/  控制面板
+ */
+export const MODULES = [
+  'core/config',
+  'core/dictionary',
+  'dict/nav',
+  'dict/categories',
+  'dict/home',
+  'dict/listing',
+  'dict/gig',
+  'dict/profile',
+  'dict/auth',
+  'dict/common',
+  'dict/patterns',
+  'core/translator',
+  'scan/scanner',
+  'scan/scanner-attrs',
+  'panel/panel-store',
+  'panel/panel-style',
+  'panel/panel-move',
+  'panel/panel',
+  'main',
+];
