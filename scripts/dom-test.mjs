@@ -25,6 +25,7 @@ const dom = new JSDOM(
     <input id="i" placeholder="Search for any service" title="Search reviews" aria-label="Sidebar menu">
     <img id="img" alt="Vetted Pro">
     <input id="pad" placeholder="  Search for any service  ">
+    <p id="cta">Are you a <span style="font-style: italic">freelancer</span> looking for work?</p>
     <div data-fc-skip><p id="skip">2 months ago</p></div>
   </body>`,
   { url: 'https://www.fiverr.com/', pretendToBeVisual: true, runScripts: 'outside-only' }
@@ -49,6 +50,7 @@ const input = window.document.querySelector('#i');
 const img = window.document.querySelector('#img');
 const pad = window.document.querySelector('#pad');
 const skip = window.document.querySelector('#skip');
+const cta = window.document.querySelector('#cta');
 
 assert.equal(text.textContent, '2 个月前');
 assert.equal(date.textContent, '2018年8月加入');
@@ -62,6 +64,9 @@ assert.equal(input.getAttribute('aria-label'), '侧边菜单');
 assert.equal(img.getAttribute('alt'), '认证 Pro');
 // 属性首尾空白保真（scanner-attrs 只替换正文，前后空格必须原样保留）
 assert.equal(pad.getAttribute('placeholder'), '  搜索任意服务  ');
+
+// 行内标签拆开的句子：整块匹配后不得残留半句中文
+assert.equal(cta.textContent, '你是自由职业者，正在寻找工作机会吗？');
 
 // 原生 select：select 本体跳过，option 文案参与翻译
 const opt = window.document.querySelector('#s').options[0];
@@ -90,6 +95,9 @@ assert.equal(img.getAttribute('alt'), 'Vetted Pro');
 // 还原必须拿回带首尾空格的原始串，而不是 trim 后的值
 assert.equal(pad.getAttribute('placeholder'), '  Search for any service  ');
 assert.equal(skip.textContent, '2 months ago');
+// 整块替换过的句子要还原原始结构（行内标签仍在）
+assert.equal(cta.textContent.replace(/\s+/g, ' ').trim(), 'Are you a freelancer looking for work?');
+assert.ok(cta.querySelector('span'), '还原后行内标签应保留');
 
 // 切换繁体：重新翻译为繁体用词
 ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
@@ -101,6 +109,7 @@ assert.equal(input.getAttribute('aria-label'), '側邊選單');
 assert.equal(img.getAttribute('alt'), '認證 Pro');
 assert.equal(pad.getAttribute('placeholder'), '  搜尋任意服務  ');
 assert.equal(skip.textContent, '2 months ago');
+assert.equal(cta.textContent, '你是自由工作者，正在尋找工作機會嗎？');
 
 ns.scanner.stop();
 
@@ -118,6 +127,8 @@ for (const id of [
   'fiverr-cn-panel-lang-zh-cn',
   'fiverr-cn-panel-lang-en',
   'fiverr-cn-panel-note',
+  'fiverr-cn-panel-footer',
+  'fiverr-cn-panel-version',
 ]) {
   assert.ok(window.document.getElementById(id), '缺少语义化 ID: ' + id);
 }

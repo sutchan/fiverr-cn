@@ -107,5 +107,20 @@
       'zh-CN': '通过捐款、员工志愿服务，以及帮助公益组织善用自由职业人才，Fiverr 致力于放大正向影响。',
       'zh-TW': '透過捐款、員工志願服務，以及幫助公益組織善用自由工作人才，Fiverr 致力於放大正向影響。',
     },
+    'Our catalog is suitable for any project budget and helps you to quickly find the perfect freelancer who has the right skills for the job.': {
+      'zh-CN': '我们的服务目录适配各种项目预算，帮你快速找到技能匹配的合适自由职业者。',
+      'zh-TW': '我們的服務目錄適配各種專案預算，幫你快速找到技能匹配的合適自由工作者。',
+    },
+    // 页面底部两块招募横幅：原文用行内标签强调中间的名词，整句由 scanner-inline 整块匹配
+    'Are you a freelancer looking for work?': {
+      'zh-CN': '你是自由职业者，正在寻找工作机会吗？',
+      'zh-TW': '你是自由工作者，正在尋找工作機會嗎？',
+    },
+    'Are you a business needing help on a project?': {
+      'zh-CN': '你是企业，正在为某个项目寻找帮手吗？',
+      'zh-TW': '你是企業，正在為某個專案尋找幫手嗎？',
+    },
+    'Sign up today': { 'zh-CN': '立即注册', 'zh-TW': '立即註冊' },
+    Community: { 'zh-CN': '社区', 'zh-TW': '社群' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

@@ -60,6 +60,7 @@ export const MODULES = [
   'dict/checkout',
   'dict/patterns',
   'core/translator',
+  'scan/scanner-inline',
   'scan/scanner',
   'scan/scanner-attrs',
   'scan/scanner-observer',

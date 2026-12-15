@@ -2,6 +2,23 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.11] - 2026-12-15
+
+### 新增
+
+- 新增 `src/scan/scanner-inline.js`：句子被行内标签（`span/strong/em` 等）拆成多段时，按「最近的非行内祖先」整块拼接文案查表，命中后整块替换。此前 `/about-us` 底部的 `Are you a freelancer looking for work?` 只会翻出中间那个单词，显示成「Are you a 自由职业者 looking for work?」。
+  - 只处理不含 `a/button/input/select/textarea/label/[role=button]` 的短块（≤300 字符），避免拆掉可点击区域；
+  - 原文结构以克隆子节点保存，关闭开关或切语言时用 `replaceChildren` 原样插回（不使用 innerHTML）。
+- `src/dict/about-us.js` 补 5 条：两块底部招募横幅整句、`Sign up today`、页脚快速链接 `Community`、`Our catalog is suitable for any project budget…`。
+
+### 修复
+
+- `translateSubtree` 改为「先收集、后翻译」：整块替换会在遍历途中摘除节点，原来的边走边改会让 `TreeWalker` 停在已脱离的子树上，导致该块之后的整页文本漏译。
+
+### 变更
+
+- 词典 1894 条 / 102 规则 / 59 模块；产物 301,453 字节（294.4 KB）。
+
 ## [0.2.10] - 2026-12-15
 
 ### 新增

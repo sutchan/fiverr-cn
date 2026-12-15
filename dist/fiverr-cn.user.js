@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.10
+// @version      0.2.11
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -34,7 +34,7 @@
 ((ns) => {
   'use strict';
   ns.config = {
-    VERSION: '0.2.10',
+    VERSION: '0.2.11',
     LANGUAGES: [
       { code: 'zh-CN', label: '简中', name: '简体中文' },
       { code: 'zh-TW', label: '繁中', name: '繁體中文' },
@@ -3167,6 +3167,20 @@
       'zh-CN': '通过捐款、员工志愿服务，以及帮助公益组织善用自由职业人才，Fiverr 致力于放大正向影响。',
       'zh-TW': '透過捐款、員工志願服務，以及幫助公益組織善用自由工作人才，Fiverr 致力於放大正向影響。',
     },
+    'Our catalog is suitable for any project budget and helps you to quickly find the perfect freelancer who has the right skills for the job.': {
+      'zh-CN': '我们的服务目录适配各种项目预算，帮你快速找到技能匹配的合适自由职业者。',
+      'zh-TW': '我們的服務目錄適配各種專案預算，幫你快速找到技能匹配的合適自由工作者。',
+    },
+    'Are you a freelancer looking for work?': {
+      'zh-CN': '你是自由职业者，正在寻找工作机会吗？',
+      'zh-TW': '你是自由工作者，正在尋找工作機會嗎？',
+    },
+    'Are you a business needing help on a project?': {
+      'zh-CN': '你是企业，正在为某个项目寻找帮手吗？',
+      'zh-TW': '你是企業，正在為某個專案尋找幫手嗎？',
+    },
+    'Sign up today': { 'zh-CN': '立即注册', 'zh-TW': '立即註冊' },
+    Community: { 'zh-CN': '社区', 'zh-TW': '社群' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -3717,6 +3731,51 @@
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
   'use strict';
+  const INLINE_TAGS = new Set([
+    'SPAN',
+    'STRONG',
+    'B',
+    'EM',
+    'I',
+    'U',
+    'SMALL',
+    'MARK',
+    'SUP',
+    'SUB',
+    'FONT',
+    'BR',
+  ]);
+  const MAX_BLOCK_TEXT = 300;
+  const records = new Map(); // block -> { html, out }，用于关闭开关时还原原始结构
+  function textOf(block) {
+    return (block.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function hostOf(node) {
+    let block = node.parentElement;
+    if (!block) return null;
+    while (block && INLINE_TAGS.has(block.tagName)) block = block.parentElement;
+    if (!block || block === document.body || block === document.documentElement) return null;
+    if (block.childNodes.length < 2) return null; // 单节点块由常规逐节点通道处理
+    if (block.querySelector('a,button,input,select,textarea,label,[role="button"]')) return null;
+    const text = textOf(block);
+    if (!text || text.length > MAX_BLOCK_TEXT) return null;
+    return block;
+  }
+  function apply(block, translated) {
+    const nodes = Array.from(block.childNodes, (child) => child.cloneNode(true));
+    records.set(block, { nodes, out: translated });
+    block.textContent = translated;
+  }
+  function restore() {
+    for (const [block, rec] of records) {
+      if (block.isConnected && textOf(block) === rec.out) block.replaceChildren(...rec.nodes);
+    }
+    records.clear();
+  }
+  ns.scannerInline = { textOf, hostOf, apply, restore, MAX_BLOCK_TEXT };
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
   let skipSelector = ''; // 惰性拼接并缓存，避免每个文本节点重复 join
   let skipSelectorNoSelect = ''; // 同上，但排除 select（供 option 文案例外使用）
@@ -3763,6 +3822,17 @@
       const idx = original.indexOf(trimmed);
       const leading = original.slice(0, idx);
       const trailing = original.slice(idx + trimmed.length);
+      const block = ns.scannerInline.hostOf(node);
+      if (block) {
+        const blockText = ns.scannerInline.textOf(block);
+        if (blockText !== trimmed) {
+          const blockOut = ns.translator.translate(blockText, ns.scanner.lang);
+          if (blockOut !== null && blockOut !== blockText) {
+            ns.scannerInline.apply(block, blockOut);
+            return;
+          }
+        }
+      }
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);
       if (translated === null || translated === trimmed) return;
       const output = leading + translated + trailing;
@@ -3787,8 +3857,10 @@
             ? NodeFilter.FILTER_ACCEPT
             : NodeFilter.FILTER_REJECT,
       });
+      const nodes = [];
       let node;
-      while ((node = walker.nextNode())) ns.scanner.translateNode(node);
+      while ((node = walker.nextNode())) nodes.push(node);
+      for (const item of nodes) ns.scanner.translateNode(item);
     },
     restoreSubtree(root) {
       if (!root) return;
@@ -3803,6 +3875,7 @@
     },
     restoreAll() {
       if (!document.body) return;
+      ns.scannerInline.restore(); // 先还原被整块替换的行内拆分句子
       ns.scanner.restoreSubtree(document.body);
       ns.scanner.restoreAttrs(document.body);
     },

@@ -65,6 +65,20 @@
       const idx = original.indexOf(trimmed);
       const leading = original.slice(0, idx);
       const trailing = original.slice(idx + trimmed.length);
+
+      // 句子被行内标签拆开时先整体查表（整块命中则不再逐词翻译，避免半句中文）
+      const block = ns.scannerInline.hostOf(node);
+      if (block) {
+        const blockText = ns.scannerInline.textOf(block);
+        if (blockText !== trimmed) {
+          const blockOut = ns.translator.translate(blockText, ns.scanner.lang);
+          if (blockOut !== null && blockOut !== blockText) {
+            ns.scannerInline.apply(block, blockOut);
+            return;
+          }
+        }
+      }
+
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);
       if (translated === null || translated === trimmed) return;
       const output = leading + translated + trailing;
@@ -93,8 +107,11 @@
             ? NodeFilter.FILTER_ACCEPT
             : NodeFilter.FILTER_REJECT,
       });
+      // 先收集再翻译：整块替换会摘除节点，边走边改会让 walker 停在已脱离的子树上
+      const nodes = [];
       let node;
-      while ((node = walker.nextNode())) ns.scanner.translateNode(node);
+      while ((node = walker.nextNode())) nodes.push(node);
+      for (const item of nodes) ns.scanner.translateNode(item);
     },
 
     // 还原整棵子树
@@ -113,6 +130,7 @@
     },
     restoreAll() {
       if (!document.body) return;
+      ns.scannerInline.restore(); // 先还原被整块替换的行内拆分句子
       ns.scanner.restoreSubtree(document.body);
       ns.scanner.restoreAttrs(document.body);
     },
