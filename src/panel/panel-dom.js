@@ -88,8 +88,20 @@
       'data-fc-role': 'privacy-note',
       text: '本地词典翻译 · 不上传数据',
     });
+    // 版本角标固定在面板底部右侧，便于用户与问题反馈确认正在运行的版本
+    const version = el('span', CSS.version, {
+      id: ID.version,
+      'data-fc-role': 'version',
+      title: `当前版本 ${ns.config.VERSION}`,
+      text: `v${ns.config.VERSION}`,
+    });
+    const footer = el('div', CSS.footer, {
+      id: ID.footer,
+      'data-fc-role': 'panel-footer',
+    });
+    footer.append(note, version);
 
-    host.append(head, langGroup, note);
+    host.append(head, langGroup, footer);
     ns.panel._ui = {
       host,
       head,
@@ -101,7 +113,9 @@
       track,
       knob,
       langGroup,
+      footer,
       note,
+      version,
     };
     document.body.appendChild(host);
 

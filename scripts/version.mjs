@@ -67,16 +67,21 @@ async function collectVersionSlots() {
   const lock = await readJson(LOCK_FILE);
   const bundle = await readFile(BUNDLE_FILE, 'utf8').catch(() => '');
   const bundleMatch = bundle.match(/^\/\/ @version\s+(\S+)/m);
+  // 构建产物里的运行时版本常量（面板角标），由 build 从 VERSION 注入
+  const bundleRuntimeMatch = bundle.match(/VERSION:\s*'([^']+)'/);
   const readme = await readFile(join(root, 'README.md'), 'utf8').catch(() => '');
   const tasks = await readFile(join(root, 'docs', 'tasks.md'), 'utf8').catch(() => '');
 
   return {
     version,
+    // 构建占位符未替换说明 dist 未重新构建，属硬错误
+    placeholderLeft: bundle.includes('__FC_VERSION__'),
     slots: [
       ['package.json#version', pkg.version],
       ['package-lock.json#version', lock.version],
       ['package-lock.json#packages[""]', lock.packages?.['']?.version],
       ['dist/fiverr-cn.user.js#@version', bundleMatch?.[1]],
+      ['dist/fiverr-cn.user.js#runtime VERSION', bundleRuntimeMatch?.[1]],
       ['README.md#当前版本', readme.match(README_CURRENT_RE)?.[1]],
       ['docs/tasks.md#当前版本', tasks.match(TASKS_CURRENT_RE)?.[1]],
     ],
@@ -84,8 +89,11 @@ async function collectVersionSlots() {
 }
 
 async function checkVersionConsistency() {
-  const { version, slots } = await collectVersionSlots();
+  const { version, slots, placeholderLeft } = await collectVersionSlots();
   const errors = [];
+  if (placeholderLeft) {
+    errors.push('dist/fiverr-cn.user.js 仍含版本占位符 __FC_VERSION__，请重新执行 npm run build');
+  }
   for (const [name, actual] of slots) {
     if (actual !== version) {
       errors.push(`${name} = ${actual || '(缺失)'} 与 VERSION ${version} 不一致`);

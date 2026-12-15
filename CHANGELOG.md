@@ -2,6 +2,23 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.10] - 2026-12-15
+
+### 新增
+
+- 面板底部右下角新增版本角标（`v0.2.10`），鼠标悬停显示「当前版本 0.2.10」，收起面板时随之隐藏。
+- 版本号注入通道：`src/core/config.js` 新增占位常量 `VERSION: '__FC_VERSION__'`，`npm run build` 时由 `scripts/build.mjs` 替换为根目录 `VERSION`，运行时可读、零网络请求。
+- `scripts/version.mjs` 新增第 7 个受管槽位「构建产物运行时 VERSION」，并新增占位符残留硬校验（dist 未重建时直接报错）。
+
+### 变更
+
+- `src/panel/panel-dom.js` 把说明文字与版本角标包进底部 `footer` 行（`fiverr-cn-panel-footer` / `fiverr-cn-panel-version`），`src/panel/panel.js` 的收起逻辑同步隐藏该行。
+- 词典 1889 条 / 102 规则 / 58 模块；产物 298,426 字节（291.4 KB）。
+
+### 修复
+
+- 面板展开态宽度此前被 `_applyUi` 写成空字符串而丢失，固定宽度 236px 实际从未生效（面板靠内容自适应，底部说明行一旦变长就会被挤压）；改为写回 `CSS.hostWidth`。
+
 ## [0.2.9] - 2026-12-15
 
 ### 新增

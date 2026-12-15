@@ -14,6 +14,9 @@ import { readVersionFile } from './version.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+// 源码里的版本占位符：构建时替换成根目录 VERSION，供面板角标展示
+const VERSION_PLACEHOLDER = '__FC_VERSION__';
+
 // 生成脚本头（@version 来自根目录 VERSION）
 function header(version) {
   return `// ==UserScript==
@@ -108,6 +111,9 @@ async function main() {
     bundle += compact(await readFile(join(root, 'src', mod + '.js'), 'utf8'));
     bundle += '\n';
   }
+
+  // 把源码里的版本占位符替换成真实版本，供面板角标等运行时展示使用
+  bundle = bundle.replaceAll(VERSION_PLACEHOLDER, version);
 
   const outDir = join(root, 'dist');
   await mkdir(outDir, { recursive: true });

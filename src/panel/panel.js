@@ -76,10 +76,12 @@
       ui.status.textContent = s.enabled ? '开启' : '关闭';
       ui.status.style.color = s.enabled ? '#ededed' : '#8f8f8f';
 
-      // 收起：隐藏语言组、说明与状态文字，标题缩为「Fiverr 中译」，宽度自适应
+      // 收起：隐藏语言组、底部说明与版本角标，标题缩为「Fiverr 中译」，宽度自适应
       const collapsed = !!s.collapsed;
       ui.langGroup.style.display = collapsed ? 'none' : 'flex';
+      ui.footer.style.display = collapsed ? 'none' : 'flex';
       ui.note.style.display = collapsed ? 'none' : 'block';
+      ui.version.style.display = collapsed ? 'none' : 'inline';
       ui.status.style.display = collapsed ? 'none' : 'inline';
       ui.title.textContent = collapsed ? 'Fiverr 中译' : 'Fiverr 中文翻译';
       ui.collapse.textContent = collapsed ? '+' : '−';
@@ -87,7 +89,7 @@
       const label = collapsed ? '展开面板' : '收起面板';
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);
-      ui.host.style.width = collapsed ? 'auto' : ''; // 展开时回落到 CSS 宽度
+      ui.host.style.width = collapsed ? 'auto' : CSS.hostWidth; // 展开时写回固定宽度
       ns.panelMove.clamp(ui.host);
 
       ns.panel._renderLangButtons(s.lang);

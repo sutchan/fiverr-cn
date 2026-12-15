@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.9
+// @version      0.2.10
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -34,6 +34,7 @@
 ((ns) => {
   'use strict';
   ns.config = {
+    VERSION: '0.2.10',
     LANGUAGES: [
       { code: 'zh-CN', label: '简中', name: '简体中文' },
       { code: 'zh-TW', label: '繁中', name: '繁體中文' },
@@ -4024,8 +4025,10 @@
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
   'use strict';
+  const HOST_WIDTH = '236px';
   ns.panelStyle = {
-    host: 'position:fixed;right:16px;bottom:16px;box-sizing:border-box;width:236px;max-width:calc(100vw - 16px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#e8e8e8;background:#111;border:1px solid #2c2c2c;border-radius:12px;box-shadow:0 10px 32px rgba(0,0,0,.42);padding:10px 10px 11px;display:flex;flex-direction:column;gap:9px',
+    host: `position:fixed;right:16px;bottom:16px;box-sizing:border-box;width:${HOST_WIDTH};max-width:calc(100vw - 16px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#e8e8e8;background:#111;border:1px solid #2c2c2c;border-radius:12px;box-shadow:0 10px 32px rgba(0,0,0,.42);padding:10px 10px 11px;display:flex;flex-direction:column;gap:9px`,
+    hostWidth: HOST_WIDTH,
     head: 'display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:grab;user-select:none;touch-action:none',
     title: 'font-weight:600;font-size:12px;letter-spacing:.2px;white-space:nowrap',
     controls: 'display:flex;align-items:center;gap:7px',
@@ -4037,7 +4040,9 @@
     toggle: 'position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer',
     langGroup: 'display:flex;gap:2px;padding:2px;background:#1a1a1a;border:1px solid #2a2a2a;border-radius:8px',
     langBtn: 'flex:1 1 0;min-width:0;padding:6px 4px;border:0;border-radius:6px;background:transparent;color:#a3a3a3;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease',
-    note: 'font-size:10px;line-height:1.4;color:#6f6f6f;text-align:center',
+    footer: 'display:flex;align-items:baseline;gap:6px',
+    note: 'flex:1 1 auto;min-width:0;font-size:10px;line-height:1.4;color:#6f6f6f;text-align:center',
+    version: 'flex:0 0 auto;font-size:9px;line-height:1.4;color:#4f4f4f;letter-spacing:.2px;user-select:text',
   };
   ns.panelIds = {
     head: 'fiverr-cn-panel-head',
@@ -4052,6 +4057,8 @@
     langGroup: 'fiverr-cn-panel-lang-group',
     langOption: 'fiverr-cn-panel-lang-',
     note: 'fiverr-cn-panel-note',
+    footer: 'fiverr-cn-panel-footer',
+    version: 'fiverr-cn-panel-version',
   };
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -4226,7 +4233,18 @@
       'data-fc-role': 'privacy-note',
       text: '本地词典翻译 · 不上传数据',
     });
-    host.append(head, langGroup, note);
+    const version = el('span', CSS.version, {
+      id: ID.version,
+      'data-fc-role': 'version',
+      title: `当前版本 ${ns.config.VERSION}`,
+      text: `v${ns.config.VERSION}`,
+    });
+    const footer = el('div', CSS.footer, {
+      id: ID.footer,
+      'data-fc-role': 'panel-footer',
+    });
+    footer.append(note, version);
+    host.append(head, langGroup, footer);
     ns.panel._ui = {
       host,
       head,
@@ -4238,7 +4256,9 @@
       track,
       knob,
       langGroup,
+      footer,
       note,
+      version,
     };
     document.body.appendChild(host);
     toggle.addEventListener('change', () => {
@@ -4313,7 +4333,9 @@
       ui.status.style.color = s.enabled ? '#ededed' : '#8f8f8f';
       const collapsed = !!s.collapsed;
       ui.langGroup.style.display = collapsed ? 'none' : 'flex';
+      ui.footer.style.display = collapsed ? 'none' : 'flex';
       ui.note.style.display = collapsed ? 'none' : 'block';
+      ui.version.style.display = collapsed ? 'none' : 'inline';
       ui.status.style.display = collapsed ? 'none' : 'inline';
       ui.title.textContent = collapsed ? 'Fiverr 中译' : 'Fiverr 中文翻译';
       ui.collapse.textContent = collapsed ? '+' : '−';
@@ -4321,7 +4343,7 @@
       const label = collapsed ? '展开面板' : '收起面板';
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);
-      ui.host.style.width = collapsed ? 'auto' : ''; // 展开时回落到 CSS 宽度
+      ui.host.style.width = collapsed ? 'auto' : CSS.hostWidth; // 展开时写回固定宽度
       ns.panelMove.clamp(ui.host);
       ns.panel._renderLangButtons(s.lang);
     },

@@ -7,6 +7,9 @@
   'use strict';
 
   ns.config = {
+    // 脚本版本：源码里是占位符，由 scripts/build.mjs 在构建时替换成根目录 VERSION
+    VERSION: '__FC_VERSION__',
+
     // 目标语言（顺序即语言优先级：简中 → 繁中 → 英文）
     LANGUAGES: [
       { code: 'zh-CN', label: '简中', name: '简体中文' },
