@@ -39,6 +39,7 @@ function header(version) {
 // @match        https://www.fiverr.com/*
 // @match        https://fiverr.com/*
 // @match        https://mira.fiverr.com/*
+// @match        https://pro.fiverr.com/*
 // @match        https://community.fiverr.com/*
 // @match        https://help.fiverr.com/*
 // @match        https://auth.fiverr.com/*

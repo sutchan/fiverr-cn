@@ -2,6 +2,21 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.12] - 2026-12-16
+
+### 新增
+
+- `@match` 增加 `https://pro.fiverr.com/*`：页脚 `Project Management Service`、`Expert Sourcing Service` 指向该域，已内置的 `pages-pro.js` / `pro-packages.js` 词条从此真正生效。
+- 整块匹配支持内联链接：块内 `<a>` 以 `{0}` / `{1}` 占位符参与拼接，译文用 `{0:文案}` 指定链接位置与文案，替换时复用原链接节点，**链接与点击区域保持可用**。
+  - 新增 `src/dict/mira.js` 三段含链接的 FAQ 答案（`Learn more in {0}`、`You can {0} anytime`、`Start with the {0}… {1}`）。
+  - `seller-levels-faq.js` 把「Eligible freelancers can **apply** to be Pro freelancers.」改为整句收录，链接文案由译文指定为**申请**；原先把句子拆成两段的兜底词条已撤除，`Apply` 在筛选器等按钮场景仍译「应用」。
+- 含链接的长句（≥60 字符）若未收录，整块保持原文，不再逐词译出半句中文。
+
+### 变更
+
+- 词典 1896 条 / 102 规则 / 59 模块；产物 306,122 字节（299.0 KB）。
+- 补齐 `v0.2.0`~`v0.2.5` 六个历史 Release（按历史提交打标签，自动发版流程补建）。
+
 ## [0.2.11] - 2026-12-15
 
 ### 新增

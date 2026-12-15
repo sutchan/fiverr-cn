@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.11
+// @version      0.2.12
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -18,6 +18,7 @@
 // @match        https://www.fiverr.com/*
 // @match        https://fiverr.com/*
 // @match        https://mira.fiverr.com/*
+// @match        https://pro.fiverr.com/*
 // @match        https://community.fiverr.com/*
 // @match        https://help.fiverr.com/*
 // @match        https://auth.fiverr.com/*
@@ -34,7 +35,7 @@
 ((ns) => {
   'use strict';
   ns.config = {
-    VERSION: '0.2.11',
+    VERSION: '0.2.12',
     LANGUAGES: [
       { code: 'zh-CN', label: '简中', name: '简体中文' },
       { code: 'zh-TW', label: '繁中', name: '繁體中文' },
@@ -1517,6 +1518,18 @@
       'zh-CN': 'Mira 不额外收费，只有在你正式聘用自由职业者时才需要付费。',
       'zh-TW': 'Mira 不額外收費，只有在你正式聘用自由工作者時才需要付費。',
     },
+    'You start by describing who you\'re looking for and what your business needs are, whether it\'s a one-time task or an ongoing role. Mira asks follow-up questions to understand the talent, goals, and requirements you have in mind, and builds a clear job description for you to review. Once you approve it, Mira reaches out to relevant talent, checks their interest, availability, and pricing, and brings you a shortlist of top talent. Learn more in {0}.': {
+      'zh-CN': '你先描述自己在找什么样的人、业务上需要什么——无论是一次性任务还是长期职位。Mira 会追问一些问题，弄清你设想的人才、目标与要求，并整理出一份清晰的职位描述供你确认。你通过后，Mira 会联系合适的人才，确认他们的意向、档期与报价，最后给你一份优秀人才名单。详情见{0:使用 Mira 寻找人才}。',
+      'zh-TW': '你先描述自己在找什麼樣的人、業務上需要什麼——無論是一次性任務還是長期職位。Mira 會追問一些問題，釐清你設想的人才、目標與要求，並整理出一份清楚的職位描述供你確認。你通過後，Mira 會聯繫合適的人才，確認他們的意願、檔期與報價，最後給你一份優秀人才名單。詳情見{0:使用 Mira 尋找人才}。',
+    },
+    'Mira shares your personal details with the talent on your shortlist, so they know who they\'re working with. You can {0} anytime, and see all your existing projects in one place.': {
+      'zh-CN': 'Mira 会把你的个人信息分享给名单上的人才，让他们知道在与谁合作。你可以随时{0:查看并编辑你的资料}，并在一处查看所有已有项目。',
+      'zh-TW': 'Mira 會把你的個人資訊分享給名單上的人才，讓他們知道在與誰合作。你可以隨時{0:查看並編輯你的資料}，並在一處檢視所有既有專案。',
+    },
+    'Start with the {0}. Still stuck? {1} and Fiverr\'s support team will help.': {
+      'zh-CN': '先看{0:Fiverr 帮助中心}。还是没解决？{1:提交请求}，Fiverr 支持团队会帮你。',
+      'zh-TW': '先看{0:Fiverr 幫助中心}。還是沒解決？{1:提交請求}，Fiverr 支援團隊會幫你。',
+    },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -2214,13 +2227,9 @@
       'zh-CN': '我的成功评分如何计算，怎样才能提升？',
       'zh-TW': '我的成功評分如何計算，怎樣才能提升？',
     },
-    'Eligible freelancers can': {
-      'zh-CN': '符合条件的自由职业者可以',
-      'zh-TW': '符合條件的自由工作者可以',
-    },
-    'to be Pro freelancers.': {
-      'zh-CN': '成为 Pro 自由职业者。',
-      'zh-TW': '成為 Pro 自由工作者。',
+    'Eligible freelancers can {0} to be Pro freelancers.': {
+      'zh-CN': '符合条件的自由职业者可以{0:申请}成为 Pro 自由职业者。',
+      'zh-TW': '符合條件的自由工作者可以{0:申請}成為 Pro 自由工作者。',
     },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
@@ -3731,7 +3740,7 @@
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
   'use strict';
-  const INLINE_TAGS = new Set([
+  const FORMAT_TAGS = new Set([
     'SPAN',
     'STRONG',
     'B',
@@ -3743,28 +3752,80 @@
     'SUP',
     'SUB',
     'FONT',
-    'BR',
   ]);
-  const MAX_BLOCK_TEXT = 300;
-  const records = new Map(); // block -> { html, out }，用于关闭开关时还原原始结构
+  const MARK_RE = /\{(\d+)(?::([^{}]*))?\}/g;
+  const MAX_BLOCK_TEXT = 800; // 整块文案上限（Mira 长段落约 460 字符）
+  const LINK_BLOCK_MIN_TEXT = 60; // 含链接长句的下限：未命中时整块跳过，不做逐节点翻译
+  const records = new Map(); // block -> { nodes, out }，用于关闭开关时还原原始结构
+  const written = new WeakSet(); // 由本模块写入的文本节点，不再参与逐节点翻译
   function textOf(block) {
     return (block.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function compose(block) {
+    const slots = [];
+    let key = '';
+    let ok = true;
+    const walk = (parent) => {
+      for (const child of parent.childNodes) {
+        if (child.nodeType === Node.TEXT_NODE) {
+          key += child.nodeValue;
+          continue;
+        }
+        if (child.nodeType !== Node.ELEMENT_NODE) continue;
+        const tag = child.tagName;
+        if (tag === 'A') {
+          key += `{${slots.length}}`;
+          slots.push(child);
+        } else if (tag === 'BR') {
+          key += ' ';
+        } else if (FORMAT_TAGS.has(tag)) {
+          walk(child);
+        } else {
+          ok = false;
+          return;
+        }
+        if (!ok) return;
+      }
+    };
+    walk(block);
+    if (!ok) return null;
+    return { key: key.replace(/\s+/g, ' ').trim(), slots };
   }
   function hostOf(node) {
     let block = node.parentElement;
     if (!block) return null;
-    while (block && INLINE_TAGS.has(block.tagName)) block = block.parentElement;
+    while (block && (FORMAT_TAGS.has(block.tagName) || block.tagName === 'A')) {
+      block = block.parentElement;
+    }
     if (!block || block === document.body || block === document.documentElement) return null;
     if (block.childNodes.length < 2) return null; // 单节点块由常规逐节点通道处理
-    if (block.querySelector('a,button,input,select,textarea,label,[role="button"]')) return null;
-    const text = textOf(block);
-    if (!text || text.length > MAX_BLOCK_TEXT) return null;
+    if (block.querySelector('button,input,select,textarea,label,[role="button"]')) return null;
     return block;
   }
-  function apply(block, translated) {
-    const nodes = Array.from(block.childNodes, (child) => child.cloneNode(true));
-    records.set(block, { nodes, out: translated });
-    block.textContent = translated;
+  function markWritten(block) {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) written.add(node);
+  }
+  function apply(block, template, slots) {
+    const names = Array.from(block.childNodes, (child) => child.cloneNode(true));
+    const parts = [];
+    let last = 0;
+    let m;
+    MARK_RE.lastIndex = 0;
+    while ((m = MARK_RE.exec(template))) {
+      if (m.index > last) parts.push(document.createTextNode(template.slice(last, m.index)));
+      const slot = slots[Number(m[1])];
+      if (slot) {
+        if (m[2] != null) slot.textContent = m[2]; // 模板可覆盖链接文案
+        parts.push(slot);
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < template.length) parts.push(document.createTextNode(template.slice(last)));
+    block.replaceChildren(...parts);
+    records.set(block, { nodes: names, out: textOf(block) });
+    markWritten(block);
   }
   function restore() {
     for (const [block, rec] of records) {
@@ -3772,7 +3833,16 @@
     }
     records.clear();
   }
-  ns.scannerInline = { textOf, hostOf, apply, restore, MAX_BLOCK_TEXT };
+  ns.scannerInline = {
+    textOf,
+    compose,
+    hostOf,
+    apply,
+    restore,
+    isWritten: (node) => written.has(node),
+    LINK_BLOCK_MIN_TEXT,
+    MAX_BLOCK_TEXT,
+  };
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
   'use strict';
@@ -3814,6 +3884,7 @@
     },
     translateNode(node) {
       if (!ns.scanner._isTranslatable(node)) return;
+      if (ns.scannerInline.isWritten(node)) return; // 整块写入的译文不再逐节点改写
       const original = node.nodeValue;
       const prev = ns.scanner.originals.get(node);
       if (prev && original === prev.out) return; // 仍是本脚本写入的译文，避免回环
@@ -3824,13 +3895,18 @@
       const trailing = original.slice(idx + trimmed.length);
       const block = ns.scannerInline.hostOf(node);
       if (block) {
-        const blockText = ns.scannerInline.textOf(block);
-        if (blockText !== trimmed) {
-          const blockOut = ns.translator.translate(blockText, ns.scanner.lang);
-          if (blockOut !== null && blockOut !== blockText) {
-            ns.scannerInline.apply(block, blockOut);
-            return;
+        const info = ns.scannerInline.compose(block);
+        if (info && info.key.length <= ns.scannerInline.MAX_BLOCK_TEXT) {
+          if (info.key !== trimmed) {
+            const blockOut = ns.translator.translate(info.key, ns.scanner.lang);
+            const marks = blockOut ? blockOut.match(/\{\d+(?::[^{}]*)?\}/g) || [] : [];
+            const keepsLinks = info.slots.length === 0 || marks.length === info.slots.length;
+            if (blockOut !== null && blockOut !== info.key && keepsLinks) {
+              ns.scannerInline.apply(block, blockOut, info.slots);
+              return;
+            }
           }
+          if (info.slots.length > 0 && info.key.length >= ns.scannerInline.LINK_BLOCK_MIN_TEXT) return;
         }
       }
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);

@@ -26,6 +26,8 @@ const dom = new JSDOM(
     <img id="img" alt="Vetted Pro">
     <input id="pad" placeholder="  Search for any service  ">
     <p id="cta">Are you a <span style="font-style: italic">freelancer</span> looking for work?</p>
+    <p id="linked">Eligible freelancers can <a href="#apply">apply</a> to be Pro freelancers.</p>
+    <p id="linked-raw">This sentence mentions a <a href="#raw">special</a> term but has no dictionary entry, so the whole block must stay untouched.</p>
     <div data-fc-skip><p id="skip">2 months ago</p></div>
   </body>`,
   { url: 'https://www.fiverr.com/', pretendToBeVisual: true, runScripts: 'outside-only' }
@@ -51,6 +53,9 @@ const img = window.document.querySelector('#img');
 const pad = window.document.querySelector('#pad');
 const skip = window.document.querySelector('#skip');
 const cta = window.document.querySelector('#cta');
+const linked = window.document.querySelector('#linked');
+const linkedRaw = window.document.querySelector('#linked-raw');
+const linkedRawText = linkedRaw.textContent.replace(/\s+/g, ' ').trim();
 
 assert.equal(text.textContent, '2 个月前');
 assert.equal(date.textContent, '2018年8月加入');
@@ -67,6 +72,13 @@ assert.equal(pad.getAttribute('placeholder'), '  搜索任意服务  ');
 
 // 行内标签拆开的句子：整块匹配后不得残留半句中文
 assert.equal(cta.textContent, '你是自由职业者，正在寻找工作机会吗？');
+
+// 含链接的整句：链接节点保留、文案由占位符指定
+assert.equal(linked.textContent, '符合条件的自由职业者可以申请成为 Pro 自由职业者。');
+assert.equal(linked.querySelector('a').textContent, '申请');
+assert.equal(linked.querySelector('a').getAttribute('href'), '#apply');
+// 含链接但未收录的长句：整块保持原文，绝不逐词译出半句
+assert.equal(linkedRaw.textContent.replace(/\s+/g, ' ').trim(), linkedRawText);
 
 // 原生 select：select 本体跳过，option 文案参与翻译
 const opt = window.document.querySelector('#s').options[0];
@@ -98,6 +110,8 @@ assert.equal(skip.textContent, '2 months ago');
 // 整块替换过的句子要还原原始结构（行内标签仍在）
 assert.equal(cta.textContent.replace(/\s+/g, ' ').trim(), 'Are you a freelancer looking for work?');
 assert.ok(cta.querySelector('span'), '还原后行内标签应保留');
+assert.equal(linked.textContent.replace(/\s+/g, ' ').trim(), 'Eligible freelancers can apply to be Pro freelancers.');
+assert.equal(linked.querySelector('a').textContent, 'apply');
 
 // 切换繁体：重新翻译为繁体用词
 ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
@@ -110,6 +124,7 @@ assert.equal(img.getAttribute('alt'), '認證 Pro');
 assert.equal(pad.getAttribute('placeholder'), '  搜尋任意服務  ');
 assert.equal(skip.textContent, '2 months ago');
 assert.equal(cta.textContent, '你是自由工作者，正在尋找工作機會嗎？');
+assert.equal(linked.textContent, '符合條件的自由工作者可以申請成為 Pro 自由工作者。');
 
 ns.scanner.stop();
 

@@ -68,7 +68,7 @@ Chrome、Edge、Firefox 等支持 Tampermonkey / Violentmonkey 的桌面浏览�
 
 ## 支持 `pro.fiverr.com` 吗？
 
-暂不支持 `pro.fiverr.com`。当前 `@match` 覆盖 `www.fiverr.com`、`fiverr.com` 与 `mira.fiverr.com`；`pro` 子域术语与结构差异待评估。
+支持。自 0.2.12 起 `@match` 覆盖 `www.fiverr.com`、`fiverr.com`、`mira.fiverr.com`、`pro.fiverr.com`、`community.fiverr.com`、`help.fiverr.com` 与 `auth.fiverr.com`。`pro` 子域的 Pro 方案、套餐对比与服务卡词条已内置，但受登录态限制，尚未完成实页注入回归。
 
 ## 登录后的订单 / 收件箱 / 卖家后台呢？
 

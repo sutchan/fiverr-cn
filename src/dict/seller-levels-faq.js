@@ -106,14 +106,10 @@
       'zh-TW': '我的成功評分如何計算，怎樣才能提升？',
     },
 
-    // apply 在句中是独立链接节点，先兜住两侧片段；动词替换待上下文改造
-    'Eligible freelancers can': {
-      'zh-CN': '符合条件的自由职业者可以',
-      'zh-TW': '符合條件的自由工作者可以',
-    },
-    'to be Pro freelancers.': {
-      'zh-CN': '成为 Pro 自由职业者。',
-      'zh-TW': '成為 Pro 自由工作者。',
+    // apply 在句中是独立链接节点：整句以占位符收录，链接文案由译文指定为「申请」
+    'Eligible freelancers can {0} to be Pro freelancers.': {
+      'zh-CN': '符合条件的自由职业者可以{0:申请}成为 Pro 自由职业者。',
+      'zh-TW': '符合條件的自由工作者可以{0:申請}成為 Pro 自由工作者。',
     },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

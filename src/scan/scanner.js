@@ -56,6 +56,7 @@
     // 翻译单个文本节点（保留首尾空白；页面改写同一节点时自动重译）
     translateNode(node) {
       if (!ns.scanner._isTranslatable(node)) return;
+      if (ns.scannerInline.isWritten(node)) return; // 整块写入的译文不再逐节点改写
       const original = node.nodeValue;
       const prev = ns.scanner.originals.get(node);
       if (prev && original === prev.out) return; // 仍是本脚本写入的译文，避免回环
@@ -69,13 +70,20 @@
       // 句子被行内标签拆开时先整体查表（整块命中则不再逐词翻译，避免半句中文）
       const block = ns.scannerInline.hostOf(node);
       if (block) {
-        const blockText = ns.scannerInline.textOf(block);
-        if (blockText !== trimmed) {
-          const blockOut = ns.translator.translate(blockText, ns.scanner.lang);
-          if (blockOut !== null && blockOut !== blockText) {
-            ns.scannerInline.apply(block, blockOut);
-            return;
+        const info = ns.scannerInline.compose(block);
+        if (info && info.key.length <= ns.scannerInline.MAX_BLOCK_TEXT) {
+          if (info.key !== trimmed) {
+            const blockOut = ns.translator.translate(info.key, ns.scanner.lang);
+            const marks = blockOut ? blockOut.match(/\{\d+(?::[^{}]*)?\}/g) || [] : [];
+            // 链接数必须与译文占位符数一致，否则宁可放弃也不丢链接
+            const keepsLinks = info.slots.length === 0 || marks.length === info.slots.length;
+            if (blockOut !== null && blockOut !== info.key && keepsLinks) {
+              ns.scannerInline.apply(block, blockOut, info.slots);
+              return;
+            }
           }
+          // 含链接的整句未命中：保持原文，避免逐词译出半句中文
+          if (info.slots.length > 0 && info.key.length >= ns.scannerInline.LINK_BLOCK_MIN_TEXT) return;
         }
       }
 
