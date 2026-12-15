@@ -40,4 +40,7 @@ export const SAMPLES = [
   ['Top Rated', 'zh-CN', '顶级'],
   ['Recommended for you', 'zh-CN', '为你推荐'],
   ['Turn your expertise', 'zh-TW', '把你的專業能力'],
+  ['Once you find someone who understands your business, you can keep working with them for as long as you want. No retainers or agency overhead. Just the right talent, whenever you need it.', 'zh-CN', '一旦找到了解你业务的人，你就可以想合作多久就合作多久。没有聘用定金，也没有代理机构的额外开销。需要时，就能找到合适的人才。'],
+  ['Not sure where to start? Check out', 'zh-CN', '不知道从哪里开始？查看'],
+  ['is there to help sort it out.', 'zh-TW', '會協助解決問題。'],
 ];
