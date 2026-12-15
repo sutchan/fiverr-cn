@@ -2,6 +2,13 @@
 
 > 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
 
+## v0.2.0
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-37 | 全量词典审查与错译修复（0.2.0） | 自查 1461 条词条：术语禁则、半角句号、NBSP/零宽、跨模块重复、简繁混排全部清零；修正 `Approved`→已批准、`Referrals`→推荐奖励、`tab.` 片段叠句；`core/translator.js` 增加句末句号回退（覆盖 169 条仅带句号版本词条），并补 `Selling on Fiverr is super easy` 抽样用例 | `npm run check` 通过；`test:dom`、`test:bundle` 通过；抽样用例由 `scripts/samples.mjs` 固化 |
+| T-38 | 社区站扩展与 Pro / 客服词条入库（0.2.0） | 新增 `community.fiverr.com` 的 `@match`（实体站点首次扩站）；新增 `community.js`、`pages-pro.js`、`pro-essential.js`、`support-chat.js` 四个子模块；补 `Create a Gig`、`Create an Intro video`；新增 `characters`、`Experience: N Years`、`Continue (…)` 三条规则 | `npm run check` 通过（1562 词条 / 95 规则 / 44 模块）；`npm test`、`version:check` 通过；产物 229,452 字节，脚本头 `@version 0.2.0` |
+
 ## 不升版（治理，2026-12-15）
 
 | 编号 | 任务 | 完成内容 | 验收证据 |

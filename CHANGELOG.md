@@ -2,6 +2,27 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.0] - 2026-12-15
+
+### 新增
+
+- 新增站点 `community.fiverr.com` 的 `@match`；新增 `src/dict/community.js`：社区首页 5 条标语、论坛排序标签（`Pinned` / `Hot` / `Question`）、`Community Member @ Fiverr`、5 个版块名与 6 个话题标签，以及资料页分享弹窗（`Share the expertise`、`Let people know about this freelancer.`、`Copy Link`）。帖子标题、正文、回复、用户名与职衔不入库。
+- 新增 `src/dict/pages-pro.js`：Fiverr Pro 寻源横幅与三步流程、`/cp/project-management` 落地页正文、9 条 FAQ 问题与 2 条报价/价格相关文案；客户证言与署名按 UGC 跳过。
+- 新增 `src/dict/pro-essential.js`：升级 Fiverr Pro Essential 弹窗标题、`Stay on Fiverr`、方案对比表（`Plan`、资格说明、`Skilled freelance talent`、退款说明、团队协作说明、付款方式与 `(Additional fees apply)`）。
+- 新增 `src/dict/support-chat.js`：客服聊天窗的登录验证提示、`Verify access`，以及 `Refresh`、`Minimize` 无障碍名。
+- 补 `Create a Gig` 与 `Create an Intro video`：站上两种写法并存，此前只收了 `Create a new Gig` / `Create Intro video`。
+- 新增 3 条动态规则：`^(\d+)\/(\d+) characters$`、`^Experience: (\d+) Years?$`、`^Continue \((.*)\)$`。
+
+### 变更
+
+- 修正错译：`Approved` 由「已认证」改为「已批准」，与 `Verified` / `certified` 区分；`Referrals` 由「推荐」改为「推荐奖励」，避免与 `Recommendations` 撞词；`tab.` 片段改为「标签页。」，避免与前文拼出重复动词。
+- 翻译引擎新增句末句号回退：词条按带句号收录、页面在标题与列表项省略标点时仍可命中，一次覆盖审查中发现的 169 条「只有带句号版本」词条；仍在命中失败时只回退一次，不连锁匹配。
+- 词典增至 1562 条、动态规则 95 条、源码模块 44 个；产物 229,452 字节（224.1 KB）。
+
+### 已知限制
+
+- 客服聊天窗由 Forethought 以跨源 iframe 提供，脚本头带 `@noframes`，词条已备但暂不生效；需脱离 `@noframes` 的独立注入方案。
+
 ## [0.1.18] - 2026-12-15
 
 ### 新增

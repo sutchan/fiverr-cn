@@ -59,6 +59,7 @@
 
     // 资料完整度四项（标题 + 描述 + 操作按钮）
     'Create Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
+    'Create an Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
     'List experience': { 'zh-CN': '列出工作经历', 'zh-TW': '列出工作經歷' },
     'Include education': { 'zh-CN': '添加教育背景', 'zh-TW': '新增教育背景' },
     'List certifications': { 'zh-CN': '列出认证', 'zh-TW': '列出認證' },

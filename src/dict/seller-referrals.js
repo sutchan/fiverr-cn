@@ -8,7 +8,7 @@
 
   ns.dictionary.add({
     // 计划入口
-    'Referrals': { 'zh-CN': '推荐', 'zh-TW': '推薦' },
+    'Referrals': { 'zh-CN': '推荐奖励', 'zh-TW': '推薦獎勵' },
     'Track your referral activity, related orders, and earned benefits.': {
       'zh-CN': '追踪你的推荐活动、相关订单和已获得的权益。',
       'zh-TW': '追蹤你的推薦活動、相關訂單與已獲得的權益。',

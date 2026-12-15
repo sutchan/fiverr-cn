@@ -120,6 +120,13 @@
     { test: /^([\d,]+) freelancers?$/, 'zh-CN': '$1 位自由职业者', 'zh-TW': '$1 位自由工作者' },
     { test: /^(\d+)-person account$/, 'zh-CN': '$1 人账户', 'zh-TW': '$1 人帳戶' },
     { test: /^The account information linked to ([^\s,]+@[^\s,]+), including your order history and lists, will be part of a new team account\.$/, 'zh-CN': '关联到 $1 的账户信息（包括订单历史和列表）将成为新团队账户的一部分。', 'zh-TW': '關聯到 $1 的帳戶資訊（包括訂單歷史和清單）將成為新團隊帳戶的一部分。' },
+
+    // 资料表单与技术筛选
+    { test: /^(\d+)\/(\d+) characters$/, 'zh-CN': '$1/$2 个字符', 'zh-TW': '$1/$2 個字元' },
+    { test: /^Experience: (\d+) Years?$/, 'zh-CN': '经验：$1 年', 'zh-TW': '經驗：$1 年' },
+
+    // Fiverr Pro 寻源报价按钮：Continue (CN¥1,398 CN¥696)
+    { test: /^Continue \((.+)\)$/, 'zh-CN': '继续（$1）', 'zh-TW': '繼續（$1）' },
   ];
 
   ns.dictionary.add(

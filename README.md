@@ -15,7 +15,7 @@
 
 <sub>仓库已公开：可直接一键安装，后续版本由 Tampermonkey 通过 raw 地址自动检查更新。</sub>
 
-[![Version](https://img.shields.io/badge/version-0.1.18-1DBF73?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-0.2.0-1DBF73?style=flat-square)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-f27b0b?style=flat-square)](https://www.tampermonkey.net/)
 [![Network](https://img.shields.io/badge/network-0%20requests-1DBF73?style=flat-square)](#隐私与安全)
@@ -25,7 +25,7 @@
 
 </div>
 
-当前版本 **0.1.18**（词典 1461 条 / 动态规则 92 条）
+当前版本 **0.2.0**（词典 1562 条 / 动态规则 95 条）
 
 Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步加载的卡片里，浏览器自带的整页翻译经常把 Gig 标题、评价正文和金额一起翻掉。**fiverr-cn** 换一种做法：只维护一份人工校对过的界面词典，在 DOM 层精确替换稳定 UI 文案，用户生成内容保持原文。
 
@@ -35,12 +35,12 @@ Fiverr 的界面文案分散在 React 组件、筛选器、表单提示和异步
 
 | 指标 | 当前值 | 口径 |
 |------|--------|------|
-| 版本 | 0.1.18 | `VERSION` |
-| 词典词条 | 1461 | `npm run check` |
-| 动态规则 | 92 | `npm run check` |
-| 源码模块 | 40 | `scripts/modules.mjs` |
+| 版本 | 0.2.0 | `VERSION` |
+| 词典词条 | 1562 | `npm run check` |
+| 动态规则 | 95 | `npm run check` |
+| 源码模块 | 44 | `scripts/modules.mjs` |
 | 公开页词典命中率 | 88.0% | 7 个公开页 4,971 行文本，599 条未命中 |
-| 构建产物 | 206.9 KB | `dist/fiverr-cn.user.js` |
+| 构建产物 | 224.1 KB | `dist/fiverr-cn.user.js` |
 | Stars / Forks / Watchers | 0 / 0 / 0 | GitHub API |
 | 发行版下载 | 0 | v0.1.15 Release |
 | 安装量 | GreasyFork 实时显示（首发 0） | [GreasyFork 统计](https://greasyfork.org/zh-CN/scripts/610967) |
@@ -103,7 +103,7 @@ GreasyFork 会定期从 raw `main` 同步新版本；脚本头的 `@updateURL` �
 
 1. 打开 [`dist/fiverr-cn.user.js`](dist/fiverr-cn.user.js)，点击右上角 **Download raw file**。
 2. 打开 Tampermonkey 管理面板 →「添加新脚本」，粘贴文件全部内容并保存。
-3. 访问 <https://www.fiverr.com/> 或 <https://mira.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
+3. 访问 <https://www.fiverr.com/>、<https://mira.fiverr.com/> 或 <https://community.fiverr.com/>，右下角出现「Fiverr 中文翻译」面板即生效。
 
 ### 自动更新
 
@@ -145,6 +145,9 @@ npm run build
 | 买家工作台 | 🟡 词条已内置 | 订单、收件箱、设置、评价与发票；缺登录态实页验证 |
 | 卖家后台 | 🟡 词条已内置 | Dashboard、Gig 管理、Analytics、Earnings、提现；缺登录态实页验证 |
 | 结算付款 | 🟡 词条已内置 | Checkout、卡信息、账单地址、优惠码、支付结果；缺登录态实页验证 |
+| Fiverr Pro 方案 | 🟡 词条已内置 | Pro Essential 升级弹窗、方案对比表、寻源与项目管理落地页；缺登录态实页验证 |
+| 社区问答站 | 🟡 词条已内置 | `community.fiverr.com` 首页标语、论坛排序标签、版块名与话题标签；帖子正文、回复与用户名保持原文 |
+| 客服聊天窗 | ⏸ 暂不生效 | Forethought 组件在跨源 iframe 内且脚本头带 `@noframes`，词条已备但需单独注入方案 |
 | 人机验证页 | ⏸ 主动跳过 | 不翻译、不注入，避免干扰验证 |
 
 > 统计口径：对 7 个公开页面采集 4,971 行文本，词典命中后剩余 599 条未命中，其中仅 54 条在首屏可见；54 条中绝大多数是品牌名、人名、价格与 UGC，界面文案已基本清零。

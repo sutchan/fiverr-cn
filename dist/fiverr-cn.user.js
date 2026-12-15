@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.1.18
+// @version      0.2.0
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -18,6 +18,7 @@
 // @match        https://www.fiverr.com/*
 // @match        https://fiverr.com/*
 // @match        https://mira.fiverr.com/*
+// @match        https://community.fiverr.com/*
 // @run-at       document-idle
 // @grant        none
 // @noframes
@@ -764,7 +765,7 @@
     'Portfolio': { 'zh-CN': '作品集', 'zh-TW': '作品集' },
     'Read recommendations from outside Fiverr': { 'zh-CN': '查看来自 Fiverr 外部的推荐', 'zh-TW': '查看來自 Fiverr 外部的推薦' },
     'Company:': { 'zh-CN': '公司：', 'zh-TW': '公司：' },
-    'Approved': { 'zh-CN': '已认证', 'zh-TW': '已認證' },
+    'Approved': { 'zh-CN': '已批准', 'zh-TW': '已批准' },
     'Offline': { 'zh-CN': '离线', 'zh-TW': '離線' },
     'Online': { 'zh-CN': '在线', 'zh-TW': '線上' },
     'Want to work on an hourly basis?': { 'zh-CN': '想按小时合作吗？', 'zh-TW': '想依小時合作嗎？' },
@@ -1326,6 +1327,7 @@
     'My Gigs': { 'zh-CN': '我的服务', 'zh-TW': '我的服務' },
     'Active Gigs': { 'zh-CN': '进行中的服务', 'zh-TW': '進行中的服務' },
     'Create a new Gig': { 'zh-CN': '创建新服务', 'zh-TW': '建立新服務' },
+    'Create a Gig': { 'zh-CN': '创建服务', 'zh-TW': '建立服務' },
     'Create new Gig': { 'zh-CN': '创建新服务', 'zh-TW': '建立新服務' },
     'Edit Gig': { 'zh-CN': '编辑服务', 'zh-TW': '編輯服務' },
     'Pause Gig': { 'zh-CN': '暂停服务', 'zh-TW': '暫停服務' },
@@ -1522,6 +1524,7 @@
     },
     'Add certifications': { 'zh-CN': '添加认证', 'zh-TW': '新增認證' },
     'Create Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
+    'Create an Intro video': { 'zh-CN': '创建介绍视频', 'zh-TW': '建立介紹影片' },
     'List experience': { 'zh-CN': '列出工作经历', 'zh-TW': '列出工作經歷' },
     'Include education': { 'zh-CN': '添加教育背景', 'zh-TW': '新增教育背景' },
     'List certifications': { 'zh-CN': '列出认证', 'zh-TW': '列出認證' },
@@ -1732,7 +1735,7 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
-    'Referrals': { 'zh-CN': '推荐', 'zh-TW': '推薦' },
+    'Referrals': { 'zh-CN': '推荐奖励', 'zh-TW': '推薦獎勵' },
     'Track your referral activity, related orders, and earned benefits.': {
       'zh-CN': '追踪你的推荐活动、相关订单和已获得的权益。',
       'zh-TW': '追蹤你的推薦活動、相關訂單與已獲得的權益。',
@@ -2260,6 +2263,266 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'Get the right freelancer, without the search': {
+      'zh-CN': '无需搜索，直接找到合适的自由职业者',
+      'zh-TW': '無需搜尋，直接找到合適的自由工作者',
+    },
+    "We'll handle the sourcing, interviewing, and vetting so you don't have to.": {
+      'zh-CN': '寻源、面试和审核都由我们负责，你无需操心。',
+      'zh-TW': '尋源、面試和審核都由我們負責，你無需操心。',
+    },
+    'Source for me': { 'zh-CN': '为我寻找人选', 'zh-TW': '為我尋找人才' },
+    'Freelancer sourcing by Fiverr Pro': {
+      'zh-CN': 'Fiverr Pro 自由职业者寻源服务',
+      'zh-TW': 'Fiverr Pro 自由工作者尋源服務',
+    },
+    'Set up a kickoff meeting': { 'zh-CN': '安排启动会议', 'zh-TW': '安排啟動會議' },
+    'After payment, schedule a call with our team to discuss your needs, requirements, and ideal freelancer.': {
+      'zh-CN': '付款后与我们的团队预约通话，讨论你的需求、要求和理想的自由职业者。',
+      'zh-TW': '付款後與我們的團隊預約通話，討論你的需求、要求和理想的自由工作者。',
+    },
+    "We'll source freelance talent for you": {
+      'zh-CN': '我们将为你寻找自由职业人才',
+      'zh-TW': '我們將為你尋找自由工作人才',
+    },
+    'A Fiverr Pro expert will screen, vet, and interview candidates based on your exact needs.': {
+      'zh-CN': 'Fiverr Pro 专家会根据你的具体需求筛选、审核并面试候选人。',
+      'zh-TW': 'Fiverr Pro 專家會根據你的具體需求篩選、審核並面試候選人。',
+    },
+    'Get 2 recommendations': { 'zh-CN': '获得 2 位推荐人选', 'zh-TW': '獲得 2 位推薦人選' },
+    'Receive a detailed report with recommended freelancers within a week.': {
+      'zh-CN': '一周内收到含推荐自由职业者的详细报告。',
+      'zh-TW': '一週內收到含推薦自由工作者的詳細報告。',
+    },
+    'Time saving': { 'zh-CN': '节省时间', 'zh-TW': '節省時間' },
+    'Quality freelancers': { 'zh-CN': '优质自由职业者', 'zh-TW': '優質自由工作者' },
+    'Learn more about sourcing': { 'zh-CN': '进一步了解寻源服务', 'zh-TW': '進一步瞭解尋源服務' },
+    "You won't be charged yet": { 'zh-CN': '你目前还不会被收费', 'zh-TW': '你目前還不會被收費' },
+    'Your projects, managed and delivered for you': {
+      'zh-CN': '你的项目，由我们管理与交付',
+      'zh-TW': '你的專案，由我們管理與交付',
+    },
+    'Experienced project managers will serve as an extension of your team, helping you tackle projects that require strategic consultation, multi-disciplinary expertise, and high-volume deliverables.': {
+      'zh-CN': '资深项目经理将作为你团队的延伸，协助你处理需要战略咨询、跨领域专业能力和大批量交付的项目。',
+      'zh-TW': '資深專案經理將作為你團隊的延伸，協助你處理需要策略諮詢、跨領域專業能力和大批量交付的專案。',
+    },
+    'Satisfaction guaranteed-or your money back': {
+      'zh-CN': '满意保障——否则全额退款',
+      'zh-TW': '滿意保障——否則全額退款',
+    },
+    'The benefits of working with a dedicated project manager': {
+      'zh-CN': '与专属项目经理合作的好处',
+      'zh-TW': '與專屬專案經理合作的好處',
+    },
+    'Industry-specific expertise': { 'zh-CN': '行业专属能力', 'zh-TW': '行業專屬能力' },
+    'Work with experienced project managers who specialize in your field, and who offer strategic consultation.': {
+      'zh-CN': '与深耕你所在领域的资深项目经理合作，并获得战略咨询。',
+      'zh-TW': '與深耕你所在領域的資深專案經理合作，並獲得策略諮詢。',
+    },
+    'Effort and time saved': { 'zh-CN': '省时省力', 'zh-TW': '省時省力' },
+    'Your project manager will handle all the aspects of the project for you, so you can scale fast.': {
+      'zh-CN': '项目经理会为你处理项目的各个方面，让你快速扩张。',
+      'zh-TW': '專案經理會為你處理專案的各個方面，讓你快速擴張。',
+    },
+    'Cost-effective': { 'zh-CN': '高性价比', 'zh-TW': '高性價比' },
+    'Take advantage of a fully managed process, committed to balancing your budget with top quality deliverables.': {
+      'zh-CN': '全托管流程，在预算与高质量交付之间取得平衡。',
+      'zh-TW': '全託管流程，在預算與高品質交付之間取得平衡。',
+    },
+    'Customized to your needs': { 'zh-CN': '按需定制', 'zh-TW': '按需客製' },
+    "Whether it's on a one-time or on-going basis, we tailor every aspect of your project plan to align with your goals, timeline, and level of involvement.": {
+      'zh-CN': '无论是一次性还是长期合作，我们都会按你的目标、时间安排和参与程度定制项目计划的每个环节。',
+      'zh-TW': '無論是一次性還是長期合作，我們都會按你的目標、時間安排和參與程度客製專案計畫的每個環節。',
+    },
+    'Seamless integration': { 'zh-CN': '无缝整合', 'zh-TW': '無縫整合' },
+    'Enjoy effortless integration into your existing systems and workflows, following your protocols or recommending best practices.': {
+      'zh-CN': '轻松融入你现有的系统与工作流，遵循你的规范或推荐最佳实践。',
+      'zh-TW': '輕鬆融入你現有的系統與工作流程，遵循你的規範或推薦最佳實踐。',
+    },
+    'Simplified collaboration': { 'zh-CN': '简化协作', 'zh-TW': '簡化協作' },
+    'Fiverr Pro project managers act as an extension of your team, providing consistent communication and full transparency throughout the process.': {
+      'zh-CN': 'Fiverr Pro 项目经理充当你团队的延伸，在整个过程中保持沟通顺畅与完全透明。',
+      'zh-TW': 'Fiverr Pro 專案經理充當你團隊的延伸，在整個過程中保持溝通順暢與完全透明。',
+    },
+    'We tackle any project from strategy to execution': {
+      'zh-CN': '从策略到执行，我们承接各类项目',
+      'zh-TW': '從策略到執行，我們承接各類專案',
+    },
+    'Take one of two routes to project success': {
+      'zh-CN': '通往项目成功的两条路径',
+      'zh-TW': '通往專案成功的兩條路徑',
+    },
+    'Choose to hand over the planning phase or your entire project from start to finish.': {
+      'zh-CN': '你可以只交托规划阶段，也可以把整个项目从头到尾交给我们。',
+      'zh-TW': '你可以只交託規劃階段，也可以把整個專案從頭到尾交給我們。',
+    },
+    'Strategic project planning': { 'zh-CN': '战略性项目规划', 'zh-TW': '策略性專案規劃' },
+    'Detailed project brief': { 'zh-CN': '详细项目简报', 'zh-TW': '詳細專案簡報' },
+    'Selection of hand-picked freelance talent': {
+      'zh-CN': '精选自由职业人才',
+      'zh-TW': '精選自由工作人才',
+    },
+    'Execution plan that outlines deliverables, timeline, and budget': {
+      'zh-CN': '明确交付物、时间线与预算的执行计划',
+      'zh-TW': '明確交付物、時間線與預算的執行計畫',
+    },
+    'End-to-end project management': { 'zh-CN': '端到端项目管理', 'zh-TW': '端到端專案管理' },
+    'Everything included in strategic project planning, plus:': {
+      'zh-CN': '包含战略性项目规划的全部内容，另加：',
+      'zh-TW': '包含策略性專案規劃的全部內容，另加：',
+    },
+    'Timeline tracking & status reports': { 'zh-CN': '时间线跟踪与状态报告', 'zh-TW': '時間線追蹤與狀態報告' },
+    'Team coordination and leadership': { 'zh-CN': '团队协调与领导', 'zh-TW': '團隊協調與領導' },
+    'Daily operations management': { 'zh-CN': '日常运营管理', 'zh-TW': '日常營運管理' },
+    'Assurance of quality deliverables': { 'zh-CN': '交付质量保障', 'zh-TW': '交付品質保障' },
+    'Scope your project': { 'zh-CN': '界定项目范围', 'zh-TW': '界定專案範圍' },
+    'Kick off your project': { 'zh-CN': '启动你的项目', 'zh-TW': '啟動你的專案' },
+    'How does it work?': { 'zh-CN': '它如何运作？', 'zh-TW': '它如何運作？' },
+    'Our project managers, certified by Fiverr': {
+      'zh-CN': '由 Fiverr 认证的项目经理',
+      'zh-TW': '由 Fiverr 認證的專案經理',
+    },
+    'Clients': { 'zh-CN': '客户', 'zh-TW': '客戶' },
+    'Client success stories': { 'zh-CN': '客户成功案例', 'zh-TW': '客戶成功案例' },
+    'Working with a project manager': { 'zh-CN': '与项目经理合作', 'zh-TW': '與專案經理合作' },
+    'The freelancers': { 'zh-CN': '自由职业者', 'zh-TW': '自由工作者' },
+    'How much does this service cost? Is it a one-time fee or retainer-based?': {
+      'zh-CN': '这项服务收费多少？是一次性费用还是按月收取？',
+      'zh-TW': '這項服務收費多少？是一次性費用還是按月收取？',
+    },
+    "I have a project in mind but don't know the specific services I need for it. What should I do?": {
+      'zh-CN': '我有项目想法，但不确定需要哪些具体服务，该怎么办？',
+      'zh-TW': '我有專案想法，但不確定需要哪些具體服務，該怎麼辦？',
+    },
+    'When should I rely on a project manager, and why?': {
+      'zh-CN': '什么时候该引入项目经理，为什么？',
+      'zh-TW': '什麼時候該引入專案經理，為什麼？',
+    },
+    'What types of projects can I use this service for?': {
+      'zh-CN': '这项服务适用于哪些类型的项目？',
+      'zh-TW': '這項服務適用於哪些類型的專案？',
+    },
+    'How much of the work will a project manager do for me?': {
+      'zh-CN': '项目经理会替我完成多少工作？',
+      'zh-TW': '專案經理會替我完成多少工作？',
+    },
+    'What is the delivery and who is accountable for it?': {
+      'zh-CN': '交付指什么，由谁负责？',
+      'zh-TW': '交付指什麼，由誰負責？',
+    },
+    'How is communication handled by the project manager?': {
+      'zh-CN': '项目经理如何负责沟通？',
+      'zh-TW': '專案經理如何負責溝通？',
+    },
+    'What types of freelancers can I work with?': {
+      'zh-CN': '我可以和哪些类型的自由职业者合作？',
+      'zh-TW': '我可以和哪些類型的自由工作者合作？',
+    },
+    'Can I review the freelancers who will work on my project?': {
+      'zh-CN': '我可以审核参与项目的自由职业者吗？',
+      'zh-TW': '我可以審核參與專案的自由工作者嗎？',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Upgrade to Fiverr Pro Essential and experience our premium business solution': {
+      'zh-CN': '升级到 Fiverr Pro Essential，体验我们的高级商业解决方案',
+      'zh-TW': '升級至 Fiverr Pro Essential，體驗我們的高階商業解決方案',
+    },
+    'Stay on Fiverr': { 'zh-CN': '继续使用 Fiverr', 'zh-TW': '繼續使用 Fiverr' },
+    'Plan': { 'zh-CN': '方案', 'zh-TW': '方案' },
+    'features': { 'zh-CN': '功能', 'zh-TW': '功能' },
+    "You're eligible for access: Continue accessing the plan by ordering services worth over US$1,000 every year.": {
+      'zh-CN': '你已符合开通条件：每年订购价值超过 US$1,000 的服务，即可继续使用该方案。',
+      'zh-TW': '你已符合開通條件：每年訂購價值超過 US$1,000 的服務，即可繼續使用該方案。',
+    },
+    'Skilled freelance talent': { 'zh-CN': '优质自由职业人才', 'zh-TW': '優質自由工作人才' },
+    'Fiverr will refund you if unsatisfied with a service by a Pro freelancer.': {
+      'zh-CN': '使用 Pro 自由职业者的服务若不满意，Fiverr 会将款项退还给你。',
+      'zh-TW': '使用 Pro 自由工作者的服務若不滿意，Fiverr 會將款項退還給你。',
+    },
+    'Assign roles, manage a team budget and your hired freelancers.': {
+      'zh-CN': '分配角色、管理团队预算和你雇用的自由职业者。',
+      'zh-TW': '分配角色、管理團隊預算和你雇用的自由工作者。',
+    },
+    'Credit card, Paypal': { 'zh-CN': '信用卡、PayPal', 'zh-TW': '信用卡、PayPal' },
+    'Credit card, PayPal, Wire transfers, ACH, SEPA, BACS, monthly invoicing': {
+      'zh-CN': '信用卡、PayPal、电汇、ACH、SEPA、BACS、月度开票',
+      'zh-TW': '信用卡、PayPal、電匯、ACH、SEPA、BACS、每月開立發票',
+    },
+    '(Additional fees apply)': { 'zh-CN': '（需额外付费）', 'zh-TW': '（需額外付費）' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Share the expertise': { 'zh-CN': '分享专长', 'zh-TW': '分享專業' },
+    'Let people know about this freelancer.': {
+      'zh-CN': '让更多人了解这位自由职业者。',
+      'zh-TW': '讓更多人認識這位自由工作者。',
+    },
+    'Copy Link': { 'zh-CN': '复制链接', 'zh-TW': '複製連結' },
+    "This is where Fiverr's best come to connect": {
+      'zh-CN': '这里是 Fiverr 顶尖人才的连接之地',
+      'zh-TW': '這裡是 Fiverr 頂尖人才的連結之地',
+    },
+    'Join 200,000+ freelancers asking smart questions, sharing what works, and building careers they\'re proud of.': {
+      'zh-CN': '加入 200,000+ 位自由职业者：提出好问题、分享有效经验、打造引以为傲的事业。',
+      'zh-TW': '加入 200,000+ 位自由工作者：提出好問題、分享有效經驗、打造引以為傲的事業。',
+    },
+    'The place where freelancers get ahead': {
+      'zh-CN': '自由职业者在这里更进一步',
+      'zh-TW': '自由工作者在這裡更進一步',
+    },
+    'Real peer conversations, resources for every stage of your journey, and a platform that rewards you for showing up.': {
+      'zh-CN': '真实的同行对话、覆盖你每个阶段的资源，以及一个会回报你积极参与的平台。',
+      'zh-TW': '真實的同行對話、涵蓋你每個階段的資源，以及一個會回報你積極參與的平台。',
+    },
+    'Join our Community': { 'zh-CN': '加入我们的社区', 'zh-TW': '加入我們的社群' },
+    'Pinned': { 'zh-CN': '置顶', 'zh-TW': '置頂' },
+    'Hot': { 'zh-CN': '热门', 'zh-TW': '熱門' },
+    'Question': { 'zh-CN': '提问', 'zh-TW': '提問' },
+    'Community Member @ Fiverr': { 'zh-CN': 'Fiverr 社区成员', 'zh-TW': 'Fiverr 社群成員' },
+    'From the Fiverr Team': { 'zh-CN': 'Fiverr 官方团队', 'zh-TW': 'Fiverr 官方團隊' },
+    'Your Fiverr Journey': { 'zh-CN': '你的 Fiverr 之旅', 'zh-TW': '你的 Fiverr 之旅' },
+    'Feedback & Suggestions': { 'zh-CN': '反馈与建议', 'zh-TW': '意見回饋與建議' },
+    'Your Business & Growth': { 'zh-CN': '你的业务与成长', 'zh-TW': '你的業務與成長' },
+    'All things AI': { 'zh-CN': 'AI 相关话题', 'zh-TW': 'AI 相關話題' },
+    '# Fiverr Feedback & Suggestions': {
+      'zh-CN': '# Fiverr 反馈与建议',
+      'zh-TW': '# Fiverr 意見回饋與建議',
+    },
+    '# Success Scores & Levels': { 'zh-CN': '# 成功评分与等级', 'zh-TW': '# 成功評分與等級' },
+    '# Marketplace Insights': { 'zh-CN': '# 市场洞察', 'zh-TW': '# 市場洞察' },
+    '# Scaling & Operations': { 'zh-CN': '# 规模化与运营', 'zh-TW': '# 規模化與營運' },
+    '# Success Stories & Milestones': {
+      'zh-CN': '# 成功故事与里程碑',
+      'zh-TW': '# 成功故事與里程碑',
+    },
+    '# Profile Optimization': { 'zh-CN': '# 资料优化', 'zh-TW': '# 資料優化' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    "Hmm, I couldn't open your chat. Please log in to continue and verify your access for security and privacy.": {
+      'zh-CN': '嗯，我没能打开你的对话。请登录后继续，并验证访问权限以保障安全与隐私。',
+      'zh-TW': '嗯，我無法開啟你的對話。請登入後繼續，並驗證存取權限以保障安全與隱私。',
+    },
+    'For security, please verify your access before continuing.': {
+      'zh-CN': '为保障安全，请先验证访问权限再继续。',
+      'zh-TW': '為保障安全，請先驗證存取權限再繼續。',
+    },
+    'Verify access': { 'zh-CN': '验证访问权限', 'zh-TW': '驗證存取權限' },
+    'Refresh': { 'zh-CN': '刷新', 'zh-TW': '重新整理' },
+    'Minimize': { 'zh-CN': '最小化', 'zh-TW': '最小化' },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
     'Checkout': { 'zh-CN': '结算', 'zh-TW': '結帳' },
     'Secure checkout': { 'zh-CN': '安全结算', 'zh-TW': '安全結帳' },
     'Payment': { 'zh-CN': '付款', 'zh-TW': '付款' },
@@ -2325,7 +2588,7 @@
     'Invoices': { 'zh-CN': '发票', 'zh-TW': '發票' },
     'You will find your invoices under the': { 'zh-CN': '你可以在', 'zh-TW': '你可以在' },
     'You will find your invoices under the Billing history tab.': { 'zh-CN': '你可以在账单历史标签页中找到发票。', 'zh-TW': '你可以在帳單歷史標籤頁中找到發票。' },
-    'tab.': { 'zh-CN': '标签页中找到发票。', 'zh-TW': '標籤頁中找到發票。' },
+    'tab.': { 'zh-CN': '标签页。', 'zh-TW': '分頁。' },
     'I want to get invoices via email as well.': { 'zh-CN': '我还希望通过电子邮件接收发票。', 'zh-TW': '我還希望透過電子郵件接收發票。' },
     'Add a payment method': { 'zh-CN': '添加付款方式', 'zh-TW': '新增付款方式' },
     "Recurring payments are charged to your default payment method if you don't have enough available funds. You can change your default payment method at any time.": { 'zh-CN': '如果你的可用资金不足，定期付款会从默认付款方式扣款。你可以随时更改默认付款方式。', 'zh-TW': '如果你的可用資金不足，定期付款會從預設付款方式扣款。你可以隨時變更預設付款方式。' },
@@ -2429,6 +2692,9 @@
     { test: /^([\d,]+) freelancers?$/, 'zh-CN': '$1 位自由职业者', 'zh-TW': '$1 位自由工作者' },
     { test: /^(\d+)-person account$/, 'zh-CN': '$1 人账户', 'zh-TW': '$1 人帳戶' },
     { test: /^The account information linked to ([^\s,]+@[^\s,]+), including your order history and lists, will be part of a new team account\.$/, 'zh-CN': '关联到 $1 的账户信息（包括订单历史和列表）将成为新团队账户的一部分。', 'zh-TW': '關聯到 $1 的帳戶資訊（包括訂單歷史和清單）將成為新團隊帳戶的一部分。' },
+    { test: /^(\d+)\/(\d+) characters$/, 'zh-CN': '$1/$2 个字符', 'zh-TW': '$1/$2 個字元' },
+    { test: /^Experience: (\d+) Years?$/, 'zh-CN': '经验：$1 年', 'zh-TW': '經驗：$1 年' },
+    { test: /^Continue \((.+)\)$/, 'zh-CN': '继续（$1）', 'zh-TW': '繼續（$1）' },
   ];
   ns.dictionary.add(
     {
@@ -2525,7 +2791,15 @@
       const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
       let result = null;
-      const entry = entriesIndex.get(normalizeLookup(src));
+      let entry = entriesIndex.get(normalizeLookup(src));
+      if (!entry) {
+        const alt = /\.$/.test(src)
+          ? src.slice(0, -1)
+          : /[A-Za-z0-9)\]}'"”’]$/.test(src)
+            ? src + '.'
+            : null;
+        if (alt) entry = entriesIndex.get(normalizeLookup(alt));
+      }
       if (entry && entry[lang]) result = entry[lang];
       if (result === null) result = localizeDate(src);
       if (result === null) {

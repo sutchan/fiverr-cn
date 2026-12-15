@@ -1,10 +1,8 @@
 /**
  * Fiverr 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/core/translator.js
- * version: 0.1.3
- *
- * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
- * 仅做同步查词典；异步 API 兜底作为扩展预留。
+ * version: 0.1.4
+ * 职责：词典/规则查询 + 日期本地化 + 命中缓存；异步 API 兜底为扩展预留。
  */
 ((ns) => {
   'use strict';
@@ -48,11 +46,8 @@
     return ns.dictionary.months[key] || ns.dictionary.monthsFull[key] || null;
   }
 
-  /**
-   * 日期本地化（整串匹配，避免误伤正文）。
-   * 支持：Aug 2018 / Aug 3 / Aug 3, 2026 / Aug 3, 19:00 /
-   *      Aug 3, 19:00 - Dec 3, 19:00 / Member since Aug 2018
-   */
+  // 日期本地化（整串匹配，避免误伤正文）：Aug 2018 / Aug 3 / Aug 3, 2026 /
+  // Aug 3, 19:00 / Aug 3, 19:00 - Dec 3, 19:00 / Member since Aug 2018
   function localizeDate(src) {
     let m = src.match(
       /^([A-Za-z]{3,9})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})\s*[-–]\s*([A-Za-z]{3,9})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/
@@ -134,8 +129,17 @@
 
       let result = null;
 
-      // 1) 精确 / 大小写与引号不敏感词条
-      const entry = entriesIndex.get(normalizeLookup(src));
+      // 1) 精确 / 大小写与引号不敏感词条；句末句号差异回退一次（词条多按带句号收录，
+      //    标题、列表项与按钮常省略；短标签偶尔反之），避免连锁误配
+      let entry = entriesIndex.get(normalizeLookup(src));
+      if (!entry) {
+        const alt = /\.$/.test(src)
+          ? src.slice(0, -1)
+          : /[A-Za-z0-9)\]}'"”’]$/.test(src)
+            ? src + '.'
+            : null;
+        if (alt) entry = entriesIndex.get(normalizeLookup(alt));
+      }
       if (entry && entry[lang]) result = entry[lang];
 
       // 2) 日期本地化（整串匹配）
@@ -171,10 +175,7 @@
       return result;
     },
 
-    /**
-     * 异步翻译（API 兜底扩展点）。
-     * 当前版本：词典未命中且未配置 apiProvider 时返回 null（保持原文）。
-     */
+    // 异步翻译（API 兜底扩展点）：未命中且未配置 apiProvider 时返回 null（保持原文）
     async translateAsync(text, lang) {
       const sync = ns.translator.translate(text, lang);
       if (sync !== null) return sync;

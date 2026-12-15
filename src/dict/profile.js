@@ -20,7 +20,7 @@
     'Portfolio': { 'zh-CN': '作品集', 'zh-TW': '作品集' },
     'Read recommendations from outside Fiverr': { 'zh-CN': '查看来自 Fiverr 外部的推荐', 'zh-TW': '查看來自 Fiverr 外部的推薦' },
     'Company:': { 'zh-CN': '公司：', 'zh-TW': '公司：' },
-    'Approved': { 'zh-CN': '已认证', 'zh-TW': '已認證' },
+    'Approved': { 'zh-CN': '已批准', 'zh-TW': '已批准' },
     'Offline': { 'zh-CN': '离线', 'zh-TW': '離線' },
     'Online': { 'zh-CN': '在线', 'zh-TW': '線上' },
     'Want to work on an hourly basis?': { 'zh-CN': '想按小时合作吗？', 'zh-TW': '想依小時合作嗎？' },

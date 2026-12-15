@@ -6,6 +6,7 @@
  */
 export const SAMPLES = [
   ['Home', 'zh-CN', '首页'],
+  ['Selling on Fiverr is super easy', 'zh-CN', '在 Fiverr 上卖服务非常简单。'],
   ['Home', 'zh-TW', '首頁'],
   ['From', 'zh-CN', '低至'],
   ['Search for any service', 'zh-TW', '搜尋任意服務'],

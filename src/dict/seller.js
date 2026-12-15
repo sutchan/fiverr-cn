@@ -14,6 +14,7 @@
     'My Gigs': { 'zh-CN': '我的服务', 'zh-TW': '我的服務' },
     'Active Gigs': { 'zh-CN': '进行中的服务', 'zh-TW': '進行中的服務' },
     'Create a new Gig': { 'zh-CN': '创建新服务', 'zh-TW': '建立新服務' },
+    'Create a Gig': { 'zh-CN': '创建服务', 'zh-TW': '建立服務' },
     'Create new Gig': { 'zh-CN': '创建新服务', 'zh-TW': '建立新服務' },
     'Edit Gig': { 'zh-CN': '编辑服务', 'zh-TW': '編輯服務' },
     'Pause Gig': { 'zh-CN': '暂停服务', 'zh-TW': '暫停服務' },
