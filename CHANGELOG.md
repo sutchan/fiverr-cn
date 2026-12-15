@@ -2,6 +2,23 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.4] - 2026-12-15
+
+### 新增
+
+- 新增 `src/dict/about-us.js`（26 条）：`/about-us` 主视觉、Fiverr Marketplace 与 Business Solutions 两段产品介绍、使命与五条价值观、职位入口、社会影响三块（复用 `social-impact.js` 已有的标题与段落）。
+- 新增 `src/dict/how-it-works.js`（40 条）：`/cp/how-fiverr-works` 四步下单流程、八条搜索窍门、三条支付与客服保障、三种起步方式卡片、FAQ 三个提问。
+- 新增 `src/dict/guides.js`（9 条）：`/resources/guides` 页头与栏目名（商业、写作与文案、费用等）。
+
+### 说明
+
+- `/start_selling` 无需新增词条：`pages-plus.js` 早已完整覆盖该页（含六张任务卡与社区四宫格），本次做完比对后撤掉了重复模块。
+- `/about-us` 的「Today, Fiverr is a leading…」长段与三个客户案例（Senia Jewelry、PolyAI、Vontelle Eyewear）、`/resources/guides` 的文章标题与副标题均按编辑内容处理，不入词典。
+
+### 变更
+
+- 词典 1768 条 / 100 规则 / 53 模块；产物 269,954 字节（263.6 KB）。
+
 ## [0.2.3] - 2026-12-15
 
 ### 新增

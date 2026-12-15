@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/fiverr-cn/issues
 // @downloadURL  https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
 // @updateURL    https://raw.githubusercontent.com/sutchan/fiverr-cn/main/dist/fiverr-cn.user.js
-// @version      0.2.3
+// @version      0.2.4
 // @description  Fiverr 界面汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不动机翻 Gig 标题、评价与聊天内容；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the Fiverr.com and mira.fiverr.com UI into Simplified/Traditional Chinese with a built-in offline dictionary; zero network requests, fully reversible, SPA-friendly. Gig titles, reviews and chat messages stay in English.
 // @author       sutchan
@@ -2863,6 +2863,248 @@
       'zh-CN': '一个月的标准至中等规模搭建：工作流、仪表板、自动化与上线支持。',
       'zh-TW': '一個月的標準至中等規模建置：工作流程、儀表板、自動化與上線支援。',
     },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Making way for': { 'zh-CN': '为', 'zh-TW': '為' },
+    breakthroughs: { 'zh-CN': '突破铺路', 'zh-TW': '突破鋪路' },
+    "At Fiverr, we're connecting every business to the world's most skilled digital freelancers, in the simplest way possible.": {
+      'zh-CN': '在 Fiverr，我们以尽可能简单的方式，把每一家企业与全球最优秀的数字自由职业者连接起来。',
+      'zh-TW': '在 Fiverr，我們以盡可能簡單的方式，把每一家企業與全球最優秀的數位自由工作者連結起來。',
+    },
+    'Fiverr operates all over the world with freelancers and businesses spanning an estimated 160 countries. The company was founded in 2010, is headquartered in Tel Aviv, and has satellite offices in New York, London, Kyiv, Berlin, and Orlando.': {
+      'zh-CN': 'Fiverr 的业务遍布全球，自由职业者与企业覆盖约 160 个国家。公司成立于 2010 年，总部位于特拉维夫，并在纽约、伦敦、基辅、柏林和奥兰多设有分部。',
+      'zh-TW': 'Fiverr 的業務遍佈全球，自由工作者與企業覆蓋約 160 個國家。公司成立於 2010 年，總部位於特拉維夫，並在紐約、倫敦、基輔、柏林和奧蘭多設有分部。',
+    },
+    'Fiverr helps businesses use freelance to flex in a whole new way. Speeding up growth. Changing the game. Making way for breakthroughs.': {
+      'zh-CN': 'Fiverr 帮助企业以全新方式灵活运用自由职业者：加快增长、改变格局，为突破铺路。',
+      'zh-TW': 'Fiverr 幫助企業以全新方式靈活運用自由工作者：加快成長、改變格局，為突破鋪路。',
+    },
+    'Trusted by businesses worldwide, including': {
+      'zh-CN': '深受全球企业信赖，其中包括',
+      'zh-TW': '深受全球企業信賴，其中包括',
+    },
+    'Our solutions': { 'zh-CN': '我们的解决方案', 'zh-TW': '我們的解決方案' },
+    'Fiverr Marketplace': { 'zh-CN': 'Fiverr 服务市场', 'zh-TW': 'Fiverr 服務市場' },
+    'Businesses and people all over the world use Fiverr Marketplace to connect with skilled freelancers across 700+ categories, in the simplest way possible.': {
+      'zh-CN': '世界各地的企业与个人都在使用 Fiverr 服务市场，以尽可能简单的方式，在 700 多个分类中找到熟练的自由职业者。',
+      'zh-TW': '世界各地的企業與個人都在使用 Fiverr 服務市場，以盡可能簡單的方式，在 700 多個分類中找到熟練的自由工作者。',
+    },
+    'Our catalog is suitable for any project budget and helps you to quickly find the perfect freelancer who has the right skillset and can produce fast, but quality, work.': {
+      'zh-CN': '我们的目录适配任何项目预算，帮你快速找到技能匹配、又能兼顾速度与质量的理想自由职业者。',
+      'zh-TW': '我們的目錄適配任何專案預算，幫你快速找到技能匹配、又能兼顧速度與品質的理想自由工作者。',
+    },
+    'Fiverr Business Solutions': { 'zh-CN': 'Fiverr 企业解决方案', 'zh-TW': 'Fiverr 企業解決方案' },
+    'Fiverr Business Solutions helps businesses bring in freelance partners quickly and manage them effectively with a product suite that meets any business need.': {
+      'zh-CN': 'Fiverr 企业解决方案帮助企业快速引入自由职业伙伴，并通过满足各类业务需求的产品套件高效管理他们。',
+      'zh-TW': 'Fiverr 企業解決方案幫助企業快速引入自由工作夥伴，並透過滿足各類業務需求的產品套件高效管理他們。',
+    },
+    'All of our solutions are built to empower businesses to utilize their freelance workforce as a strategic tool designed to accelerate growth.': {
+      'zh-CN': '我们所有解决方案的目标，都是让企业把自由职业人才当作加速增长的战略工具来使用。',
+      'zh-TW': '我們所有解決方案的目標，都是讓企業把自由工作人才當作加速成長的策略工具來使用。',
+    },
+    'Success Stories': { 'zh-CN': '成功案例', 'zh-TW': '成功案例' },
+    'Watch the video': { 'zh-CN': '观看视频', 'zh-TW': '觀看影片' },
+    'OUR MISSION': { 'zh-CN': '我们的使命', 'zh-TW': '我們的使命' },
+    'Change how the world works together.': {
+      'zh-CN': '改变世界协作的方式。',
+      'zh-TW': '改變世界協作的方式。',
+    },
+    'OUR VALUES': { 'zh-CN': '我们的价值观', 'zh-TW': '我們的價值觀' },
+    'Community first': { 'zh-CN': '社区优先', 'zh-TW': '社群優先' },
+    'There’s no Fiverr without our community and employees.': {
+      'zh-CN': '没有我们的社区与员工，就没有 Fiverr。',
+      'zh-TW': '沒有我們的社群與員工，就沒有 Fiverr。',
+    },
+    Simplify: { 'zh-CN': '化繁为简', 'zh-TW': '化繁為簡' },
+    'In a complex world, simplicity is powerful and refreshing.': {
+      'zh-CN': '在复杂的世界里，简单本身就是一种力量，也让人耳目一新。',
+      'zh-TW': '在複雜的世界裡，簡單本身就是一種力量，也讓人耳目一新。',
+    },
+    'Embrace change': { 'zh-CN': '拥抱变化', 'zh-TW': '擁抱變化' },
+    'We dive into what’s new and harness it to make Fiverr better.': {
+      'zh-CN': '我们积极投入新事物，并借它把 Fiverr 做得更好。',
+      'zh-TW': '我們積極投入新事物，並藉它把 Fiverr 做得更好。',
+    },
+    'Get it done': { 'zh-CN': '说到做到', 'zh-TW': '說到做到' },
+    'When we see an opportunity, we seize it- and see it through.': {
+      'zh-CN': '看到机会就抓住，并且一路做到底。',
+      'zh-TW': '看到機會就抓住，並且一路做到底。',
+    },
+    'Push limits': { 'zh-CN': '突破边界', 'zh-TW': '突破邊界' },
+    'We challenge ourselves to think differently and go beyond what feels familiar.': {
+      'zh-CN': '我们要求自己换一种思路，走出习以为常的范围。',
+      'zh-TW': '我們要求自己換一種思路，走出習以為常的範圍。',
+    },
+    'Browse job openings at Fiverr': { 'zh-CN': '浏览 Fiverr 在招职位', 'zh-TW': '瀏覽 Fiverr 徵才職缺' },
+    'How-to’s on Fiverr': { 'zh-CN': 'Fiverr 实用指南', 'zh-TW': 'Fiverr 實用指南' },
+    'Discover more guides': { 'zh-CN': '发现更多指南', 'zh-TW': '發現更多指南' },
+    'Our Social Impact': { 'zh-CN': '我们的社会影响', 'zh-TW': '我們的社會影響' },
+    'By launching targeted programs and partnerships that empower underrepresented groups, Fiverr is boosting economic opportunities for freelancers and businesses.': {
+      'zh-CN': '通过推出赋能弱势群体的专项计划与合作，Fiverr 正在为自由职业者与企业创造更多经济机会。',
+      'zh-TW': '透過推出賦能弱勢族群的專項計畫與合作，Fiverr 正在為自由工作者與企業創造更多經濟機會。',
+    },
+    'By donating funds, volunteering employee time, and empowering nonprofits to leverage freelance talent, Fiverr is seeking to augment positive impact.': {
+      'zh-CN': '通过捐款、员工志愿服务，以及帮助公益组织善用自由职业人才，Fiverr 致力于放大正向影响。',
+      'zh-TW': '透過捐款、員工志願服務，以及幫助公益組織善用自由工作人才，Fiverr 致力於放大正向影響。',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Here are your steps to success, from finding a freelancer to deliveries at your virtual doorstep': {
+      'zh-CN': '从找到合适的自由职业者，到交付直接送到你的线上门口，成功就这几步',
+      'zh-TW': '從找到合適的自由工作者，到交付直接送到你的線上門口，成功就這幾步',
+    },
+    '4 simple steps to your success.': { 'zh-CN': '四步到位，直达成功。', 'zh-TW': '四步到位，直達成功。' },
+    "Find a freelancer you like with the skills you need. Here's how to get started:": {
+      'zh-CN': '找到你中意、技能又对口的自由职业者。可以这样开始：',
+      'zh-TW': '找到你中意、技能又對口的自由工作者。可以這樣開始：',
+    },
+    'Browse & search': { 'zh-CN': '浏览与搜索', 'zh-TW': '瀏覽與搜尋' },
+    'Explore services using categories, keywords, filters to find what you’re looking for.': {
+      'zh-CN': '通过分类、关键词和筛选条件浏览服务，找到你需要的。',
+      'zh-TW': '透過分類、關鍵字和篩選條件瀏覽服務，找到你需要的。',
+    },
+    'Get in touch': { 'zh-CN': '取得联系', 'zh-TW': '取得聯繫' },
+    'Reach out to your preferred freelancers to discuss your project.': {
+      'zh-CN': '联系中意的自由职业者，沟通你的项目。',
+      'zh-TW': '聯繫中意的自由工作者，溝通你的專案。',
+    },
+    'Place your order': { 'zh-CN': '下单', 'zh-TW': '下單' },
+    'Choose a Gig package or request a custom offer before providing your requirements.': {
+      'zh-CN': '选择服务套餐或申请定制报价，然后再提交你的需求。',
+      'zh-TW': '選擇服務方案或申請客製報價，然後再提交你的需求。',
+    },
+    'Review & approve': { 'zh-CN': '验收与确认', 'zh-TW': '驗收與確認' },
+    'Receive the delivery and share your feedback with the community.': {
+      'zh-CN': '收下交付成果，并把你的评价分享到社区。',
+      'zh-TW': '收下交付成果，並把你的評價分享到社群。',
+    },
+    'Start a project': { 'zh-CN': '开始一个项目', 'zh-TW': '開始一個專案' },
+    'TIPS TO THRIVE ON FIVERR': { 'zh-CN': '在 Fiverr 上做大做好的窍门', 'zh-TW': '在 Fiverr 上做大做好的訣竅' },
+    'Perfecting your search process will save you time and effort—and we’ve got the perfect tips.': {
+      'zh-CN': '把搜索流程理顺，能省下大量时间和精力——这里正好有几条实用建议。',
+      'zh-TW': '把搜尋流程理順，能省下大量時間和精力——這裡正好有幾條實用建議。',
+    },
+    'Freelancer reviews': { 'zh-CN': '自由职业者评价', 'zh-TW': '自由工作者評價' },
+    'Make the most of reviews and ratings to assess the quality of freelancers.': {
+      'zh-CN': '借助评价与评分判断自由职业者的水平。',
+      'zh-TW': '藉助評價與評分判斷自由工作者的水準。',
+    },
+    Portfolios: { 'zh-CN': '作品集', 'zh-TW': '作品集' },
+    'Check out samples of previous work to get an idea of their style and capabilities.': {
+      'zh-CN': '看看过往作品，了解对方的风格与能力。',
+      'zh-TW': '看看過往作品，了解對方的風格與能力。',
+    },
+    Communication: { 'zh-CN': '沟通', 'zh-TW': '溝通' },
+    'Message before ordering to align on project expectations and order with confidence.': {
+      'zh-CN': '下单前先沟通，对齐项目预期，下单更放心。',
+      'zh-TW': '下單前先溝通，對齊專案預期，下單更放心。',
+    },
+    'Custom offers': { 'zh-CN': '定制报价', 'zh-TW': '客製報價' },
+    'Get a Gig tailored to your unique needs with a custom offer that fits your project.': {
+      'zh-CN': '用贴合项目的定制报价，拿到为你单独定制的服务。',
+      'zh-TW': '用貼合專案的客製報價，拿到為你單獨訂製的服務。',
+    },
+    'Order-enhancing Extras': { 'zh-CN': '增强型附加服务', 'zh-TW': '增強型附加服務' },
+    'Review your package’s additional services, such as fast delivery or extra revisions.': {
+      'zh-CN': '确认套餐里的附加服务，例如加急交付或额外修改。',
+      'zh-TW': '確認方案裡的附加服務，例如加急交付或額外修改。',
+    },
+    'Fiverr’s app': { 'zh-CN': 'Fiverr 应用', 'zh-TW': 'Fiverr 應用' },
+    'Download Fiverr’s mobile app to keep up the productivity from wherever you are.': {
+      'zh-CN': '下载 Fiverr 移动应用，随时随地保持效率。',
+      'zh-TW': '下載 Fiverr 行動應用，隨時隨地保持效率。',
+    },
+    Inspiration: { 'zh-CN': '灵感', 'zh-TW': '靈感' },
+    'On the app, explore stunning works made on Fiverr to spark your next big idea.': {
+      'zh-CN': '在应用里逛逛 Fiverr 上的精彩作品，为下一个想法找灵感。',
+      'zh-TW': '在應用裡逛逛 Fiverr 上的精彩作品，為下一個想法找靈感。',
+    },
+    'TRUSTED BY MILLIONS OF SATISFIED CUSTOMERS': {
+      'zh-CN': '数百万满意客户的共同选择',
+      'zh-TW': '數百萬滿意客戶的共同選擇',
+    },
+    'Time frames & project prices are pre-set with Fiverr freelancers.': {
+      'zh-CN': '工期与项目价格在自由职业者的服务里都是预先标明的。',
+      'zh-TW': '工期與專案價格在自由工作者的服務裡都是預先標明的。',
+    },
+    'Payments are protected until your personal delivery approval.': {
+      'zh-CN': '在你本人确认交付之前，款项始终受到保护。',
+      'zh-TW': '在你本人確認交付之前，款項始終受到保護。',
+    },
+    '24/7 Customer Support is always available for your questions.': {
+      'zh-CN': '客服 7×24 小时在线，随时解答你的问题。',
+      'zh-TW': '客服 7×24 小時線上，隨時解答你的問題。',
+    },
+    'Take your first step, your way.': { 'zh-CN': '第一步，按你的方式走。', 'zh-TW': '第一步，按你的方式走。' },
+    'You can find the right Gig by browsing our full catalog, submitting a brief, or starting with a consultation.': {
+      'zh-CN': '你可以浏览完整目录、提交需求简报，或从一次咨询开始，找到合适的服务。',
+      'zh-TW': '你可以瀏覽完整目錄、提交需求簡報，或從一次諮詢開始，找到合適的服務。',
+    },
+    'Search our catalog': { 'zh-CN': '搜索我们的目录', 'zh-TW': '搜尋我們的目錄' },
+    'Explore 700+ services across different skills and industries, using filters to narrow your search.': {
+      'zh-CN': '浏览跨技能、跨行业的 700 多项服务，用筛选条件缩小区间。',
+      'zh-TW': '瀏覽跨技能、跨產業的 700 多項服務，用篩選條件縮小區間。',
+    },
+    'Browse by service →': { 'zh-CN': '按服务浏览 →', 'zh-TW': '依服務瀏覽 →' },
+    'Get tailored offers': { 'zh-CN': '获取量身报价', 'zh-TW': '取得量身報價' },
+    'Create a brief with help from AI and our algorithm will find you freelancers that fit your criteria': {
+      'zh-CN': '在 AI 协助下写一份需求简报，我们的算法会为你匹配符合要求的自由职业者',
+      'zh-TW': '在 AI 協助下寫一份需求簡報，我們的演算法會為你匹配符合要求的自由工作者',
+    },
+    'Post a project brief →': { 'zh-CN': '发布项目简报 →', 'zh-TW': '發布專案簡報 →' },
+    'Schedule a consultation': { 'zh-CN': '预约咨询', 'zh-TW': '預約諮詢' },
+    'Book a 1:1 meeting with a specialist to discuss your project, interview for an order, or figure out your next steps.': {
+      'zh-CN': '与专家预约一对一会议，讨论项目、面试接单人选，或梳理下一步。',
+      'zh-TW': '與專家預約一對一會議，討論專案、面試接單人選，或梳理下一步。',
+    },
+    'Start with a consultation →': { 'zh-CN': '从一次咨询开始 →', 'zh-TW': '從一次諮詢開始 →' },
+    'START WITH SOME INSPIRATION': { 'zh-CN': '先从找灵感开始', 'zh-TW': '先從找靈感開始' },
+    'Browse our most popular categories to find inspiration for your next project.': {
+      'zh-CN': '逛逛最热门的分类，为下一个项目寻找灵感。',
+      'zh-TW': '逛逛最熱門的分類，為下一個專案尋找靈感。',
+    },
+    'How can I trust sellers? Are there disclosures?': {
+      'zh-CN': '我该怎么信任卖家？需要额外披露或签约吗？',
+      'zh-TW': '我該怎麼信任賣家？需要額外揭露或簽約嗎？',
+    },
+    'Are there any safety measures I need to take with sellers (before and after placing my order)?': {
+      'zh-CN': '与卖家打交道时（下单前后）我需要注意哪些安全事项？',
+      'zh-TW': '與賣家打交道時（下單前後）我需要注意哪些安全事項？',
+    },
+    'What should I do if I have issues with a seller mid-order?': {
+      'zh-CN': '订单进行中与卖家产生纠纷怎么办？',
+      'zh-TW': '訂單進行中與賣家產生糾紛怎麼辦？',
+    },
+  });
+})((window.FiverrCN = window.FiverrCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Business, marketing, and branding guides': {
+      'zh-CN': '商业、营销与品牌指南',
+      'zh-TW': '商業、行銷與品牌指南',
+    },
+    'Everything you need to know to grow your business': {
+      'zh-CN': '业务增长需要知道的一切',
+      'zh-TW': '業務成長需要知道的一切',
+    },
+    'Practical online resources covering everything you need to know about digital marketing, video animation, writing and copywriting, programming and tech, graphics and design, and more!': {
+      'zh-CN': '实用的在线资源，覆盖数字营销、视频动画、写作与文案、编程与技术、图形与设计等你需要了解的内容！',
+      'zh-TW': '實用的線上資源，涵蓋數位行銷、影片動畫、寫作與文案、程式與技術、圖形與設計等你需要了解的內容！',
+    },
+    'Business guides': { 'zh-CN': '商业指南', 'zh-TW': '商業指南' },
+    'Writing and copywriting guides': { 'zh-CN': '写作与文案指南', 'zh-TW': '寫作與文案指南' },
+    'Cost Guides': { 'zh-CN': '费用指南', 'zh-TW': '費用指南' },
+    'Digital marketing guides': { 'zh-CN': '数字营销指南', 'zh-TW': '數位行銷指南' },
+    'Video animation guides': { 'zh-CN': '视频与动画指南', 'zh-TW': '影片與動畫指南' },
+    'Programming and tech guides': { 'zh-CN': '编程与技术指南', 'zh-TW': '程式與技術指南' },
+    'Graphics and design guides': { 'zh-CN': '图形与设计指南', 'zh-TW': '圖形與設計指南' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
