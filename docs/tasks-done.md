@@ -2,6 +2,12 @@
 
 > 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
 
+## 不升版（治理，2026-12-15）
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-34 | GreasyFork Listing 元信息优化（不升版） | `scripts/build.mjs` 脚本头补本地化双写：基础 `@name` / `@description` 改为英文，新增 `@name:zh-CN`、`@description:zh-CN` 承载「汉化 / 离线词典 / 简繁英切换 / 油猴」等中文检索词；补 `@compatible chrome/edge/firefox/safari`；`@match` 三站点与 `@grant none` 等既有契约不变 | `npm run check` 通过（1356 词条 / 92 规则）；`test:dom`、`test:bundle`、`version:check` 通过；产物头 `@version 0.1.17` 不变 |
+
 ## v0.1.17
 
 | 编号 | 任务 | 完成内容 | 验收证据 |
