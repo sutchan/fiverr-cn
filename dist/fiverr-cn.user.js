@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.4
+// @version      0.1.5
 // @description  将 fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -470,6 +470,16 @@
       'zh-TW': '分享職缺描述或想法，Mira 會為你尋找合適的人才。',
     },
     'Share with Mira': { 'zh-CN': '与 Mira 分享', 'zh-TW': '與 Mira 分享' },
+    'Welcome back,': { 'zh-CN': '欢迎回来，', 'zh-TW': '歡迎回來，' },
+    'MIRA · AI HEADHUNTER': { 'zh-CN': 'MIRA · AI 猎头', 'zh-TW': 'MIRA · AI 獵頭' },
+    'An edit': { 'zh-CN': '一项修改', 'zh-TW': '一項修改' },
+    'PROFILE PROGRESS': { 'zh-CN': '资料完善度', 'zh-TW': '資料完善度' },
+    'Complete it to get tailored suggestions.': { 'zh-CN': '完善后可获得个性化推荐。', 'zh-TW': '完善後可獲得個人化推薦。' },
+    'Complete Info': { 'zh-CN': '完善信息', 'zh-TW': '完善資訊' },
+    'Based on what you might be looking for': { 'zh-CN': '根据你可能在寻找的内容', 'zh-TW': '根據你可能在尋找的內容' },
+    'Keep exploring': { 'zh-CN': '继续探索', 'zh-TW': '繼續探索' },
+    'of your profile': { 'zh-CN': '的资料', 'zh-TW': '的資料' },
+    "You've added": { 'zh-CN': '已完善', 'zh-TW': '已完善' },
     'Prefer to speak with someone directly?': { 'zh-CN': '更想直接与人沟通？', 'zh-TW': '更想直接與人溝通？' },
     'Schedule a call': { 'zh-CN': '预约通话', 'zh-TW': '預約通話' },
     'Show more talent': { 'zh-CN': '查看更多人才', 'zh-TW': '查看更多人才' },
@@ -590,6 +600,20 @@
     "Fiverr's Choice": { 'zh-CN': 'Fiverr 精选', 'zh-TW': 'Fiverr 精選' },
     'Offers video consultations': { 'zh-CN': '提供视频咨询', 'zh-TW': '提供視訊諮詢' },
     'From': { 'zh-CN': '低至', 'zh-TW': '低至' },
+    'Gigs you may like': { 'zh-CN': '你可能喜欢的服务', 'zh-TW': '你可能喜歡的服務' },
+    'Verified Pro services in Project Management': { 'zh-CN': '项目管理领域的认证 Pro 服务', 'zh-TW': '專案管理領域的認證 Pro 服務' },
+    'Hand-vetted talent for all your professional needs.': { 'zh-CN': '为你所有专业需求精心筛选的人才。', 'zh-TW': '為你所有專業需求精心篩選的人才。' },
+    'Show All': { 'zh-CN': '查看全部', 'zh-TW': '查看全部' },
+    'freelancers': { 'zh-CN': '位自由职业者', 'zh-TW': '位自由工作者' },
+    'While browsing, click the heart icon to save to a list freelancers or services that stood out.': {
+      'zh-CN': '浏览时，点击爱心图标即可将出众的自由职业者或服务保存到列表。',
+      'zh-TW': '瀏覽時，點擊愛心圖示即可將出眾的自由工作者或服務儲存到清單。',
+    },
+    'All your hires in one place': { 'zh-CN': '所有雇佣记录，集中一处', 'zh-TW': '所有雇用紀錄，集中一處' },
+    'Hire freelancers and agencies to create a trusted network that you and other members are happy to go back to.': {
+      'zh-CN': '雇佣自由职业者和代理机构，建立你和其他成员都乐于再次合作的可靠网络。',
+      'zh-TW': '雇用自由工作者和代理機構，建立你和其他成員都樂於再次合作的可靠網路。',
+    },
     'All': { 'zh-CN': '全部', 'zh-TW': '全部' },
     'Minimalist': { 'zh-CN': '极简', 'zh-TW': '極簡' },
     'Modern': { 'zh-CN': '现代', 'zh-TW': '現代' },
@@ -847,6 +871,24 @@
     'PNG': { 'zh-CN': 'PNG', 'zh-TW': 'PNG' },
     'PSD': { 'zh-CN': 'PSD', 'zh-TW': 'PSD' },
     'SVG': { 'zh-CN': 'SVG', 'zh-TW': 'SVG' },
+    'Add your team by upgrading to Fiverr Pro Essential': { 'zh-CN': '升级到 Fiverr Pro Essential，添加你的团队', 'zh-TW': '升級到 Fiverr Pro Essential，新增你的團隊' },
+    'Current plan': { 'zh-CN': '当前方案', 'zh-TW': '目前方案' },
+    'Available to everyone': { 'zh-CN': '面向所有人开放', 'zh-TW': '開放給所有人' },
+    'Key benefits:': { 'zh-CN': '主要权益：', 'zh-TW': '主要權益：' },
+    'On-demand, global freelance talent': { 'zh-CN': '按需获取全球自由职业人才', 'zh-TW': '隨選取得全球自由工作人才' },
+    'Verified work history and client reviews': { 'zh-CN': '已验证的工作经历和客户评价', 'zh-TW': '已驗證的工作經歷和客戶評價' },
+    'Instant freelancer matching': { 'zh-CN': '即时匹配自由职业者', 'zh-TW': '即時匹配自由工作者' },
+    'Team account with unlimited members': { 'zh-CN': '成员数量不限的团队账户', 'zh-TW': '成員數量不限的團隊帳戶' },
+    "You're eligible for access": { 'zh-CN': '你符合开通资格', 'zh-TW': '你符合開通資格' },
+    'Maintain access with US$1,000+ in annual orders': { 'zh-CN': '年度订单满 US$1,000 即可继续使用', 'zh-TW': '年度訂單滿 US$1,000 即可繼續使用' },
+    'Everything on Fiverr, plus:': { 'zh-CN': '包含 Fiverr 全部功能，另加：', 'zh-TW': '包含 Fiverr 全部功能，另加：' },
+    'Vetted freelance talent': { 'zh-CN': '经过审核的自由职业人才', 'zh-TW': '經過審核的自由工作人才' },
+    '24/7 priority support': { 'zh-CN': '24/7 优先支持', 'zh-TW': '24/7 優先支援' },
+    'Team collaboration tools': { 'zh-CN': '团队协作工具', 'zh-TW': '團隊協作工具' },
+    "By upgrading my account, I agree to Fiverr Pro's": { 'zh-CN': '升级我的账户即表示我同意 Fiverr Pro 的', 'zh-TW': '升級我的帳戶即表示我同意 Fiverr Pro 的' },
+    'You can switch at any time.': { 'zh-CN': '你可以随时切换。', 'zh-TW': '你可以隨時切換。' },
+    'View all features': { 'zh-CN': '查看全部功能', 'zh-TW': '查看全部功能' },
+    'Upgrade to Fiverr Pro': { 'zh-CN': '升级到 Fiverr Pro', 'zh-TW': '升級到 Fiverr Pro' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));
 ((ns) => {
@@ -1364,6 +1406,13 @@
     { test: /^(.+) FAQs$/, 'zh-CN': '$1 常见问题', 'zh-TW': '$1 常見問題' },
     { test: /^Guides related to (.+)$/, 'zh-CN': '与 $1 相关的指南', 'zh-TW': '與 $1 相關的指南' },
     { test: /^Average rating based on approx\. (.+) reviews in this category$/, 'zh-CN': '本分类平均评分，基于约 $1 条评价', 'zh-TW': '本分類平均評分，基於約 $1 則評價' },
+    { test: /^Welcome back,\s*(.+?)[.!]?$/, 'zh-CN': '欢迎回来，$1。', 'zh-TW': '歡迎回來，$1。' },
+    { test: /^Hi (.+?), what are you hiring for\?$/, 'zh-CN': '你好 $1，你今天想招聘什么？', 'zh-TW': '你好 $1，你今天想招聘什麼？' },
+    { test: /^You['’]ve added ([\d.]+)% of your profile$/, 'zh-CN': '你的资料已完善 $1%', 'zh-TW': '你的資料已完善 $1%' },
+    { test: /^([\d.]+)% of your profile$/, 'zh-CN': '$1% 的资料', 'zh-TW': '$1% 的資料' },
+    { test: /^([\d,]+) freelancers?$/, 'zh-CN': '$1 位自由职业者', 'zh-TW': '$1 位自由工作者' },
+    { test: /^(\d+)-person account$/, 'zh-CN': '$1 人账户', 'zh-TW': '$1 人帳戶' },
+    { test: /^The account information linked to ([^\s,]+@[^\s,]+), including your order history and lists, will be part of a new team account\.$/, 'zh-CN': '关联到 $1 的账户信息（包括订单历史和列表）将成为新团队账户的一部分。', 'zh-TW': '關聯到 $1 的帳戶資訊（包括訂單歷史和清單）將成為新團隊帳戶的一部分。' },
   ];
   ns.dictionary.add(
     {

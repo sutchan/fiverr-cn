@@ -1,7 +1,7 @@
 /**
  * 词典：分类页、搜索结果页、筛选与 Gig 卡片
  * path: src/dict/listing.js
- * version: 0.1.3
+ * version: 0.1.5
  */
 ((ns) => {
   'use strict';
@@ -31,6 +31,20 @@
     "Fiverr's Choice": { 'zh-CN': 'Fiverr 精选', 'zh-TW': 'Fiverr 精選' },
     'Offers video consultations': { 'zh-CN': '提供视频咨询', 'zh-TW': '提供視訊諮詢' },
     'From': { 'zh-CN': '低至', 'zh-TW': '低至' },
+    'Gigs you may like': { 'zh-CN': '你可能喜欢的服务', 'zh-TW': '你可能喜歡的服務' },
+    'Verified Pro services in Project Management': { 'zh-CN': '项目管理领域的认证 Pro 服务', 'zh-TW': '專案管理領域的認證 Pro 服務' },
+    'Hand-vetted talent for all your professional needs.': { 'zh-CN': '为你所有专业需求精心筛选的人才。', 'zh-TW': '為你所有專業需求精心篩選的人才。' },
+    'Show All': { 'zh-CN': '查看全部', 'zh-TW': '查看全部' },
+    'freelancers': { 'zh-CN': '位自由职业者', 'zh-TW': '位自由工作者' },
+    'While browsing, click the heart icon to save to a list freelancers or services that stood out.': {
+      'zh-CN': '浏览时，点击爱心图标即可将出众的自由职业者或服务保存到列表。',
+      'zh-TW': '瀏覽時，點擊愛心圖示即可將出眾的自由工作者或服務儲存到清單。',
+    },
+    'All your hires in one place': { 'zh-CN': '所有雇佣记录，集中一处', 'zh-TW': '所有雇用紀錄，集中一處' },
+    'Hire freelancers and agencies to create a trusted network that you and other members are happy to go back to.': {
+      'zh-CN': '雇佣自由职业者和代理机构，建立你和其他成员都乐于再次合作的可靠网络。',
+      'zh-TW': '雇用自由工作者和代理機構，建立你和其他成員都樂於再次合作的可靠網路。',
+    },
     'All': { 'zh-CN': '全部', 'zh-TW': '全部' },
     'Minimalist': { 'zh-CN': '极简', 'zh-TW': '極簡' },
     'Modern': { 'zh-CN': '现代', 'zh-TW': '現代' },

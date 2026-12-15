@@ -1,7 +1,7 @@
 /**
  * 词典：公开页面 UI、Gig / 卖家主页 / 注册与入驻补充
  * path: src/dict/pages-plus.js
- * version: 0.1.3
+ * version: 0.1.5
  */
 ((ns) => {
   'use strict';
@@ -112,5 +112,23 @@
     'PNG': { 'zh-CN': 'PNG', 'zh-TW': 'PNG' },
     'PSD': { 'zh-CN': 'PSD', 'zh-TW': 'PSD' },
     'SVG': { 'zh-CN': 'SVG', 'zh-TW': 'SVG' },
+    'Add your team by upgrading to Fiverr Pro Essential': { 'zh-CN': '升级到 Fiverr Pro Essential，添加你的团队', 'zh-TW': '升級到 Fiverr Pro Essential，新增你的團隊' },
+    'Current plan': { 'zh-CN': '当前方案', 'zh-TW': '目前方案' },
+    'Available to everyone': { 'zh-CN': '面向所有人开放', 'zh-TW': '開放給所有人' },
+    'Key benefits:': { 'zh-CN': '主要权益：', 'zh-TW': '主要權益：' },
+    'On-demand, global freelance talent': { 'zh-CN': '按需获取全球自由职业人才', 'zh-TW': '隨選取得全球自由工作人才' },
+    'Verified work history and client reviews': { 'zh-CN': '已验证的工作经历和客户评价', 'zh-TW': '已驗證的工作經歷和客戶評價' },
+    'Instant freelancer matching': { 'zh-CN': '即时匹配自由职业者', 'zh-TW': '即時匹配自由工作者' },
+    'Team account with unlimited members': { 'zh-CN': '成员数量不限的团队账户', 'zh-TW': '成員數量不限的團隊帳戶' },
+    "You're eligible for access": { 'zh-CN': '你符合开通资格', 'zh-TW': '你符合開通資格' },
+    'Maintain access with US$1,000+ in annual orders': { 'zh-CN': '年度订单满 US$1,000 即可继续使用', 'zh-TW': '年度訂單滿 US$1,000 即可繼續使用' },
+    'Everything on Fiverr, plus:': { 'zh-CN': '包含 Fiverr 全部功能，另加：', 'zh-TW': '包含 Fiverr 全部功能，另加：' },
+    'Vetted freelance talent': { 'zh-CN': '经过审核的自由职业人才', 'zh-TW': '經過審核的自由工作人才' },
+    '24/7 priority support': { 'zh-CN': '24/7 优先支持', 'zh-TW': '24/7 優先支援' },
+    'Team collaboration tools': { 'zh-CN': '团队协作工具', 'zh-TW': '團隊協作工具' },
+    "By upgrading my account, I agree to Fiverr Pro's": { 'zh-CN': '升级我的账户即表示我同意 Fiverr Pro 的', 'zh-TW': '升級我的帳戶即表示我同意 Fiverr Pro 的' },
+    'You can switch at any time.': { 'zh-CN': '你可以随时切换。', 'zh-TW': '你可以隨時切換。' },
+    'View all features': { 'zh-CN': '查看全部功能', 'zh-TW': '查看全部功能' },
+    'Upgrade to Fiverr Pro': { 'zh-CN': '升级到 Fiverr Pro', 'zh-TW': '升級到 Fiverr Pro' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

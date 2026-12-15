@@ -1,7 +1,7 @@
 /**
  * 词典：动态规则（时间、数量、价格标签、评价与页面标题）
  * path: src/dict/patterns.js
- * version: 0.1.3
+ * version: 0.1.5
  *
  * 规则约束：禁止 g / y 标记；模板使用 $1..$n 捕获；顺序即优先级。
  */
@@ -87,6 +87,15 @@
     { test: /^(.+) FAQs$/, 'zh-CN': '$1 常见问题', 'zh-TW': '$1 常見問題' },
     { test: /^Guides related to (.+)$/, 'zh-CN': '与 $1 相关的指南', 'zh-TW': '與 $1 相關的指南' },
     { test: /^Average rating based on approx\. (.+) reviews in this category$/, 'zh-CN': '本分类平均评分，基于约 $1 条评价', 'zh-TW': '本分類平均評分，基於約 $1 則評價' },
+
+    // 登录后首页与账户弹层
+    { test: /^Welcome back,\s*(.+?)[.!]?$/, 'zh-CN': '欢迎回来，$1。', 'zh-TW': '歡迎回來，$1。' },
+    { test: /^Hi (.+?), what are you hiring for\?$/, 'zh-CN': '你好 $1，你今天想招聘什么？', 'zh-TW': '你好 $1，你今天想招聘什麼？' },
+    { test: /^You['’]ve added ([\d.]+)% of your profile$/, 'zh-CN': '你的资料已完善 $1%', 'zh-TW': '你的資料已完善 $1%' },
+    { test: /^([\d.]+)% of your profile$/, 'zh-CN': '$1% 的资料', 'zh-TW': '$1% 的資料' },
+    { test: /^([\d,]+) freelancers?$/, 'zh-CN': '$1 位自由职业者', 'zh-TW': '$1 位自由工作者' },
+    { test: /^(\d+)-person account$/, 'zh-CN': '$1 人账户', 'zh-TW': '$1 人帳戶' },
+    { test: /^The account information linked to ([^\s,]+@[^\s,]+), including your order history and lists, will be part of a new team account\.$/, 'zh-CN': '关联到 $1 的账户信息（包括订单历史和列表）将成为新团队账户的一部分。', 'zh-TW': '關聯到 $1 的帳戶資訊（包括訂單歷史和清單）將成為新團隊帳戶的一部分。' },
   ];
 
   ns.dictionary.add(

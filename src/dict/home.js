@@ -1,7 +1,7 @@
 /**
  * 词典：首页与市场引导
  * path: src/dict/home.js
- * version: 0.1.1
+ * version: 0.1.5
  */
 ((ns) => {
   'use strict';
@@ -32,6 +32,16 @@
       'zh-TW': '分享職缺描述或想法，Mira 會為你尋找合適的人才。',
     },
     'Share with Mira': { 'zh-CN': '与 Mira 分享', 'zh-TW': '與 Mira 分享' },
+    'Welcome back,': { 'zh-CN': '欢迎回来，', 'zh-TW': '歡迎回來，' },
+    'MIRA · AI HEADHUNTER': { 'zh-CN': 'MIRA · AI 猎头', 'zh-TW': 'MIRA · AI 獵頭' },
+    'An edit': { 'zh-CN': '一项修改', 'zh-TW': '一項修改' },
+    'PROFILE PROGRESS': { 'zh-CN': '资料完善度', 'zh-TW': '資料完善度' },
+    'Complete it to get tailored suggestions.': { 'zh-CN': '完善后可获得个性化推荐。', 'zh-TW': '完善後可獲得個人化推薦。' },
+    'Complete Info': { 'zh-CN': '完善信息', 'zh-TW': '完善資訊' },
+    'Based on what you might be looking for': { 'zh-CN': '根据你可能在寻找的内容', 'zh-TW': '根據你可能在尋找的內容' },
+    'Keep exploring': { 'zh-CN': '继续探索', 'zh-TW': '繼續探索' },
+    'of your profile': { 'zh-CN': '的资料', 'zh-TW': '的資料' },
+    "You've added": { 'zh-CN': '已完善', 'zh-TW': '已完善' },
     'Prefer to speak with someone directly?': { 'zh-CN': '更想直接与人沟通？', 'zh-TW': '更想直接與人溝通？' },
     'Schedule a call': { 'zh-CN': '预约通话', 'zh-TW': '預約通話' },
     'Show more talent': { 'zh-CN': '查看更多人才', 'zh-TW': '查看更多人才' },
