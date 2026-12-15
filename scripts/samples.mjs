@@ -95,4 +95,7 @@ export const SAMPLES = [
   ['Millionaire Milestone Club', 'zh-TW', '百萬里程碑俱樂部'],
   ['See upcoming events', 'zh-CN', '查看即将开始的活动'],
   ['Peer support', 'zh-CN', '同行支持'],
+  ['Fiverr Customer Support', 'zh-CN', 'Fiverr 客户支持'],
+  ['Ask a question...', 'zh-TW', '輸入問題...'],
+  ['Powered by Forethought', 'zh-CN', '由 Forethought 提供支持'],
 ];

@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/fiverr-cn
 // @downloadURL  https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
 // @updateURL    https://github.com/sutchan/fiverr-cn/releases/latest/download/fiverr-cn.user.js
-// @version      0.1.12
+// @version      0.1.13
 // @description  将 fiverr.com 与 mira.fiverr.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1252,6 +1252,14 @@
     'Contact Support for help with your account, orders, or payments.': { 'zh-CN': '联系支持团队，获取账户、订单或付款方面的帮助。', 'zh-TW': '聯絡支援團隊，取得帳戶、訂單或付款方面的協助。' },
     'Support tickets': { 'zh-CN': '支持工单', 'zh-TW': '支援工單' },
     'Track and manage your requests with Customer Support.': { 'zh-CN': '跟踪并管理与客户支持团队的请求。', 'zh-TW': '追蹤並管理與客戶支援團隊的請求。' },
+    'Fiverr Customer Support': { 'zh-CN': 'Fiverr 客户支持', 'zh-TW': 'Fiverr 客戶支援' },
+    'Chat content may be shared with trusted third-party providers to assist you. Please avoid sharing sensitive information in messages, images, or files.': {
+      'zh-CN': '聊天内容可能会与协助提供服务的可信第三方共享。请勿在消息、图片或文件中分享敏感信息。',
+      'zh-TW': '聊天內容可能會與協助提供服務的可信第三方分享。請勿在訊息、圖片或檔案中分享敏感資訊。',
+    },
+    'Thinking...': { 'zh-CN': '思考中...', 'zh-TW': '思考中...' },
+    'Ask a question...': { 'zh-CN': '输入问题...', 'zh-TW': '輸入問題...' },
+    'Powered by Forethought': { 'zh-CN': '由 Forethought 提供支持', 'zh-TW': '由 Forethought 提供支援' },
     'Edit your profile overview': { 'zh-CN': '编辑你的资料概览', 'zh-TW': '編輯你的資料概覽' },
     'Knowing more about your goals helps us tailor your experience to ensure you achieve them.': { 'zh-CN': '了解你的目标有助于我们为你量身定制体验，帮助你实现目标。', 'zh-TW': '了解你的目標有助於我們為你量身打造體驗，幫助你實現目標。' },
     'What do you plan to do at Fiverr?': { 'zh-CN': '你打算在 Fiverr 做什么？', 'zh-TW': '你打算在 Fiverr 做什麼？' },

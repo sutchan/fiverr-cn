@@ -2,6 +2,13 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.1.13] - 2026-12-15
+
+### 新增
+
+- 补齐客服聊天悬浮窗：`Fiverr Customer Support`、第三方共享提示、`Thinking...`、`Ask a question...` 与 `Powered by Forethought`。
+- 词典增至 1173 条，动态规则保持 75 条。
+
 ## [0.1.12] - 2026-12-15
 
 ### 新增
