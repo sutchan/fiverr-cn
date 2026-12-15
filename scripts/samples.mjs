@@ -83,4 +83,9 @@ export const SAMPLES = [
   ['No invoices yet...', 'zh-CN', '还没有发票……'],
   ['Showing 0 results.', 'zh-CN', '显示 0 条结果。'],
   ['Search by invoice or order number', 'zh-TW', '依發票或訂單號搜尋'],
+  ['Full name', 'zh-CN', '姓名'],
+  ['Tax ID', 'zh-CN', '税务识别号'],
+  ['Invoices', 'zh-TW', '發票'],
+  ['I want to get invoices via email as well.', 'zh-CN', '我还希望通过电子邮件接收发票。'],
+  ['You will find your invoices under the Billing history tab.', 'zh-CN', '你可以在账单历史标签页中找到发票。'],
 ];

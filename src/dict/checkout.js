@@ -64,5 +64,15 @@
     'No invoices yet...': { 'zh-CN': '还没有发票……', 'zh-TW': '還沒有發票……' },
     'Ready to place an order?': { 'zh-CN': '准备下单了吗？', 'zh-TW': '準備下單了嗎？' },
     'Make sure your billing info is up to date.': { 'zh-CN': '请确保你的账单信息是最新的。', 'zh-TW': '請確保你的帳單資訊是最新的。' },
+    'Full name': { 'zh-CN': '姓名', 'zh-TW': '姓名' },
+    'Company name': { 'zh-CN': '公司名称', 'zh-TW': '公司名稱' },
+    'State/Region': { 'zh-CN': '州/省/地区', 'zh-TW': '州/省/地區' },
+    'Street or POB': { 'zh-CN': '街道或邮政信箱', 'zh-TW': '街道或郵政信箱' },
+    'Tax ID': { 'zh-CN': '税务识别号', 'zh-TW': '稅務識別號' },
+    'Invoices': { 'zh-CN': '发票', 'zh-TW': '發票' },
+    'You will find your invoices under the': { 'zh-CN': '你可以在', 'zh-TW': '你可以在' },
+    'You will find your invoices under the Billing history tab.': { 'zh-CN': '你可以在账单历史标签页中找到发票。', 'zh-TW': '你可以在帳單歷史標籤頁中找到發票。' },
+    'tab.': { 'zh-CN': '标签页中找到发票。', 'zh-TW': '標籤頁中找到發票。' },
+    'I want to get invoices via email as well.': { 'zh-CN': '我还希望通过电子邮件接收发票。', 'zh-TW': '我還希望透過電子郵件接收發票。' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

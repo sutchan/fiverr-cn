@@ -1,6 +1,6 @@
 {
   "name": "fiverr-cn",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "为 fiverr.com 提供实时中文翻译的 Tampermonkey 油猴脚本",
   "type": "module",
   "private": true,

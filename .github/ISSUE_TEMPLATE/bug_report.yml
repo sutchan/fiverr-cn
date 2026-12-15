@@ -43,7 +43,7 @@ body:
     attributes:
       label: 脚本版本
       description: 在 Tampermonkey 管理面板查看。
-      placeholder: 0.1.9
+      placeholder: 0.1.10
     validations:
       required: true
   - type: input
