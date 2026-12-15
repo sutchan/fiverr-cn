@@ -7,6 +7,7 @@
 | 编号 | 任务 | 完成内容 | 验收证据 |
 |------|------|----------|----------|
 | T-35 | GreasyFork Listing 元信息优化（不升版） | `scripts/build.mjs` 脚本头：基础 `@name` / `@description` 使用中文（承载「汉化 / 离线词典 / 简繁英切换 / 油猴」检索词），新增 `@name:en` / `@description:en` 英文兜底；补 `@compatible chrome/edge/firefox/safari`；`@match` 三站点与 `@grant none` 等既有契约不变 | `npm run check` 通过（1461 词条 / 92 规则）；`test:dom`、`test:bundle`、`version:check` 通过；产物随 0.1.18 重建 |
+| T-36 | 仓库 README / About 关键词对齐（不升版） | README 首屏标语与 banner alt、`package.json` 描述、关键词尾注对齐 GF 新中文名「Fiverr 汉化脚本（离线词典·简繁英切换）」与英文 Fiverr Chinese Translator；补「离线词典 / 简繁英切换 / 油猴」检索词 | build / check / version:check / test:dom / test:bundle 通过；词典 1461 / 92，版本 0.1.18 |
 
 ## v0.1.18
 

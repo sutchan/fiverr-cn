@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="docs/assets/banner.svg" alt="Fiverr 中文翻译 · Tampermonkey 用户脚本" width="100%">
+  <img src="docs/assets/banner.svg" alt="Fiverr 汉化脚本（离线词典·简繁英切换）· Tampermonkey 油猴脚本" width="100%">
 </div>
 
 <div align="center">
 
-**把 fiverr.com 的英文界面实时翻译成中文**  
+**Fiverr 汉化脚本（离线词典·简繁英切换）**  
 本地词典 · 零网络请求 · 简 / 繁 / EN 三态 · 动态页面跟随
 
 <p>
@@ -233,3 +233,5 @@ dist/fiverr-cn.user.js    构建产物（入库）
 ---
 
 > 本项目为个人学习与使用的中文界面辅助工具，与 Fiverr International Ltd. 无隶属关系。Fiverr 名称与界面文案版权归其权利人所有。
+
+<sub>关键词：Fiverr 汉化 · Fiverr 中文 · Fiverr 翻译 · Fiverr 中文插件 · Fiverr 中文化 · 离线词典 · 简繁英切换 · 油猴脚本 · Tampermonkey 用户脚本 · Fiverr Chinese Translator · userscript</sub>

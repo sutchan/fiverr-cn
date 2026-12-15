@@ -1,7 +1,7 @@
 {
   "name": "fiverr-cn",
   "version": "0.1.18",
-  "description": "为 fiverr.com 提供实时中文翻译的 Tampermonkey 油猴脚本",
+  "description": "Fiverr 汉化脚本（离线词典·简繁英切换）：内置离线本地词典，零网络请求，只翻界面不翻 Gig 标题、评价与聊天内容的 Tampermonkey 油猴脚本",
   "type": "module",
   "private": true,
   "repository": {
