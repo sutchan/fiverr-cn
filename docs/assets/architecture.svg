@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-label="fiverr-cn 工作流程：页面加载、挑战页判断、词典与面板、扫描翻译、MutationObserver 循环">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1dbf73"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa7a0"/>
+    </marker>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10231a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="300" rx="14" fill="#f7faf8"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+    <!-- main row -->
+    <g filter="url(#soft)">
+      <rect x="32" y="72" width="144" height="64" rx="10" fill="#ffffff" stroke="#dbe6df"/>
+      <rect x="208" y="72" width="176" height="64" rx="10" fill="#ffffff" stroke="#dbe6df"/>
+      <rect x="416" y="72" width="186" height="64" rx="10" fill="#ffffff" stroke="#dbe6df"/>
+      <rect x="634" y="72" width="168" height="64" rx="10" fill="#ffffff" stroke="#dbe6df"/>
+      <rect x="834" y="72" width="234" height="64" rx="10" fill="#ffffff" stroke="#1dbf73" stroke-width="1.6"/>
+    </g>
+
+    <g font-size="16" font-weight="700" fill="#222325" text-anchor="middle">
+      <text x="104" y="110">页面加载</text>
+      <text x="296" y="100">PerimeterX</text>
+      <text x="296" y="120">挑战页？</text>
+      <text x="509" y="100">加载词典</text>
+      <text x="509" y="120">与本地偏好</text>
+      <text x="718" y="100">挂载控制</text>
+      <text x="718" y="120">面板</text>
+      <text x="951" y="100">扫描文本 / 属性</text>
+      <text x="951" y="120">词条 → 规则 → DOM</text>
+    </g>
+
+    <!-- arrows main -->
+    <g stroke="#1dbf73" stroke-width="2" fill="none">
+      <line x1="176" y1="104" x2="202" y2="104" marker-end="url(#arrow)"/>
+      <line x1="384" y1="104" x2="410" y2="104" marker-end="url(#arrow)"/>
+      <line x1="602" y1="104" x2="628" y2="104" marker-end="url(#arrow)"/>
+      <line x1="802" y1="104" x2="828" y2="104" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- challenge branch -->
+    <line x1="296" y1="136" x2="296" y2="182" stroke="#c45a5a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+    <rect x="208" y="188" width="176" height="52" rx="10" fill="#fff5f5" stroke="#e7b8b8"/>
+    <text x="296" y="219" font-size="15" font-weight="700" fill="#a94444" text-anchor="middle">退出，不注入</text>
+    <text x="388" y="162" font-size="12" fill="#a94444" text-anchor="middle">是</text>
+    <text x="398" y="64" font-size="12" fill="#1dbf73" text-anchor="middle">否</text>
+
+    <!-- feedback loop -->
+    <line x1="951" y1="136" x2="951" y2="180" stroke="#1dbf73" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="834" y="186" width="234" height="66" rx="10" fill="#eaf8f0" stroke="#b7e6cc"/>
+    <text x="951" y="210" font-size="13" font-weight="700" fill="#167a4c" text-anchor="middle">MutationObserver</text>
+    <text x="951" y="228" font-size="12" fill="#3d6b55" text-anchor="middle">React 重渲染 / 异步加载</text>
+    <text x="951" y="244" font-size="12" fill="#3d6b55" text-anchor="middle">→ 重新扫描</text>
+    <path d="M1068 220 L1092 220 L1092 104 L1072 104" fill="none" stroke="#1dbf73" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+    <!-- note -->
+    <text x="32" y="280" font-size="12" fill="#7b8a82">灰色分支只做退出保护；主链路只改写界面文案，不触碰用户生成内容与表单值。</text>
+  </g>
+</svg>

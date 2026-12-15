@@ -103,18 +103,7 @@ npm run build
 
 ## 工作原理
 
-```mermaid
-flowchart LR
-  A[页面加载] --> B{PerimeterX 挑战页?}
-  B -- 是 --> X[退出，不注入]
-  B -- 否 --> C[加载词典与本地偏好]
-  C --> D[挂载控制面板]
-  D --> E[扫描文本节点与展示属性]
-  E --> F[精确词条 → 正则规则 → 保留原文]
-  F --> G[写入 textContent / 属性]
-  G --> H[MutationObserver 监听 React 重渲染]
-  H --> E
-```
+![工作流程](docs/assets/architecture.svg)
 
 1. **精确词条**：稳定 UI 文案按页面域拆分到 `src/dict/*.js`，大小写不敏感，查询前统一弯引号、不换行空格与零宽字符。
 2. **正则规则**：带数字、日期、复数、动态计数的文案走 `src/dict/patterns.js`，规则不使用 `g` / `y`，避免 `lastIndex` 状态污染。
