@@ -6,6 +6,7 @@
 
 | 编号 | 任务 | 完成内容 | 验收证据 |
 |------|------|----------|----------|
+| T-45 | GitHub Actions 发布链路改造 | `check.yml` 新增 `release` job（`needs: check`、仅 `push main`、`contents: write`），全绿后调用可复用 `release.yml`；`release.yml` 增加 `workflow_call` 入口，自动按 `VERSION` 补建 `vX.Y.Z` 附注标签并发布 Release，已有标签且已有 Release 时跳过；保留 `push tags` 手动入口并校验标签与 `VERSION` 一致 | YAML 结构校验通过；本地 `npm run check` / `version:check` / `test:bundle` 全绿；推送后 `check` 与 `release` job 需在 Actions 页确认 |
 | T-44 | 搜索页、成功案例站与 Mira 首页补译（0.2.6） | 新增 `search-results.js`（2 规则）、`success-spotlights.js`（15 条）；`mira.js` 补 7 段 FAQ 正文；确认搜索页筛选标签与 Mira 提问标题此前已覆盖 | `npm run check` 通过（1796 词条 / 102 规则 / 55 模块）；`npm test`、`version:check` 通过；产物 282,894 字节 |
 
 ## v0.2.5

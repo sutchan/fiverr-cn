@@ -1,15 +1,25 @@
 name: release
 
+# 两个入口：
+#   1. push tag v*.*.*  —— 手动打标后的发布通道（幂等，可重跑）
+#   2. workflow_call    —— 由 check 工作流在 CI 全绿后调用：
+#                          VERSION 还没打标签时自动补建标签并发布，已发布则跳过
 on:
   push:
     tags:
       - 'v*.*.*'
+  workflow_call:
+    inputs:
+      auto_tag:
+        description: 标签不存在时按 VERSION 自动创建并推送
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -18,6 +28,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -31,23 +43,69 @@ jobs:
       - run: npm run test:dom
       - run: npm run test:bundle
 
-      - name: Verify tag matches VERSION
+      # 解析目标标签，并判断远端是否已存在同名标签（重复发版的主要防线）
+      - name: Resolve target tag
+        id: target
         shell: bash
         run: |
-          tag_version="${GITHUB_REF_NAME#v}"
+          file_version="$(tr -d '[:space:]' < VERSION)"
+
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+            mode="tag"
+          else
+            tag="v${file_version}"
+            mode="auto"
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null 2>&1; then
+            exists="true"
+          else
+            exists="false"
+          fi
+
+          {
+            echo "tag=${tag}"
+            echo "version=${tag#v}"
+            echo "mode=${mode}"
+            echo "exists=${exists}"
+          } >> "$GITHUB_OUTPUT"
+          echo "目标标签 ${tag}（mode=${mode}，远端已存在=${exists}）"
+
+      - name: Verify tag matches VERSION
+        if: steps.target.outputs.mode == 'tag'
+        shell: bash
+        run: |
+          tag_version="${{ steps.target.outputs.version }}"
           file_version="$(tr -d '[:space:]' < VERSION)"
           if [ "$tag_version" != "$file_version" ]; then
-            echo "::error::tag ${GITHUB_REF_NAME} does not match VERSION ${file_version}"
+            echo "::error::tag ${tag_version} 与 VERSION ${file_version} 不一致"
             exit 1
           fi
 
+      - name: Detect existing release
+        id: gate
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ steps.target.outputs.tag }}"
+          if [ "${{ steps.target.outputs.exists }}" = "true" ] && gh release view "$tag" >/dev/null 2>&1; then
+            echo "::notice::${tag} 已发布，跳过本次发布"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Verify build output is committed
+        if: steps.gate.outputs.skip == 'false'
         run: git diff --exit-code
 
       - name: Build release notes from CHANGELOG
+        if: steps.gate.outputs.skip == 'false'
         shell: bash
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version="${{ steps.target.outputs.version }}"
           mkdir -p .tmp
           awk -v ver="$version" '
             $0 ~ "^## \\[" ver "\\]" { capture=1; next }
@@ -55,17 +113,34 @@ jobs:
             capture { print }
           ' CHANGELOG.md > .tmp/release-notes.md
           if [ ! -s .tmp/release-notes.md ]; then
-            echo "::error::CHANGELOG.md has no section for ${version}"
+            echo "::error::CHANGELOG.md 缺少 ${version} 的段落"
             exit 1
           fi
 
+      # 自动补建标签：CI 全绿后 main 上的 VERSION 还没打过标签时由这里补上
+      - name: Create and push tag
+        if: steps.gate.outputs.skip == 'false' && steps.target.outputs.exists == 'false'
+        shell: bash
+        run: |
+          if [ "${{ steps.target.outputs.mode }}" = "auto" ] && [ "${{ inputs.auto_tag }}" != "true" ]; then
+            echo "::error::自动创建标签需在调用方显式开启 auto_tag"
+            exit 1
+          fi
+          tag="${{ steps.target.outputs.tag }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "fiverr-cn $tag"
+          git push origin "refs/tags/${tag}"
+
       - name: Create or update GitHub Release
+        if: steps.gate.outputs.skip == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="$GITHUB_REF_NAME"
+          tag="${{ steps.target.outputs.tag }}"
           asset="dist/fiverr-cn.user.js"
+
           if [[ "$tag" == *-* ]]; then
             prerelease="true"
           else

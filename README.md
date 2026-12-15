@@ -191,7 +191,7 @@ npm run test:bundle  # 直接执行生产构建，验证入口与首屏翻译
 npm test             # check + dom-test + bundle-test
 ```
 
-发布前同时运行 `npm run build`，确保 `dist/` 与源码一致。CI 配置见 [`.github/workflows/check.yml`](.github/workflows/check.yml)。
+发布前同时运行 `npm run build`，确保 `dist/` 与源码一致。CI 见 [`check.yml`](.github/workflows/check.yml)：`check` job 全绿后，`release` job 会按 `VERSION` 自动补建 `vX.Y.Z` 标签并发布 GitHub Release（附 `dist/fiverr-cn.user.js`），已发布的版本自动跳过。细节见[发布流程](docs/发布流程.md)。
 
 ## 目录
 
