@@ -1,6 +1,6 @@
 # 文档索引
 
-本目录是 fiverr-cn 的完整文档体系。任务状态以 [tasks.md](tasks.md) 为唯一来源；已完成任务归档到 [tasks-done.md](tasks-done.md)，两文档不重复。
+本目录是 fiverr-cn 的完整文档体系。任务状态以 [tasks.md](tasks.md) 为唯一来源；已完成任务归档到 [tasks-done.md](tasks-done.md)，两文档不重复；接力交接状态记录于 [STATE.md](STATE.md)，只记停靠点 / 下一步 / 已知坑，不维护任务项。
 
 ## 建议阅读路径
 
@@ -27,12 +27,14 @@
 | [路线图](路线图.md) | 版本规划、Backlog、非目标 | 每个版本开始前 |
 | [任务清单](tasks.md) | 当前进行中与待办（SSOT） | 任务状态变化 |
 | [已完成任务](tasks-done.md) | 按版本归档的完成记录 | 任务验收后 |
+| [接力状态](STATE.md) | 每轮交接：停靠点 / 下一步 / 已知坑（不维护任务项） | 每轮结束 |
 
 ## 根目录与 .github 文档
 
 | 文档 | 内容 |
 |------|------|
 | [README](../README.md) | 项目介绍、安装、使用、开发命令 |
+| [PROMPT](../PROMPT.md) | 接力执行指令：任务推进、门禁与停止条件（接手项目 / 执行任务前阅读） |
 | [CONTRIBUTING](../.github/CONTRIBUTING.md) | 贡献流程、代码规范、PR 清单 |
 | [SUPPORT](../.github/SUPPORT.md) | 获取帮助、问题反馈与安全报告入口 |
 | [SECURITY](../SECURITY.md) | 漏洞报告、安全模型、隐私边界 |

@@ -2,6 +2,17 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.14] - 2026-12-18
+
+### 新增
+
+- 根目录新增 `PROMPT.md`：项目接力执行指令专用版，明确唯一任务源、接力状态、写操作确认、隐私红线、PerimeterX 实页回归边界与本地验收门禁。
+- 新增 `docs/STATE.md`：记录每轮交接状态（上轮停靠点 / 下一步 / 已知坑），与 `docs/tasks.md`（任务唯一源）、`docs/tasks-done.md`（归档）分工；已在 `docs/README.md` 索引登记。
+
+### 变更
+
+- 版本号按文档变更 bump 至 0.2.14，同步 `VERSION` / `package.json` / `package-lock.json` / `README` / `docs/tasks.md` / `docs/发布流程.md` 槽位，重建 `dist/fiverr-cn.user.js`。
+
 ## [0.2.13] - 2026-12-16
 
 ### 变更
