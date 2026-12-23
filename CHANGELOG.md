@@ -2,6 +2,19 @@
 
 本项目遵循 [SemVer](https://semver.org/lang/zh-CN/)，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。版本号唯一来源为根目录 `VERSION`。
 
+## [0.2.15] - 2026-12-23
+
+### 新增
+
+- 卖家公开主页（个人资料页）补 10 条词条：`Seller details`、`Top Rated Seller`、`Highly rated`、`Repeat clients`、`High response rate`、`Offers consultations`、`Reviews as Seller`、`Work samples`、`Languages spoken`、`Location`。
+- `patterns.js` 新增 8 条带数值的响应时间规则：`Response time: <n> hour(s)/minute(s)/day(s)`、`Response time: within an hour` / `within a few hours`，以及 `Avg. response time: <n> hour(s)/minute(s)/day(s)`，覆盖任意卖家的响应时间而不写死数值。
+- 第二批规则：`Based on (approx.) N reviews` 评价统计句、`Highly rated for X` 好评标签（保留能力项原文）；`profile.js` 补 `Reviews as Buyer`。
+
+### 说明
+
+- 匿名访问 `/xepin` 返回 404，分类页与主页在浏览器内被 PerimeterX 人机验证拦截（`ERRCODE PXCR10002539`），`curl` 带 Chrome UA 亦为 403，故两批均按静态比对补入，未做实页核对；个别措辞与真实页面不符的部分随 T-55 校正。
+- 词典 **1907 条 / 112 规则 / 59 模块**，产物字节数以构建后 README 为准。
+
 ## [0.2.14] - 2026-12-18
 
 ### 新增

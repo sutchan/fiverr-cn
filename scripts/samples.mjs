@@ -122,4 +122,13 @@ export const SAMPLES = [
   ['Fiverr Customer Support', 'zh-CN', 'Fiverr 客户支持'],
   ['Ask a question...', 'zh-TW', '輸入問題...'],
   ['Powered by Forethought', 'zh-CN', '由 Forethought 提供支持'],
+  ['Seller details', 'zh-CN', '卖家详情'],
+  ['Top Rated Seller', 'zh-TW', '頂級賣家'],
+  ['Repeat clients', 'zh-TW', '回頭客'],
+  ['Languages spoken', 'zh-CN', '使用语言'],
+  ['Response time: 1 hour', 'zh-CN', '响应时间：1 小时'],
+  ['Avg. response time: 2 hours', 'zh-TW', '平均回應時間：2 小時'],
+  ['Based on 128 reviews', 'zh-CN', '基于 128 条评价'],
+  ['Highly rated for Communication', 'zh-TW', '在 Communication 方面廣受好評'],
+  ['Reviews as Buyer', 'zh-CN', '作为买家的评价'],
 ];

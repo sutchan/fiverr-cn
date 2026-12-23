@@ -127,6 +127,20 @@
 
     // Fiverr Pro 寻源报价按钮：Continue (CN¥1,398 CN¥696)
     { test: /^Continue \((.+)\)$/, 'zh-CN': '继续（$1）', 'zh-TW': '繼續（$1）' },
+
+    // 卖家主页响应时间（带数值，卖家各不相同）
+    { test: /^Response time:\s*(\d+)\s+hours?$/, 'zh-CN': '响应时间：$1 小时', 'zh-TW': '回應時間：$1 小時' },
+    { test: /^Response time:\s*(\d+)\s+minutes?$/, 'zh-CN': '响应时间：$1 分钟', 'zh-TW': '回應時間：$1 分鐘' },
+    { test: /^Response time:\s*(\d+)\s+days?$/, 'zh-CN': '响应时间：$1 天', 'zh-TW': '回應時間：$1 天' },
+    { test: /^Response time:\s*within an hour$/i, 'zh-CN': '响应时间：1 小时内', 'zh-TW': '回應時間：1 小時內' },
+    { test: /^Response time:\s*within a few hours$/i, 'zh-CN': '响应时间：几小时内', 'zh-TW': '回應時間：幾小時內' },
+    { test: /^Avg\. response time:\s*(\d+)\s+hours?$/, 'zh-CN': '平均响应时间：$1 小时', 'zh-TW': '平均回應時間：$1 小時' },
+    { test: /^Avg\. response time:\s*(\d+)\s+minutes?$/, 'zh-CN': '平均响应时间：$1 分钟', 'zh-TW': '平均回應時間：$1 分鐘' },
+    { test: /^Avg\. response time:\s*(\d+)\s+days?$/, 'zh-CN': '平均响应时间：$1 天', 'zh-TW': '平均回應時間：$1 天' },
+
+    // 卖家主页评价区块统计与好评标签（第二批，措辞待 T-55 实页校正）
+    { test: /^Based on (?:approx\.? )?([\d,]+) reviews?$/, 'zh-CN': '基于 $1 条评价', 'zh-TW': '基於 $1 則評價' },
+    { test: /^Highly rated for (.+)$/, 'zh-CN': '在 $1 方面广受好评', 'zh-TW': '在 $1 方面廣受好評' },
   ];
 
   ns.dictionary.add(

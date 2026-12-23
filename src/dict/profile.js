@@ -42,5 +42,16 @@
     'Country': { 'zh-CN': '国家/地区', 'zh-TW': '國家/地區' },
     'Member': { 'zh-CN': '会员', 'zh-TW': '會員' },
     'View profile': { 'zh-CN': '查看主页', 'zh-TW': '查看個人檔案' },
+    'Seller details': { 'zh-CN': '卖家详情', 'zh-TW': '賣家詳情' },
+    'Top Rated Seller': { 'zh-CN': '顶级卖家', 'zh-TW': '頂級賣家' },
+    'Highly rated': { 'zh-CN': '广受好评', 'zh-TW': '廣受好評' },
+    'Repeat clients': { 'zh-CN': '回头客', 'zh-TW': '回頭客' },
+    'High response rate': { 'zh-CN': '高响应率', 'zh-TW': '高回應率' },
+    'Offers consultations': { 'zh-CN': '提供咨询服务', 'zh-TW': '提供諮詢服務' },
+    'Reviews as Seller': { 'zh-CN': '作为卖家的评价', 'zh-TW': '作為賣家的評價' },
+    'Reviews as Buyer': { 'zh-CN': '作为买家的评价', 'zh-TW': '作為買家的評價' },
+    'Work samples': { 'zh-CN': '作品样本', 'zh-TW': '作品樣本' },
+    'Languages spoken': { 'zh-CN': '使用语言', 'zh-TW': '使用語言' },
+    'Location': { 'zh-CN': '位置', 'zh-TW': '位置' },
   });
 })((window.FiverrCN = window.FiverrCN || {}));

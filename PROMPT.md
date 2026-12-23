@@ -1,6 +1,6 @@
 # 项目接力执行指令（fiverr-cn 专用版）
 
-> 适用版本：0.2.14 · 唯一任务源：[docs/tasks.md](docs/tasks.md) · 接力状态：[docs/STATE.md](docs/STATE.md)
+> 适用版本：0.2.15 · 唯一任务源：[docs/tasks.md](docs/tasks.md) · 接力状态：[docs/STATE.md](docs/STATE.md)
 > 环境：Node 22.x · npm · 纯 Node 脚本构建，无前端框架依赖。
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。

@@ -2,6 +2,13 @@
 
 > 按完成版本归档。任务编号与 [tasks.md](tasks.md) 连续；已归档任务不再回到待办清单。
 
+## v0.2.15
+
+| 编号 | 任务 | 完成内容 | 验收证据 |
+|------|------|----------|----------|
+| T-53 | 卖家公开主页（个人资料页）词条补充 | 匿名抓取被 PerimeterX 拦截（`ERRCODE PXCR10002539`），改为对 `profile.js` 做静态比对，补 10 条常见主页文案：`Seller details`、`Top Rated Seller`、`Highly rated`、`Repeat clients`、`High response rate`、`Offers consultations`、`Reviews as Seller`、`Work samples`、`Languages spoken`、`Location`；`patterns.js` 补 8 条带数值的响应时间规则（`Response time:` / `Avg. response time:` × 时/分/天 + `within an hour` / `within a few hours`），避免逐个卖家写死数值 | 与 T-56 合并随 0.2.15 提交；`npm run check`（1907 词条 / 112 规则 / 59 模块）、`test:dom`、`test:bundle`、`version:check` 通过；抽样含 `Response time: 1 hour`、`Avg. response time: 2 hours`。真实页面逐条核对仍挂在 T-55 |
+| T-56 | 卖家主页第二批规则补词 | `patterns.js` 补 2 条规则：`Based on (approx.) N reviews` 评价统计句、`Highly rated for X` 好评标签（保留后缀 X 原文）；`profile.js` 补 `Reviews as Buyer`（与 `Reviews as Seller` 对称）；`New Seller` 已在 `listing.js` 复用，未重复收录 | `npm run check`（1907 词条 / 112 规则 / 59 模块）、`test:dom`、`test:bundle`、`version:check` 通过；抽样新增 9 条。无实页截图，措辞校正随 T-55 完成 |
+
 ## v0.2.13
 
 | 编号 | 任务 | 完成内容 | 验收证据 |
